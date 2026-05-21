@@ -646,7 +646,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {% if certificates %}
         {% for cert in certificates %}
-          <a href="/static/{{ cert }}" target="_blank" class="bg-gradient-to-br from-indigo-50 to-indigo-100/50 border border-slate-200 rounded-xl p-6 md:p-8 hover:shadow-md transition-shadow no-underline group {% if forloop.counter > 8 %}hidden more-cert{% elif forloop.counter > 6 %}hidden md:block more-cert{% endif %}">
+          <a href="/static/{{ cert }}" target="_blank" class="bg-gradient-to-br from-indigo-50 to-indigo-100/50 border border-slate-200 rounded-xl p-6 md:p-8 hover:shadow-md transition-shadow no-underline group {% if forloop.counter > 8 %}hidden more-cert{% elif forloop.counter > 5 %}hidden md:block more-cert{% endif %}">
             <div class="flex items-start gap-4 mb-4">
               <div class="p-3 bg-indigo-600 text-white rounded-lg group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined">verified</span>
@@ -665,7 +665,7 @@
       {% endif %}
     </div>
 
-    {% if certificates|length > 6 %}
+    {% if certificates|length > 5 %}
       <div class="mt-6 flex justify-center">
         <button id="toggle-certs" aria-expanded="false" class="px-6 py-2 bg-gradient-to-r from-[#0b1f4d] to-[#0f766e] text-white rounded-md shadow hover:opacity-95">Show more</button>
       </div>
