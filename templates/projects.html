@@ -121,6 +121,38 @@
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
 }
+.project-search-shell {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+}
+.project-search-input {
+    width: 100%;
+    border-radius: 9999px;
+    padding: 0.95rem 1.2rem 0.95rem 3rem;
+    background: rgba(8, 15, 34, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #e2e8f0;
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.14);
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.project-search-input::placeholder {
+    color: rgba(226, 232, 240, 0.55);
+}
+.project-search-input:focus {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 12px 28px rgba(14, 116, 144, 0.18);
+    background: rgba(8, 15, 34, 0.92);
+}
+.project-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(148, 163, 184, 0.8);
+    pointer-events: none;
+}
 
 /* Full-screen cover hero */
 .projects-hero {
@@ -184,7 +216,7 @@
 <section class="projects-hero w-full">
     <img class="projects-hero-image" src="/static/images/2.png" alt="Featured projects cover image">
     <div class="projects-hero-overlay"></div>
-    <div class="projects-hero-content w-full max-w-[1280px] mx-auto px-4 md:px-10">
+    <div class="projects-hero-content w-full max-w-[1280px] mx-auto px-3 md:px-6">
         <div class="max-w-3xl pt-14 md:pt-0 pb-10 md:pb-0">
             <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-sky-100 backdrop-blur-md mb-5">
                 Portfolio
@@ -199,7 +231,13 @@
     </div>
 </section>
 
-<div class="flex-grow w-full max-w-[1280px] mx-auto px-4 md:px-10 py-10 md:py-12">
+<div class="flex-grow w-full max-w-[1280px] mx-auto px-3 md:px-6 py-10 md:py-12">
+    <div class="mb-5 md:mb-6 flex justify-center">
+        <label class="project-search-shell" for="project-search">
+            <span class="project-search-icon material-symbols-outlined text-[20px]">search</span>
+            <input id="project-search" class="project-search-input text-sm md:text-base" type="search" placeholder="Search projects by name, description, or stack" autocomplete="off">
+        </label>
+    </div>
     <div class="flex flex-wrap gap-3 mb-8 justify-start md:justify-center">
         <button type="button" class="project-filter-btn is-active" data-project-filter="all" aria-pressed="true">All</button>
         <button type="button" class="project-filter-btn" data-project-filter="web" aria-pressed="false">Web</button>
@@ -208,7 +246,7 @@
         <button type="button" class="project-filter-btn" data-project-filter="healthcare" aria-pressed="false">Healthcare</button>
         <button type="button" class="project-filter-btn" data-project-filter="education" aria-pressed="false">Education</button>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-24 xl:gap-60 justify-items-center">
         <!-- YouTube Clone Card -->
         <article
             class="project-card group flex flex-col rounded-2xl bg-surface-dark/40 backdrop-blur-md border border-white/5 overflow-hidden transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] hover:-translate-y-2"
@@ -421,6 +459,57 @@
             </div>
         </article>
     </div>
+
+    <section class="mt-16 md:mt-20">
+        <div class="rounded-3xl border border-white/10 bg-gradient-to-r from-[#081427] via-[#0b1f4d] to-[#0f766e] px-6 py-8 md:px-10 md:py-10 shadow-2xl shadow-black/20">
+            <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-200/80 mb-3">Questions & answers</p>
+                    <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight text-white mb-4">A quick FAQ before we build something together.</h2>
+                    <p class="max-w-2xl text-sm md:text-base leading-relaxed text-sky-100/80 mb-6">
+                        Here are a few common questions about the kind of work I do. If your idea is different, contact me and I’ll help shape it.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="/contact" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-sky-100">
+                            Contact Me
+                        </a>
+                        <a href="#project-search" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
+                            Search Projects
+                        </a>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
+                        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
+                            <span>What kind of projects do you build?</span>
+                            <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
+                        </summary>
+                        <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
+                            I build practical websites, dashboards, data tools, and application prototypes with clean UI and useful functionality.
+                        </p>
+                    </details>
+                    <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
+                        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
+                            <span>Can you make a custom design?</span>
+                            <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
+                        </summary>
+                        <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
+                            Yes. I can adapt the layout, colors, and content so the page matches your brand or portfolio style.
+                        </p>
+                    </details>
+                    <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
+                        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
+                            <span>How do we get started?</span>
+                            <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
+                        </summary>
+                        <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
+                            Send me your idea, the goal, and any examples you like. From there, I can help shape the structure and next steps.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-4 py-8 bg-slate-950/80 backdrop-blur-sm">
     <div class="w-full max-w-2xl rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 overflow-hidden">
@@ -449,6 +538,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(document.querySelectorAll('.project-card'));
     const filterButtons = Array.from(document.querySelectorAll('[data-project-filter]'));
+    const searchInput = document.getElementById('project-search');
     const modal = document.getElementById('project-modal');
     const modalTitle = document.getElementById('project-modal-title');
     const modalCategory = document.getElementById('project-modal-category');
@@ -456,6 +546,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalStack = document.getElementById('project-modal-stack');
     const modalHighlights = document.getElementById('project-modal-highlights');
     const modalClose = document.getElementById('project-modal-close');
+    let activeFilter = 'all';
+    let searchQuery = '';
 
     const projects = {
         youtube: {
@@ -495,17 +587,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    function applyProjectFilters() {
+        cards.forEach(card => {
+            const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+            const matchesSearch = !searchQuery || card.textContent.toLowerCase().includes(searchQuery);
+            card.style.display = matchesFilter && matchesSearch ? 'flex' : 'none';
+        });
+    }
+
     function setActiveFilter(filter) {
+        activeFilter = filter;
         filterButtons.forEach(button => {
             const isActive = button.dataset.projectFilter === filter;
             button.setAttribute('aria-pressed', String(isActive));
             button.classList.toggle('is-active', isActive);
         });
-
-        cards.forEach(card => {
-            const matches = filter === 'all' || card.dataset.category === filter;
-            card.style.display = matches ? 'flex' : 'none';
-        });
+        applyProjectFilters();
     }
 
     function openProjectModal(projectKey) {
@@ -529,6 +626,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filterButtons.forEach(button => {
         button.addEventListener('click', () => setActiveFilter(button.dataset.projectFilter || 'all'));
+    });
+
+    searchInput?.addEventListener('input', event => {
+        searchQuery = event.target.value.trim().toLowerCase();
+        applyProjectFilters();
     });
 
     document.querySelectorAll('[data-project-open]').forEach(button => {
