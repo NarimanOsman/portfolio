@@ -9,6 +9,51 @@
 .hero-copy-anim { transform: translateY(80px); }
 .hero-image-anim { transform: translateX(80px); }
 
+@keyframes rotation_481 {
+    0% { transform: rotateZ(0deg); }
+    100% { transform: rotateZ(360deg); }
+}
+
+.photo-ring {
+    position: relative;
+    border-radius: 50%;
+    padding: 4px;
+    isolation: isolate;
+}
+
+.photo-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(90deg, transparent 0%, #20c997 18%, #35b8ff 40%, #7c3aed 62%, #20c997 82%, transparent 100%);
+    animation: rotation_481 5000ms infinite linear;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+    filter: drop-shadow(0 0 10px rgba(53, 184, 255, 0.95)) drop-shadow(0 0 22px rgba(32, 201, 151, 0.75));
+}
+
+.photo-ring::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(53, 184, 255, 0.18) 0%, rgba(32, 201, 151, 0.10) 38%, transparent 72%);
+    filter: blur(12px);
+    animation: floating 2600ms infinite linear;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.photo-ring > * {
+    position: relative;
+    z-index: 1;
+}
+
 /* Skills card animations — Desktop: slide from bottom */
 .skill-card-anim { 
     transform: translateY(60px); 
@@ -120,18 +165,20 @@
 }
 </style>
     <!-- Section 1 — Hero -->
-    <section style="padding:100px 0; background:#1a2b42; position:relative; overflow:hidden;" aria-label="Hero">
+    <section style="height:calc(100vh - var(--site-header-height)); background:#1a2b42; position:relative; overflow:hidden;" aria-label="Hero">
         <!-- decorative faint blob -->
         <div style="position:absolute; right:-120px; top:-80px; width:480px; height:480px; background:#1e3452; opacity:0.12; border-radius:50%; filter:blur(30px); pointer-events:none;"></div>
 
-        <div class="px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto" style="position:relative; z-index:2;">
-            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <div class="px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto h-full" style="position:relative; z-index:2;">
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 h-full">
                 <!-- Left column (65%) -->
-                <div class="hero-copy hero-copy-anim scroll-hidden w-full lg:w-[65%] text-white">
+                <div class="hero-copy hero-copy-anim scroll-hidden w-full lg:w-[65%] text-white h-full flex flex-col justify-center">
                     <div class="text-sm font-semibold" style="color:#1D9E75; margin-bottom:0.75rem;">Aspiring Data Analyst · Year 3</div>
                     <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-4" style="font-weight:600; color:#ffffff;">Nariman Osman</h1>
                     <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">I turn data into decisions.</h2>
-                    <p class="text-base max-w-2xl mb-8" style="color:rgba(255,255,255,0.86);">Year 3 data student based in Kigali, passionate about making sense of data in education, agriculture, and beyond.</p>
+                    <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">Year 3 data student based in Kigali, passionate about making sense of data in education, agriculture, and beyond.</p>
+                    <p class="text-slate-300 text-sm md:text-base mb-4">Focus areas: Data analysis · Machine learning · Geospatial thinking · Optimization</p>
+                    <p class="text-slate-400 text-sm mb-6">Available for internships, collaborations, and research projects. Open to remote and local opportunities.</p>
 
                     <div class="flex flex-wrap items-center gap-3">
                         <a href="/projects" class="inline-flex items-center px-4 py-2" style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
@@ -140,9 +187,9 @@
                 </div>
 
                 <!-- Right column (photo) -->
-                <div class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end">
-                    <div id="photo-wrap" class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden flex items-center justify-center" style="border:3px solid #1D9E75; background:#0f2030;">
-                        <img src="{% static 'images/profile.jpeg' %}" alt="Nariman" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
+                <div class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end h-full items-center">
+                    <div id="photo-wrap" class="photo-ring w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[30rem] lg:h-[30rem] overflow-hidden flex items-center justify-center" style="background:#0f2030; aspect-ratio:1/1; box-shadow:0 0 24px rgba(53,184,255,0.45), 0 0 48px rgba(32,201,151,0.25);">
+                        <img src="{% static 'images/profile.jpeg' %}" alt="Nariman" class="w-full h-full object-cover" style="display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; background:#0f2030;" onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
                         <div id="initials" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; color:#1D9E75; font-weight:700; font-size:36px;">N.O.</div>
                     </div>
                 </div>
@@ -152,14 +199,17 @@
 
     <!-- Section 2 — What I Do -->
     <section class="py-16 lg:py-24">
-        <div class="skills-wrap px-6 md:px-12 lg:px-16 max-w-[1400px] mx-auto">
+        <div class="skills-wrap px-6 md:px-12 lg:px-16 max-w-[1600px] mx-auto">
             <div class="mb-12 text-center">
-                <div class="text-xs font-semibold uppercase mb-2" style="color:#1D9E75;">SKILLS</div>
-                <h3 class="text-3xl font-bold text-slate-900">What I do</h3>
-                <p class="text-slate-600 max-w-2xl mx-auto mt-2">Tools and techniques I work with every day</p>
+                <div class="text-sm md:text-base font-semibold uppercase mb-3 tracking-[0.22em]" style="color:#1D9E75;">SKILLS</div>
+                <h3 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">What I do</h3>
+                <p class="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto mt-3">Tools and techniques I work with every day</p>
+                <p class="text-slate-500 text-base md:text-lg max-w-4xl mx-auto mt-4 leading-relaxed">
+                    I use these tools to turn raw data into clear decisions, build practical web apps, and present results in a way that is easy to understand and act on.
+                </p>
             </div>
 
-            <div class="skills-grid grid grid-cols-1 lg:grid-cols-4 gap-3 lg:gap-5">
+            <div class="skills-grid grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-3">
                 <!-- Card 1 — Data Analysis -->
                 <div class="skill-card-anim scroll-hidden bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-blue-500/50 transition-colors duration-300">
                     <div class="p-6">
@@ -180,6 +230,10 @@
                             <span class="px-2 py-1 text-xs rounded bg-blue-500/30 text-blue-300 font-medium">Pandas</span>
                             <span class="px-2 py-1 text-xs rounded bg-blue-500/30 text-blue-300 font-medium">NumPy</span>
                         </div>
+
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            I clean, organize, and explore datasets to uncover patterns, compare outcomes, and support evidence-based decisions.
+                        </p>
 
                         <!-- Proficiency Label -->
                         <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
@@ -212,6 +266,10 @@
                             <span class="px-2 py-1 text-xs rounded bg-emerald-500/30 text-emerald-300 font-medium">Matplotlib</span>
                         </div>
 
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            I turn complex information into charts and dashboards that help people spot trends quickly and present findings with clarity.
+                        </p>
+
                         <!-- Proficiency Label -->
                         <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
                         <!-- Proficiency Bar -->
@@ -243,6 +301,10 @@
                             <span class="px-2 py-1 text-xs rounded bg-purple-500/30 text-purple-300 font-medium">PostgreSQL</span>
                         </div>
 
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            I work with databases to query, structure, and manage information so applications stay organized, fast, and reliable.
+                        </p>
+
                         <!-- Proficiency Label -->
                         <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
                         <!-- Proficiency Bar -->
@@ -273,6 +335,10 @@
                             <span class="px-2 py-1 text-xs rounded bg-amber-500/30 text-amber-300 font-medium">Power BI</span>
                             <span class="px-2 py-1 text-xs rounded bg-amber-500/30 text-amber-300 font-medium">Storytelling</span>
                         </div>
+
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            I prepare reports and presentations that explain results clearly, making it easier to share insights with teams and stakeholders.
+                        </p>
 
                         <!-- Proficiency Label -->
                         <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
