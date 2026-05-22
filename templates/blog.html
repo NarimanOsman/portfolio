@@ -3,127 +3,295 @@
 {% block title %}Portfolio Blog Page{% endblock %}
 
 {% block content %}
-<div class="layout-container flex flex-col items-center py-5 w-full mx-auto max-w-[1200px] px-4 lg:px-10">
-<div class="w-full flex flex-col gap-6 py-8 md:py-12">
-<div class="flex flex-col gap-3">
-<h1 class="text-3xl md:text-5xl font-black leading-tight tracking-[-0.033em] max-w-[800px] text-[#111418] dark:text-text-main-dark">
-                    Behind the Code: <br class="hidden md:block"/> <span class="text-primary">Thinking &amp; Process</span>
-</h1>
-<p class="text-[#637588] dark:text-text-muted-dark text-base md:text-lg font-normal leading-relaxed max-w-[700px]">
-                    Exploring the intersection of data science, healthcare, and education in African contexts. This is where I document my journey, from cleaning messy clinic datasets to refining predictive models.
+<style>
+    .blog-shell {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1rem 4rem; /* remove top padding so hero sits flush under header */
+    }
+    .blog-hero {
+        width: 100vw;
+        height: calc(100vh - var(--site-header-height, 52px));
+        margin-left: calc(-50vw + 50%);
+        border-radius: 0;
+        overflow: hidden;
+        border: none;
+        background: linear-gradient(135deg, rgba(8, 20, 39, 0.75) 0%, rgba(11, 31, 77, 0.75) 52%, rgba(15, 118, 110, 0.75) 100%), url('/static/images/ocean_depth_banner.svg');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: scroll; /* ensure image scrolls with the section */
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .blog-card {
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 16px 36px rgba(2, 6, 23, 0.08);
+    }
+    .blog-chip {
+        border-radius: 9999px;
+        padding: 0.55rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(255, 255, 255, 0.72);
+        color: #334155;
+        transition: all 180ms ease;
+    }
+    .blog-chip:hover,
+    .blog-chip.is-active {
+        background: #0b1f4d;
+        color: white;
+        border-color: rgba(255, 255, 255, 0.14);
+    }
+    .blog-search {
+        width: 100%;
+        border-radius: 9999px;
+        padding: 0.95rem 1.15rem 0.95rem 3rem;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 10px 24px rgba(2, 6, 23, 0.08);
+        outline: none;
+    }
+    .blog-search:focus {
+        border-color: rgba(14, 165, 233, 0.45);
+        box-shadow: 0 12px 28px rgba(14, 165, 233, 0.12);
+    }
+    .blog-search-shell {
+        position: relative;
+        width: 100%;
+        max-width: 760px;
+    }
+    .blog-search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        pointer-events: none;
+    }
+</style>
+
+<div class="blog-shell">
+    <section class="blog-hero">
+        <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center w-full px-6 md:px-10 py-10 md:py-14 max-w-7xl mx-auto">
+            <div>
+                <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-sky-100 backdrop-blur-md mb-5">
+                    Blog + case studies
                 </p>
+                <h1 class="text-4xl md:text-6xl font-black leading-[0.96] tracking-tight text-white max-w-2xl">
+                    Behind the code, the thinking, and the lessons learned.
+                </h1>
+                <p class="mt-5 max-w-2xl text-sm md:text-lg leading-relaxed text-sky-100/80">
+                    A space for short case notes: how I solved problems, what I built, and the lessons I learned along the way.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="#blog-search" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-sky-100">
+                        Explore Posts
+                    </a>
+                    <a href="/contact" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
+                        Ask a Question
+                    </a>
+                </div>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                <div class="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur-md">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">Latest theme</p>
+                    <p class="mt-2 text-lg font-extrabold text-white">Project write-ups</p>
+                    <p class="mt-2 text-sm text-sky-100/75">Short explanations of what was built and why.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur-md">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">Goal</p>
+                    <p class="mt-2 text-lg font-extrabold text-white">Teach and document</p>
+                    <p class="mt-2 text-sm text-sky-100/75">Useful for visitors, recruiters, and future you.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur-md">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">Format</p>
+                    <p class="mt-2 text-lg font-extrabold text-white">Blog + portfolio</p>
+                    <p class="mt-2 text-sm text-sky-100/75">A blend of articles, case studies, and reflections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-10 md:mt-12">
+        <div class="flex flex-col gap-5">
+            <div class="flex justify-center">
+                <label id="blog-search" class="blog-search-shell" for="blog-query">
+                    <span class="blog-search-icon material-symbols-outlined text-[20px]">search</span>
+                    <input id="blog-query" class="blog-search text-sm md:text-base" type="search" placeholder="Search posts, projects, or topics" autocomplete="off">
+                </label>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button type="button" class="blog-chip is-active" data-blog-filter="all">All</button>
+                <button type="button" class="blog-chip" data-blog-filter="how">How I Solve</button>
+                <button type="button" class="blog-chip" data-blog-filter="what">What I Solve</button>
+                <button type="button" class="blog-chip" data-blog-filter="learned">What I Learned</button>
+                <button type="button" class="blog-chip" data-blog-filter="project">Project Write-ups</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-10 md:mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <!-- Auto-generated posts from existing projects -->
+        <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
+            <div class="p-6 bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
+                <h2 class="text-2xl font-extrabold leading-tight">Currency Converter — Fast, simple conversions</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">A real-time utility that provides instant conversions using live exchange rates and a clean, minimal UI focused on speed.</p>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span>5 min read</span>
+                    <span>•</span>
+                    <span>Utility</span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Built with Python and external exchange rate APIs to provide reliable conversions and a simple user experience.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">APIs</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">UI</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
+            <div class="p-6 bg-gradient-to-br from-sky-500 to-cyan-500 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
+                <h2 class="text-2xl font-extrabold leading-tight">YouTube Clone — Playback-focused UI</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">A video streaming platform clone featuring search, category filters, and a playback-first interface for smooth viewing.</p>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span>6 min read</span>
+                    <span>•</span>
+                    <span>Web</span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Built with Django and JavaScript, focusing on responsive video browsing and performance-conscious playback behavior.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Django</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">JavaScript</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">APIs</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
+            <div class="p-6 bg-gradient-to-br from-sky-500 to-teal-500 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
+                <h2 class="text-2xl font-extrabold leading-tight">Climate & Crop Advisor — Data-driven farming suggestions</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">An agriculture tool that analyzes soil parameters to recommend optimal crops and improve yields for smallholder farmers.</p>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span>7 min read</span>
+                    <span>•</span>
+                    <span>AgriTech</span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Combines data analysis and machine learning to make soil-based crop recommendations and practical decision support for farmers.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Machine Learning</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Data Analysis</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
+            <div class="p-6 bg-gradient-to-br from-rose-500 to-orange-500 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
+                <h2 class="text-2xl font-extrabold leading-tight">Hospital Management — Records & workflows</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">A backend-focused healthcare system designed to manage patient records and facility workflows for resource-constrained clinics.</p>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span>6 min read</span>
+                    <span>•</span>
+                    <span>Healthcare</span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Built with Django, the system focuses on reliability and straightforward record management for clinicians.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Django</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Healthcare</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Records</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
+            <div class="p-6 bg-gradient-to-br from-indigo-500 to-violet-500 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
+                <h2 class="text-2xl font-extrabold leading-tight">Academic Performance Dashboard — Insights from study-time data</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">A dashboard for monitoring student progress and identifying trends that help educators intervene earlier.</p>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span>8 min read</span>
+                    <span>•</span>
+                    <span>Education</span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Combines analytics with clear visualizations to support evidence-based educational decisions.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Analytics</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Dashboard</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="mt-16 md:mt-20 px-6 md:px-10">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-500 mb-4">Featured case study</p>
+        <h2 class="text-3xl md:text-5xl font-black tracking-tight text-[#111418] dark:text-text-main-dark leading-tight mb-6">Optimizing supply chains for rural clinics</h2>
+        <p class="text-base md:text-lg leading-relaxed text-slate-600 dark:text-text-muted-dark mb-8 max-w-3xl">
+            A deeper write-up on using geospatial thinking and optimization to improve essential medicine delivery. This is the kind of post that works well when you want to show impact, not just code.
+        </p>
+        <div class="flex flex-wrap items-center gap-8 mb-8">
+            <div class="flex flex-wrap items-center gap-4">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Case study</span>
+                <span class="text-xs text-slate-400">Dec 12, 2023</span>
+                <span class="text-xs text-slate-400">10 min read</span>
+            </div>
+            <a href="/projects" class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-primary-light">
+                View Projects
+            </a>
+        </div>
+    </section>
 </div>
-<div class="flex flex-wrap gap-3 mt-4">
-<button class="flex h-8 items-center justify-center gap-x-2 rounded-full bg-primary/10 dark:bg-primary/20 pl-4 pr-4 border border-transparent hover:border-primary/50 transition-all cursor-pointer">
-<span class="text-primary dark:text-blue-400 text-sm font-medium leading-normal">All Posts</span>
-</button>
-<button class="flex h-8 items-center justify-center gap-x-2 rounded-full bg-transparent border border-[#d1d5db] dark:border-border-dark pl-4 pr-4 hover:bg-[#f3f4f6] dark:hover:bg-surface-dark transition-all cursor-pointer group">
-<span class="text-[#637588] dark:text-text-muted-dark group-hover:text-[#111418] dark:group-hover:text-text-main-dark text-sm font-medium leading-normal">Data Wrangling</span>
-</button>
-<button class="flex h-8 items-center justify-center gap-x-2 rounded-full bg-transparent border border-[#d1d5db] dark:border-border-dark pl-4 pr-4 hover:bg-[#f3f4f6] dark:hover:bg-surface-dark transition-all cursor-pointer group">
-<span class="text-[#637588] dark:text-text-muted-dark group-hover:text-[#111418] dark:group-hover:text-text-main-dark text-sm font-medium leading-normal">Machine Learning</span>
-</button>
-<button class="flex h-8 items-center justify-center gap-x-2 rounded-full bg-transparent border border-[#d1d5db] dark:border-border-dark pl-4 pr-4 hover:bg-[#f3f4f6] dark:hover:bg-surface-dark transition-all cursor-pointer group">
-<span class="text-[#637588] dark:text-text-muted-dark group-hover:text-[#111418] dark:group-hover:text-text-main-dark text-sm font-medium leading-normal">Retrospective</span>
-</button>
-</div>
-</div>
-<div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
-<article class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-[#e5e7eb] dark:border-border-dark hover:border-primary/30">
-<div class="relative w-full aspect-video overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
-<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-105 transition-transform duration-500" data-alt="Abstract medical data visualization with blue and teal nodes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0lwBL61E4oZddcwRomFh_8vBbdrRVK4r3WceEJG76eBeJ6O_xRS-5BLep_KoF-XNKswxjg_tp6bINcFV75P5koPPc6b82VBLTlgHCRm4Ke4g98EyIVCOzz-e8zVs_U9d8dBgrC-aTxhkb3j0TURm5nAU5m8gnurlULDPdFeM_hi3Fm0xHfY17A9KP9XudU1IrOelgSmV3lbY5VTfzA7zxBdjvxZiKVrGenLV8xOaHjXx3Zs4rAKyvGzwUdsw6CQZ2J6nChgbx7kQ');"></div>
-<span class="absolute top-3 left-3 z-20 bg-black/50 backdrop-blur-md border border-white/10 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                        Data Wrangling
-                    </span>
-</div>
-<div class="flex flex-col flex-grow p-5 md:p-6 gap-3">
-<h3 class="text-xl font-bold leading-tight text-[#111418] dark:text-text-main-dark group-hover:text-primary transition-colors">
-                        How I Cleaned Messy Healthcare Data
-                    </h3>
-<p class="text-[#637588] dark:text-text-muted-dark text-sm font-normal leading-relaxed line-clamp-3">
-                        Real-world clinic datasets are rarely clean. Here is a walkthrough of how I handled missing values, outliers, and inconsistent categories in a dataset from a rural clinic network.
-                    </p>
-<div class="mt-auto pt-4 flex items-center justify-between border-t border-[#f3f4f6] dark:border-border-dark">
-<span class="text-xs font-medium text-[#637588] dark:text-gray-500">5 min read</span>
-<a class="flex items-center gap-1 text-sm font-bold text-primary hover:gap-2 transition-all" href="#">
-                            Read More <span class="material-symbols-outlined !text-[16px]">arrow_forward</span>
-</a>
-</div>
-</div>
-</article>
-<article class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-[#e5e7eb] dark:border-border-dark hover:border-primary/30">
-<div class="relative w-full aspect-video overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
-<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-105 transition-transform duration-500" data-alt="Data analytics dashboard showing increasing trend graph" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2Fbdy1fnfVjTxFFP71NrlqVSeEHmySjJz6D5zoPzC8VRkG_k214djhJjVgqy4xqW2Zogp_RKNUl8W5DFRJKPFv0gN1vRFKsHZuMzt4MsZcBq02LPujKy-4XveoZMXtgHA5JCZwCgWv97l6QS2zhg1rQkBXOU5ZEHBdoWg_o50mquzfVgYcLLlJIq_4W2CeoWViEtFubbyjisDl0UI1DFgb7G9XZws1fkuCzOA7PZ7pBIxgR0mjPYtjQczT4xehZL9uCr8fUNVxVQ');"></div>
-<span class="absolute top-3 left-3 z-20 bg-black/50 backdrop-blur-md border border-white/10 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                        Machine Learning
-                    </span>
-</div>
-<div class="flex flex-col flex-grow p-5 md:p-6 gap-3">
-<h3 class="text-xl font-bold leading-tight text-[#111418] dark:text-text-main-dark group-hover:text-primary transition-colors">
-                        Improving Model Accuracy with Feature Engineering
-                    </h3>
-<p class="text-[#637588] dark:text-text-muted-dark text-sm font-normal leading-relaxed line-clamp-3">
-                        Sometimes the raw data isn't enough. I explore how creating specific interaction variables boosted prediction power by 15% in my latest predictive model for student retention.
-                    </p>
-<div class="mt-auto pt-4 flex items-center justify-between border-t border-[#f3f4f6] dark:border-border-dark">
-<span class="text-xs font-medium text-[#637588] dark:text-gray-500">8 min read</span>
-<a class="flex items-center gap-1 text-sm font-bold text-primary hover:gap-2 transition-all" href="#">
-                            Read More <span class="material-symbols-outlined !text-[16px]">arrow_forward</span>
-</a>
-</div>
-</div>
-</article>
-<article class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-[#e5e7eb] dark:border-border-dark hover:border-primary/30">
-<div class="relative w-full aspect-video overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
-<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-105 transition-transform duration-500" data-alt="Digital screen displaying code with a red error warning" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCV4EqBncDKEAiPFZ5PYnS88g37BuPt8BJ2OviajUEp1pblXH5_H2CQ-uMI-sktZInhZ8axWab-hmZq1G8kXg5r6hJjIRNztDewvp4m_Zb_VqqBbZm_q1VKUAfF-_gY7QBOOjKXIWrXwTFCn8mFD30wkmPpYEdjIgfr9DtAajrne2XGsTnr1EuX_dypSvtfGQ8uczxCLdb1DP3emftK97XSCjN-Yj-O221EOGNRt7b1rTfI0MCi1-UFaGFz8FTb80vcsivmzNkmRs4');"></div>
-<span class="absolute top-3 left-3 z-20 bg-black/50 backdrop-blur-md border border-white/10 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                        Retrospective
-                    </span>
-</div>
-<div class="flex flex-col flex-grow p-5 md:p-6 gap-3">
-<h3 class="text-xl font-bold leading-tight text-[#111418] dark:text-text-main-dark group-hover:text-primary transition-colors">
-                        Mistakes I Made in My First ML Project
-                    </h3>
-<p class="text-[#637588] dark:text-text-muted-dark text-sm font-normal leading-relaxed line-clamp-3">
-                        Failure is the best teacher. I share hard lessons on overfitting, accidental data leakage, and improper validation strategies that I encountered early in my career—and how to fix them.
-                    </p>
-<div class="mt-auto pt-4 flex items-center justify-between border-t border-[#f3f4f6] dark:border-border-dark">
-<span class="text-xs font-medium text-[#637588] dark:text-gray-500">6 min read</span>
-<a class="flex items-center gap-1 text-sm font-bold text-primary hover:gap-2 transition-all" href="#">
-                            Read More <span class="material-symbols-outlined !text-[16px]">arrow_forward</span>
-</a>
-</div>
-</div>
-</article>
-</div>
-<div class="w-full pb-12">
-<h2 class="text-2xl font-bold text-[#111418] dark:text-text-main-dark mb-6">Featured Case Study</h2>
-<div class="flex flex-col lg:flex-row bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-[#e5e7eb] dark:border-border-dark">
-<div class="lg:w-2/5 aspect-video lg:aspect-auto relative min-h-[250px]">
-<div class="absolute inset-0 bg-black/20 z-10"></div>
-<div class="w-full h-full bg-center bg-cover bg-no-repeat" data-alt="Environmental data visualization map of Africa on a screen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASqAG4ZdX5qfAFhuGgJBnH7B599qsVSDrB3Njwr1WS2du7w0Cp7pbUnodR-vSuCa6jXFi1u7Gip7P8NN_PgjS2zabZMN6QT7vgMZhB8s7AjZ4QlrKrtgkLt9oeBsHXxMaQaMqw6hCJM75DVd4dDu7K5MA_sMvRpoJFANWq0e2jmu8-ecr40cr7YzBSa-CXDWURqYH4c7GiVRzeoQro-CFeWnqofamZ-oaB3NP3Ehevv-Qi_Ab7I1EDUeY6d113r5MYid0qhuCPsHs');"></div>
-</div>
-<div class="lg:w-3/5 p-6 md:p-8 flex flex-col justify-center gap-4">
-<div class="flex items-center gap-2">
-<span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded">Case Study</span>
-<span class="text-[#637588] dark:text-text-muted-dark text-xs">Dec 12, 2023</span>
-</div>
-<h3 class="text-2xl md:text-3xl font-bold leading-tight text-[#111418] dark:text-text-main-dark">
-                        Optimizing Supply Chains for Rural Clinics
-                    </h3>
-<p class="text-[#637588] dark:text-text-muted-dark text-base font-normal leading-relaxed">
-                        A deep dive into how I used geospatial data and linear optimization to propose a 20% more efficient delivery route system for essential medicines in East Africa. This project taught me the importance of domain knowledge over complex algorithms.
-                    </p>
-<div class="pt-2">
-<button class="flex items-center justify-center rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold leading-normal hover:bg-blue-600 transition-colors">
-                            View Full Project
-                        </button>
-</div>
-</div>
-</div>
-</div>
-</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const filters = Array.from(document.querySelectorAll('[data-blog-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-blog-type]'));
+    const queryInput = document.getElementById('blog-query');
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function applyBlogFilters() {
+        cards.forEach(card => {
+            const matchesFilter = activeFilter === 'all' || card.dataset.blogType.split(' ').includes(activeFilter);
+            const matchesSearch = !searchQuery || card.textContent.toLowerCase().includes(searchQuery);
+            card.style.display = matchesFilter && matchesSearch ? 'block' : 'none';
+        });
+    }
+
+    filters.forEach(button => {
+        button.addEventListener('click', () => {
+            activeFilter = button.dataset.blogFilter || 'all';
+            filters.forEach(item => item.classList.toggle('is-active', item === button));
+            applyBlogFilters();
+        });
+    });
+
+    queryInput?.addEventListener('input', event => {
+        searchQuery = event.target.value.trim().toLowerCase();
+        applyBlogFilters();
+    });
+
+    applyBlogFilters();
+});
+</script>
 {% endblock %}
