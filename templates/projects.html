@@ -151,19 +151,30 @@
     display: flex;
     align-items: center;
 }
+/* Sky-blue hero text for better contrast on the cover image */
+.projects-hero-content h1,
+.projects-hero-content p {
+    color: #7dd3fc !important; /* sky-300 */
+}
 @media (max-width: 767px) {
     .projects-hero {
-        /* Make hero fill the mobile viewport while allowing the header overlap
-           compensation to remain visually consistent. Remove extra top padding
-           so centering works correctly. */
-        min-height: 100svh;
-        height: 100svh;
+        /* Ensure the hero fills the full mobile viewport even with the sticky header.
+           Add header height back into the hero height while keeping the negative
+           top margin so the header overlaps visually. Use `svh` when available
+           with a `vh` fallback for older browsers. */
+        min-height: calc(100vh + 3rem);
+        height: calc(100vh + 3rem);
+        height: calc(100svh + 3rem);
         margin-top: -3rem;
         padding-top: 0;
     }
     .projects-hero-image {
+        /* Fill the mobile viewport visually (no letterbox). Use cover so
+           the image fills 100% of the hero area; keep it centered. */
         object-fit: cover;
         object-position: center center;
+        width: 100%;
+        height: 100%;
         background: #0b1220;
     }
     .projects-hero-overlay {
