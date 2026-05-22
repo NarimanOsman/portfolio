@@ -169,11 +169,15 @@
             linear-gradient(90deg, rgba(2, 6, 23, 0.26) 0%, rgba(2, 6, 23, 0.38) 100%);
     }
     .projects-hero-content {
-        align-items: flex-end;
-        padding-bottom: 1.5rem;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 0;
     }
     .projects-hero-content .max-w-3xl {
         padding-top: 0;
+        padding-bottom: 0;
+        margin-inline: auto;
+        text-align: center;
     }
 }
 </style>
@@ -181,14 +185,14 @@
     <img class="projects-hero-image" src="/static/images/2.png" alt="Featured projects cover image">
     <div class="projects-hero-overlay"></div>
     <div class="projects-hero-content w-full max-w-[1280px] mx-auto px-4 md:px-10">
-        <div class="max-w-3xl text-white pt-14 md:pt-0 pb-10 md:pb-0">
-            <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-white/80 backdrop-blur-md mb-5">
+        <div class="max-w-3xl pt-14 md:pt-0 pb-10 md:pb-0">
+            <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-sky-100 backdrop-blur-md mb-5">
                 Portfolio
             </p>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.98] mb-4 max-w-2xl text-balance">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.98] mb-4 max-w-2xl text-balance text-sky-300">
                 Featured Projects
             </h1>
-            <p class="max-w-2xl text-lg md:text-2xl leading-relaxed text-white/90">
+            <p class="max-w-2xl text-lg md:text-2xl leading-relaxed text-sky-200">
                 Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts.
             </p>
         </div>
@@ -196,7 +200,7 @@
 </section>
 
 <div class="flex-grow w-full max-w-[1280px] mx-auto px-4 md:px-10 py-10 md:py-12">
-    <div class="flex flex-wrap gap-3 mb-8">
+    <div class="flex flex-wrap gap-3 mb-8 justify-start md:justify-center">
         <button type="button" class="project-filter-btn is-active" data-project-filter="all" aria-pressed="true">All</button>
         <button type="button" class="project-filter-btn" data-project-filter="web" aria-pressed="false">Web</button>
         <button type="button" class="project-filter-btn" data-project-filter="utility" aria-pressed="false">Utility</button>
