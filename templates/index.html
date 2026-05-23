@@ -185,17 +185,21 @@
                     <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-4" style="font-weight:600; color:#ffffff;">Nariman Osman</h1>
                     <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">I turn data into decisions.</h2>
                     <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">Year 3 data student based in Kigali, passionate about making sense of data in education, agriculture, and beyond.</p>
-                    <p class="text-slate-300 text-sm md:text-base mb-4">Focus areas: Data analysis · Machine learning · Geospatial thinking · Optimization</p>
-                    <p class="text-slate-400 text-sm mb-6">Available for internships, collaborations, and research projects. Open to remote and local opportunities.</p>
+                    <div class="flex flex-wrap items-center gap-3 mb-6 md:hidden">
+                        <a href="/projects" class="inline-flex items-center px-4 py-2" style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
+                        <a href="/contact" class="inline-flex items-center px-4 py-2" style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact Me</a>
+                    </div>
+                    <p class="hidden md:block text-slate-300 text-sm md:text-base mb-4">Focus areas: Data analysis · Machine learning · Geospatial thinking · Optimization</p>
+                    <p class="hidden md:block text-slate-400 text-sm mb-6">Available for internships, collaborations, and research projects. Open to remote and local opportunities.</p>
 
-                    <div class="flex flex-wrap items-center gap-3">
+                    <div class="hidden md:flex flex-wrap items-center gap-3">
                         <a href="/projects" class="inline-flex items-center px-4 py-2" style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
                         <a href="/contact" class="inline-flex items-center px-4 py-2" style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact Me</a>
                     </div>
                 </div>
 
                 <!-- Right column (photo) -->
-                <div class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end h-full items-center">
+                <div class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end h-full items-center mt-3 md:mt-0">
                     <div id="photo-wrap" class="photo-ring w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[30rem] lg:h-[30rem] overflow-hidden flex items-center justify-center" style="background:#0f2030; aspect-ratio:1/1; box-shadow:0 0 24px rgba(53,184,255,0.45), 0 0 48px rgba(32,201,151,0.25);">
                         <img src="{% static 'images/profile.jpeg' %}" alt="Nariman" class="w-full h-full object-cover" style="display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; background:#0f2030;" onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
                         <div id="initials" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; color:#1D9E75; font-weight:700; font-size:36px;">N.O.</div>
