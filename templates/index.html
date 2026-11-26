@@ -4,513 +4,1055 @@
 
 {% load static %}
 {% block content %}
+<!-- ==========================================================================
+     STATISTICS / METRICS CONFIGURATION
+     Easily edit your statistics numbers, suffixes, and labels below:
+     ========================================================================== -->
+<script>
+window.PORTFOLIO_METRICS = [
+    {
+        id: "stat-projects",
+        value: 6,
+        suffix: "+",
+        label: "Projects Delivered"
+    },
+    {
+        id: "stat-dashboards",
+        value: 3,
+        suffix: "",
+        label: "Dashboards Built"
+    },
+    {
+        id: "stat-tools",
+        value: 8,
+        suffix: "+",
+        label: "Tools in Daily Use"
+    },
+    {
+        id: "stat-cv",
+        value: 5,
+        suffix: "+",
+        label: "Computer Vision Projects"
+    }
+];
+</script>
 <style>
-/* Hero animations */
-.hero-copy-anim { transform: translateY(80px); }
-.hero-image-anim { transform: translateX(80px); }
+    /* Hero animations */
+    .hero-copy-anim {
+        transform: translateY(80px);
+    }
 
-@keyframes rotation_481 {
-    0% { transform: rotateZ(0deg); }
-    100% { transform: rotateZ(360deg); }
-}
+    .hero-image-anim {
+        transform: translateX(80px);
+    }
 
-.photo-ring {
-    position: relative;
-    border-radius: 50%;
-    padding: 4px;
-    isolation: isolate;
-}
+    @keyframes rotation_481 {
+        0% {
+            transform: rotateZ(0deg);
+        }
 
-.photo-ring::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    padding: 4px;
-    background: linear-gradient(90deg, transparent 0%, #20c997 18%, #35b8ff 40%, #7c3aed 62%, #20c997 82%, transparent 100%);
-    animation: rotation_481 5000ms infinite linear;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-            mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-    filter: drop-shadow(0 0 10px rgba(53, 184, 255, 0.95)) drop-shadow(0 0 22px rgba(32, 201, 151, 0.75));
-}
+        100% {
+            transform: rotateZ(360deg);
+        }
+    }
 
-.photo-ring::after {
-    content: '';
-    position: absolute;
-    inset: -10px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(53, 184, 255, 0.18) 0%, rgba(32, 201, 151, 0.10) 38%, transparent 72%);
-    filter: blur(12px);
-    animation: floating 2600ms infinite linear;
-    pointer-events: none;
-    z-index: -1;
-}
+    .photo-ring {
+        position: relative;
+        border-radius: 50%;
+        padding: 4px;
+        isolation: isolate;
+    }
 
-.photo-ring > * {
-    position: relative;
-    z-index: 1;
-}
+    .photo-ring::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        padding: 4px;
+        background: linear-gradient(90deg, transparent 0%, #20c997 18%, #35b8ff 40%, #7c3aed 62%, #20c997 82%, transparent 100%);
+        animation: rotation_481 5000ms infinite linear;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        z-index: 0;
+        filter: drop-shadow(0 0 10px rgba(53, 184, 255, 0.95)) drop-shadow(0 0 22px rgba(32, 201, 151, 0.75));
+    }
 
-/* Skills card animations — Desktop: slide from bottom */
-.skill-card-anim { 
-    transform: translateY(60px); 
-    opacity: 0;
-    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex;
-    flex-direction: column;
-}
+    .photo-ring::after {
+        content: '';
+        position: absolute;
+        inset: -10px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(53, 184, 255, 0.18) 0%, rgba(32, 201, 151, 0.10) 38%, transparent 72%);
+        filter: blur(12px);
+        animation: floating 2600ms infinite linear;
+        pointer-events: none;
+        z-index: -1;
+    }
 
-/* Inner card content uses flex to align proficiency bars */
-.skill-card-anim > .p-6 {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
+    .photo-ring>* {
+        position: relative;
+        z-index: 1;
+    }
 
-.skill-card-anim .flex.flex-wrap {
-    flex: 1;
-}
-
-/* Mobile: 98% width cards */
-@media (max-width: 767px) {
-    /* Hero mobile reordering */
-    section[aria-label="Hero"] > div > div {
+    /* Skills card animations — Desktop: slide from bottom */
+    .skill-card-anim {
+        transform: translateY(60px);
+        opacity: 0;
+        transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         display: flex;
         flex-direction: column;
     }
-    section[aria-label="Hero"] > div > div > div:first-child {
-        order: 2;
-    }
-    section[aria-label="Hero"] > div > div > div:last-child {
-        order: 1;
-        margin-bottom: 1.5rem;
-    }
-    .hero-copy-anim {
-        transform: translateX(-80px);
-    }
-    .hero-image-anim {
-        transform: translateY(0);
+
+    /* Inner card content uses flex to align proficiency bars */
+    .skill-card-anim>.p-6 {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
 
-    .hero-copy {
-        padding-bottom: 2.5rem;
+    .skill-card-anim .flex.flex-wrap {
+        flex: 1;
     }
 
-    .hero-copy .flex.flex-wrap.items-center.gap-3 {
-        margin-bottom: 1.5rem;
+    /* Mobile: 98% width cards */
+    @media (max-width: 767px) {
+
+        /* Hero mobile reordering */
+        section[aria-label="Hero"]>div>div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        section[aria-label="Hero"]>div>div>div:first-child {
+            order: 2;
+        }
+
+        section[aria-label="Hero"]>div>div>div:last-child {
+            order: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-copy-anim {
+            transform: translateX(-80px);
+        }
+
+        .hero-image-anim {
+            transform: translateY(0);
+        }
+
+        .hero-copy {
+            padding-bottom: 2.5rem;
+        }
+
+        .hero-copy .flex.flex-wrap.items-center.gap-3 {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Reduce wrapper side padding around card sections on mobile */
+        .projects-wrap {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        /* Project Cards: 98% width on mobile */
+        .projects-grid>div {
+            width: 98% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
     }
 
-    /* Reduce wrapper side padding around card sections on mobile */
-    .skills-wrap,
-    .projects-wrap {
-        padding-left: 0.25rem !important;
-        padding-right: 0.25rem !important;
+    /* ========================================================
+   Skills / What I Do — Responsive Card Grid
+   Mobile: 1 column
+   Tablet (641px - 1023px): 2 columns (5th card centered)
+   Desktop (>= 1024px): 6-column grid with 3 cards row 1
+                        and 2 centered cards row 2
+   Skills / What I Do — Responsive Grid & Mobile Swipe Slider
+   Desktop (>= 1024px): 6-column grid (3 cards row 1, 2 centered row 2)
+   Tablet (641px - 1023px): 2-column grid (5th card centered)
+   Mobile (<= 640px): Horizontal Swipe Slider with snap & hidden scrollbar
+   ======================================================== */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
     }
 
-    /* Skills mobile: slide from left with staggered delays */
-    .skill-card-anim { 
-        transform: translateX(-60px); 
-        opacity: 0;
-        transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        width: 98% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-    .skill-card-anim:nth-child(1) { transition-delay: 0s; }
-    .skill-card-anim:nth-child(2) { transition-delay: 0.15s; }
-    .skill-card-anim:nth-child(3) { transition-delay: 0.3s; }
-    .skill-card-anim:nth-child(4) { transition-delay: 0.45s; }
-
-    /* Project Cards: 98% width on mobile */
-    .projects-grid > div {
-        width: 98% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-}
-
-/* Desktop: wider cards with minimal gap */
-@media (min-width: 768px) {
-    .skill-card-anim {
-        width: 100%;
-    }
-}
-
-/* Desktop: tighter Featured Projects cards (keep image height intact) */
-@media (min-width: 1024px) {
-    .project-card .p-6 {
-        padding: 1rem;
+    .skill-card {
+        min-height: 270px;
+        background-color: #0F172A;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
-    .project-card h4 {
-        font-size: 1rem;
-        line-height: 1.3;
-        margin-bottom: 0.5rem;
+    .skill-card:hover {
+        transform: translateY(-6px) !important;
     }
 
-    .project-card p {
-        font-size: 0.8rem;
-        line-height: 1.4;
-        margin-bottom: 0.75rem;
+    /* --- Mobile Swipe Slider (<= 640px) --- */
+    @media (max-width: 640px) {
+        .skills-wrap {
+            overflow-x: hidden !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .skills-grid {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            scroll-snap-type: x mandatory !important;
+            scroll-behavior: smooth !important;
+            -webkit-overflow-scrolling: touch !important;
+            gap: 1rem !important;
+            padding: 0.5rem 1.25rem 1rem 1.25rem !important;
+            scrollbar-width: none !important;
+            /* Firefox */
+            -ms-overflow-style: none !important;
+            /* IE/Edge */
+        }
+
+        .skills-grid::-webkit-scrollbar {
+            display: none !important;
+            /* Chrome, Safari, Opera */
+        }
+
+        .skills-grid>.skill-card {
+            flex: 0 0 85% !important;
+            width: 85% !important;
+            min-width: 85% !important;
+            max-width: 85% !important;
+            scroll-snap-align: center !important;
+            scroll-snap-stop: normal !important;
+            margin: 0 !important;
+            opacity: 1 !important;
+            transform: none !important;
+            height: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+        }
     }
 
-    .project-card .flex.gap-2 {
-        margin-bottom: 0.75rem;
+    /* --- Tablet 2-Column Grid (641px - 1023px) --- */
+    @media (min-width: 641px) and (max-width: 1023px) {
+        .skills-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.35rem;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 1.35rem !important;
+        }
+
+        .skill-card-5 {
+            grid-column: 1 / -1;
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #skills-dots {
+            display: none !important;
+        }
     }
 
-    .project-card .flex.gap-2 span {
-        font-size: 0.7rem;
-        padding: 0.2rem 0.5rem;
+    /* --- Desktop 3-Column Grid (3 top, 2 centered bottom) (>= 1024px) --- */
+    @media (min-width: 1024px) {
+        .skills-grid {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
+            display: grid !important;
+            grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+            gap: 1.35rem !important;
+            align-items: stretch !important;
+        }
+
+        .skill-card-1 {
+            grid-column: 1 / span 2;
+        }
+
+        .skill-card-2 {
+            grid-column: 3 / span 2;
+        }
+
+        .skill-card-3 {
+            grid-column: 5 / span 2;
+        }
+
+        .skill-card-4 {
+            grid-column: 2 / span 2;
+        }
+
+        .skill-card-5 {
+            grid-column: 4 / span 2;
+        }
+
+        #skills-dots {
+            display: none !important;
+        }
     }
 
-    .project-card a {
-        font-size: 0.875rem;
-        padding: 0.5rem 0.875rem;
+    /* Desktop: tighter Featured Projects cards (keep image height intact) */
+    @media (min-width: 1024px) {
+        .project-card .p-6 {
+            padding: 1rem;
+        }
+
+        .project-card h4 {
+            font-size: 1rem;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card .flex.gap-2 {
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card .flex.gap-2 span {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+        }
+
+        .project-card a {
+            font-size: 0.875rem;
+            padding: 0.5rem 0.875rem;
+        }
     }
-}
+
+    /* ========================================================
+       Section 4 — Statistics / Metrics Cards
+       ======================================================== */
+    .metric-card {
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease !important;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04) !important;
+    }
 </style>
-    <!-- Section 1 — Hero -->
-    <section style="height:calc(100vh - var(--site-header-height)); background:#1a2b42; position:relative; overflow:hidden;" aria-label="Hero">
-        <!-- decorative faint blob -->
-        <div style="position:absolute; right:-120px; top:-80px; width:480px; height:480px; background:#1e3452; opacity:0.12; border-radius:50%; filter:blur(30px); pointer-events:none;"></div>
+<!-- Section 1 — Hero -->
+<section style="height:calc(100vh - var(--site-header-height)); background:#1a2b42; position:relative; overflow:hidden;"
+    aria-label="Hero">
+    <!-- decorative faint blob -->
+    <div
+        style="position:absolute; right:-120px; top:-80px; width:480px; height:480px; background:#1e3452; opacity:0.12; border-radius:50%; filter:blur(30px); pointer-events:none;">
+    </div>
 
-        <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto h-full" style="position:relative; z-index:2;"> 
-            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 h-full">
-                <!-- Left column (65%) -->
-                <div class="hero-copy hero-copy-anim scroll-hidden w-full lg:w-[65%] text-white h-auto lg:h-full flex flex-col justify-start pt-6 md:pt-0 md:justify-center">
-                    <div class="text-sm font-semibold" style="color:#1D9E75; margin-bottom:0.75rem;">Aspiring Data Analyst · Year 3</div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-4" style="font-weight:600; color:#ffffff;">Nariman Osman</h1>
-                    <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">I turn data into decisions.</h2>
-                    <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">Year 3 data student based in Kigali, passionate about making sense of data in education, agriculture, and beyond.</p>
-                    <div class="flex flex-wrap items-center gap-3 mb-6 md:hidden">
-                        <a href="/projects" class="inline-flex items-center px-4 py-2" style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
-                        <a href="/contact" class="inline-flex items-center px-4 py-2" style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact Me</a>
-                    </div>
-                    <p class="hidden md:block text-slate-300 text-sm md:text-base mb-4">Focus areas: Data analysis · Machine learning · Geospatial thinking · Optimization</p>
-                    <p class="hidden md:block text-slate-400 text-sm mb-6">Available for internships, collaborations, and research projects. Open to remote and local opportunities.</p>
-
-                    <div class="hidden md:flex flex-wrap items-center gap-3">
-                        <a href="/projects" class="inline-flex items-center px-4 py-2" style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
-                        <a href="/contact" class="inline-flex items-center px-4 py-2" style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact Me</a>
-                    </div>
+    <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto h-full" style="position:relative; z-index:2;">
+        <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 h-full">
+            <!-- Left column (65%) -->
+            <div
+                class="hero-copy hero-copy-anim scroll-hidden w-full lg:w-[65%] text-white h-auto lg:h-full flex flex-col justify-start pt-6 md:pt-0 md:justify-center">
+                <div class="text-sm font-semibold" style="color:#1D9E75; margin-bottom:0.75rem;">Aspiring Data Analyst ·
+                    Year 4</div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-4" style="font-weight:600; color:#ffffff;">
+                    Nariman Osman</h1>
+                <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">I turn data into decisions.</h2>
+                <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">South Sudanese Year 4 data
+                    student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and
+                    beyond. I combine data analysis, machine learning, and web development to build practical,
+                    data-driven solutions.</p>
+                <div class="flex flex-wrap items-center gap-3 mb-6 md:hidden">
+                    <a href="/projects" class="inline-flex items-center px-4 py-2"
+                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
+                    <a href="/contact" class="inline-flex items-center px-4 py-2"
+                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact
+                        Me</a>
                 </div>
+                <p class="hidden md:block text-slate-300 text-sm md:text-base mb-4">Focus areas: Data analysis · Machine
+                    learning · Computer vision · Geospatial thinking · Optimization</p>
+                <p class="hidden md:block text-slate-400 text-sm mb-6">Available for internships, collaborations, and
+                    research projects. Open to remote and local opportunities.</p>
 
-                <!-- Right column (photo) -->
-                <div class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end h-auto lg:h-full items-start lg:items-center mt-6 md:mt-0">
-                    <div id="photo-wrap" class="photo-ring w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[30rem] lg:h-[30rem] overflow-hidden flex items-center justify-center" style="background:#0f2030; aspect-ratio:1/1; box-shadow:0 0 24px rgba(53,184,255,0.45), 0 0 48px rgba(32,201,151,0.25);">
-                        <img src="{% static 'images/profile.jpeg' %}" alt="Nariman" class="w-full h-full object-cover" style="display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; background:#0f2030;" onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
-                        <div id="initials" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; color:#1D9E75; font-weight:700; font-size:36px;">N.O.</div>
-                    </div>
+                <div class="hidden md:flex flex-wrap items-center gap-3">
+                    <a href="/projects" class="inline-flex items-center px-4 py-2"
+                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
+                    <a href="/contact" class="inline-flex items-center px-4 py-2"
+                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact
+                        Me</a>
+                </div>
+            </div>
+
+            <!-- Right column (photo) -->
+            <div
+                class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end h-auto lg:h-full items-start lg:items-center mt-6 md:mt-0">
+                <div id="photo-wrap"
+                    class="photo-ring w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[30rem] lg:h-[30rem] overflow-hidden flex items-center justify-center"
+                    style="background:#0f2030; aspect-ratio:1/1; box-shadow:0 0 24px rgba(53,184,255,0.45), 0 0 48px rgba(32,201,151,0.25);">
+                    <img src="{% static 'images/profile.jpeg' %}" alt="Nariman" class="w-full h-full object-cover"
+                        style="display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; background:#0f2030;"
+                        onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
+                    <div id="initials"
+                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; color:#1D9E75; font-weight:700; font-size:36px;">
+                        N.O.</div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Section 2 — What I Do -->
-    <section class="py-16 lg:py-24">
-        <div class="skills-wrap px-6 md:px-12 lg:px-16 max-w-[1600px] mx-auto">
-            <div class="mb-12 text-center">
-                <div class="text-sm md:text-base font-semibold uppercase mb-3 tracking-[0.22em]" style="color:#1D9E75;">SKILLS</div>
-                <h3 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">What I do</h3>
-                <p class="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto mt-3">Tools and techniques I work with every day</p>
-                <p class="text-slate-500 text-base md:text-lg max-w-4xl mx-auto mt-4 leading-relaxed">
-                    I use these tools to turn raw data into clear decisions, build practical web apps, and present results in a way that is easy to understand and act on.
-                </p>
+<!-- Section 2 — What I Do -->
+<section class="py-16 lg:py-24">
+    <div class="skills-wrap px-6 md:px-10 lg:px-8 max-w-6xl mx-auto">
+        <div class="mb-12 text-center">
+            <div class="text-sm md:text-base font-semibold uppercase mb-3 tracking-[0.22em]" style="color:#1D9E75;">
+                SKILLS</div>
+            <h3 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">What I do</h3>
+            <p class="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto mt-3">Tools and techniques I work with every
+                day</p>
+            <p class="text-slate-500 text-base md:text-lg max-w-4xl mx-auto mt-4 leading-relaxed">
+                I use these tools to turn raw data into clear decisions, build practical web apps, and present results
+                in a way that is easy to understand and act on.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+            <!-- Card 1 — Data Analysis (Blue #3B82F6) -->
+            <div
+                class="skill-card skill-card-1 skill-card-anim scroll-hidden from-bottom group bg-[#0F172A] border border-slate-800/80 rounded-2xl p-6 md:p-7 flex flex-col justify-between border-b-[2.5px] border-b-[#3B82F6] hover:border-slate-700/80 hover:shadow-[0_14px_30px_-8px_rgba(59,130,246,0.22)]">
+                <div>
+                    <!-- Header: Icon + Title + Subtitle -->
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">bar_chart</span>
+                        </div>
+                        <div>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Data
+                                Analysis</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">EXPLORE ·
+                                CLEAN · INTERPRET</p>
+                        </div>
+                    </div>
+
+                    <!-- Technology Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">Python</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">Pandas</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">NumPy</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-[14px] text-[#94A3B8] leading-relaxed">
+                        I transform raw datasets into meaningful insights through data cleaning, exploration, and
+                        statistical analysis, helping uncover patterns and support informed decisions.
+                    </p>
+                </div>
             </div>
 
-            <div class="skills-grid grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-3">
-                <!-- Card 1 — Data Analysis -->
-                <div class="skill-card-anim scroll-hidden bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-blue-500/50 transition-colors duration-300">
-                    <div class="p-6">
-                        <!-- Header: Icon + Title -->
-                        <div class="flex items-start gap-4 mb-4">
-                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-500/20 flex-shrink-0">
-                                <span class="material-symbols-outlined text-blue-400" style="font-size: 24px;">bar_chart</span>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white">Data Analysis</h4>
-                                <p class="text-xs text-slate-400">Explore · Clean · Interpret</p>
-                            </div>
+            <!-- Card 2 — Computer Vision (Cyan #22D3EE) -->
+            <div
+                class="skill-card skill-card-2 skill-card-anim scroll-hidden from-bottom delay-1 group bg-[#0F172A] border border-slate-800/80 rounded-2xl p-6 md:p-7 flex flex-col justify-between border-b-[2.5px] border-b-[#22D3EE] hover:border-slate-700/80 hover:shadow-[0_14px_30px_-8px_rgba(34,211,238,0.22)]">
+                <div>
+                    <!-- Header: Icon + Title + Subtitle -->
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/20 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">visibility</span>
                         </div>
-
-                        <!-- Tools -->
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs rounded bg-blue-500/30 text-blue-300 font-medium">Python</span>
-                            <span class="px-2 py-1 text-xs rounded bg-blue-500/30 text-blue-300 font-medium">Pandas</span>
-                            <span class="px-2 py-1 text-xs rounded bg-blue-500/30 text-blue-300 font-medium">NumPy</span>
-                        </div>
-
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            I clean, organize, and explore datasets to uncover patterns, compare outcomes, and support evidence-based decisions.
-                        </p>
-
-                        <!-- Proficiency Label -->
-                        <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
-                        <!-- Proficiency Bar -->
-                        <div class="h-1 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-blue-500" style="width: 90%;"></div>
+                        <div>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Computer
+                                Vision</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">DETECT ·
+                                TRACK · RECOGNIZE</p>
                         </div>
                     </div>
-                    <div class="h-0.5 bg-blue-500"></div>
+
+                    <!-- Technology Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">OpenCV</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">MediaPipe</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">Python</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-[14px] text-[#94A3B8] leading-relaxed">
+                        I develop computer vision applications that analyze images and videos to detect objects,
+                        recognize visual patterns, and support real-world automation.
+                    </p>
                 </div>
+            </div>
 
-                <!-- Card 2 — Data Visualization -->
-                <div class="skill-card-anim scroll-hidden bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-emerald-500/50 transition-colors duration-300">
-                    <div class="p-6">
-                        <!-- Header: Icon + Title -->
-                        <div class="flex items-start gap-4 mb-4">
-                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-emerald-500/20 flex-shrink-0">
-                                <span class="material-symbols-outlined text-emerald-400" style="font-size: 24px;">scatter_plot</span>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white">Data Visualization</h4>
-                                <p class="text-xs text-slate-400">Chart · Dashboard · Present</p>
-                            </div>
+            <!-- Card 3 — Data Visualization (Green #10B981) -->
+            <div
+                class="skill-card skill-card-3 skill-card-anim scroll-hidden from-bottom delay-2 group bg-[#0F172A] border border-slate-800/80 rounded-2xl p-6 md:p-7 flex flex-col justify-between border-b-[2.5px] border-b-[#10B981] hover:border-slate-700/80 hover:shadow-[0_14px_30px_-8px_rgba(16,185,129,0.22)]">
+                <div>
+                    <!-- Header: Icon + Title + Subtitle -->
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">scatter_plot</span>
                         </div>
-
-                        <!-- Tools -->
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs rounded bg-emerald-500/30 text-emerald-300 font-medium">Power BI</span>
-                            <span class="px-2 py-1 text-xs rounded bg-emerald-500/30 text-emerald-300 font-medium">Tableau</span>
-                            <span class="px-2 py-1 text-xs rounded bg-emerald-500/30 text-emerald-300 font-medium">Matplotlib</span>
-                        </div>
-
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            I turn complex information into charts and dashboards that help people spot trends quickly and present findings with clarity.
-                        </p>
-
-                        <!-- Proficiency Label -->
-                        <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
-                        <!-- Proficiency Bar -->
-                        <div class="h-1 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-emerald-500" style="width: 85%;"></div>
+                        <div>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Data
+                                Visualization</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">VISUALIZE
+                                · EXPLORE · COMMUNICATE</p>
                         </div>
                     </div>
-                    <div class="h-0.5 bg-emerald-500"></div>
+
+                    <!-- Technology Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Power
+                            BI</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Tableau</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Matplotlib</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-[14px] text-[#94A3B8] leading-relaxed">
+                        I turn complex datasets into clear visualizations and interactive dashboards that reveal trends,
+                        highlight patterns, and make information easier to understand.
+                    </p>
                 </div>
+            </div>
 
-                <!-- Card 3 — Database & SQL -->
-                <div class="skill-card-anim scroll-hidden bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-purple-500/50 transition-colors duration-300">
-                    <div class="p-6">
-                        <!-- Header: Icon + Title -->
-                        <div class="flex items-start gap-4 mb-4">
-                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-purple-500/20 flex-shrink-0">
-                                <span class="material-symbols-outlined text-purple-400" style="font-size: 24px;">storage</span>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white">Database &amp; SQL</h4>
-                                <p class="text-xs text-slate-400">Query · Structure · Manage</p>
-                            </div>
+            <!-- Card 4 — Database & SQL (Purple #A855F7) -->
+            <div
+                class="skill-card skill-card-4 skill-card-anim scroll-hidden from-bottom delay-1 group bg-[#0F172A] border border-slate-800/80 rounded-2xl p-6 md:p-7 flex flex-col justify-between border-b-[2.5px] border-b-[#A855F7] hover:border-slate-700/80 hover:shadow-[0_14px_30px_-8px_rgba(168,85,247,0.22)]">
+                <div>
+                    <!-- Header: Icon + Title + Subtitle -->
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/20 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">storage</span>
                         </div>
-
-                        <!-- Tools -->
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs rounded bg-purple-500/30 text-purple-300 font-medium">SQL</span>
-                            <span class="px-2 py-1 text-xs rounded bg-purple-500/30 text-purple-300 font-medium">MySQL</span>
-                            <span class="px-2 py-1 text-xs rounded bg-purple-500/30 text-purple-300 font-medium">PostgreSQL</span>
-                        </div>
-
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            I work with databases to query, structure, and manage information so applications stay organized, fast, and reliable.
-                        </p>
-
-                        <!-- Proficiency Label -->
-                        <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
-                        <!-- Proficiency Bar -->
-                        <div class="h-1 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-purple-500" style="width: 88%;"></div>
+                        <div>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Database
+                                &amp; SQL</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">QUERY ·
+                                DESIGN · MANAGE</p>
                         </div>
                     </div>
-                    <div class="h-0.5 bg-purple-500"></div>
+
+                    <!-- Technology Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">SQL</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">MySQL</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">PostgreSQL</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-[14px] text-[#94A3B8] leading-relaxed">
+                        I design and manage relational databases, write efficient SQL queries, and organize structured
+                        data to support reliable applications and data-driven systems.
+                    </p>
                 </div>
+            </div>
 
-                <!-- Card 4 — Reporting & Dashboards -->
-                <div class="skill-card-anim scroll-hidden bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-amber-500/50 transition-colors duration-300">
-                    <div class="p-6">
-                        <!-- Header: Icon + Title -->
-                        <div class="flex items-start gap-4 mb-4">
-                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-amber-500/20 flex-shrink-0">
-                                <span class="material-symbols-outlined text-amber-400" style="font-size: 24px;">analytics</span>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white">Reporting &amp; Dashboards</h4>
-                                <p class="text-xs text-slate-400">Storytell · Insight · Deliver</p>
-                            </div>
+            <!-- Card 5 — Reporting & Dashboards (Amber #F59E0B) -->
+            <div
+                class="skill-card skill-card-5 skill-card-anim scroll-hidden from-bottom delay-2 group bg-[#0F172A] border border-slate-800/80 rounded-2xl p-6 md:p-7 flex flex-col justify-between border-b-[2.5px] border-b-[#F59E0B] hover:border-slate-700/80 hover:shadow-[0_14px_30px_-8px_rgba(245,158,11,0.22)]">
+                <div>
+                    <!-- Header: Icon + Title + Subtitle -->
+                    <div class="flex items-start gap-3.5 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-xl flex items-center justify-center bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/20 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">analytics</span>
                         </div>
-
-                        <!-- Tools -->
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs rounded bg-amber-500/30 text-amber-300 font-medium">Excel</span>
-                            <span class="px-2 py-1 text-xs rounded bg-amber-500/30 text-amber-300 font-medium">Power BI</span>
-                            <span class="px-2 py-1 text-xs rounded bg-amber-500/30 text-amber-300 font-medium">Storytelling</span>
-                        </div>
-
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            I prepare reports and presentations that explain results clearly, making it easier to share insights with teams and stakeholders.
-                        </p>
-
-                        <!-- Proficiency Label -->
-                        <p class="text-xs text-slate-400 uppercase tracking-wide mb-2">Proficiency</p>
-                        <!-- Proficiency Bar -->
-                        <div class="h-1 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-amber-500" style="width: 92%;"></div>
+                        <div>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Reporting
+                                &amp; Dashboards</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">REPORT ·
+                                PRESENT · COMMUNICATE</p>
                         </div>
                     </div>
-                    <div class="h-0.5 bg-amber-500"></div>
+
+                    <!-- Technology Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Excel</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Power
+                            BI</span>
+                        <span
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Storytelling</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-[14px] text-[#94A3B8] leading-relaxed">
+                        I create structured reports and business dashboards that communicate findings clearly, track
+                        performance, and help stakeholders understand important results.
+                    </p>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Section 3 — Featured Projects -->
-    <section class="pt-6 pb-16 lg:pt-12 lg:pb-24">
-        <div class="projects-wrap px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
-            <div class="mb-8 text-center">
-                <div class="inline-flex items-center px-4 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-[0.16em] shadow mb-3">WORK</div>
-                <h3 class="text-3xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 leading-tight">Featured projects</h3>
-                <div class="w-20 h-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-amber-400 rounded-full mx-auto mt-3"></div>
-                <p class="text-slate-600 max-w-2xl mx-auto mt-3 text-[15px] lg:text-base">A few highlights from my academic and personal work.</p>
+        <!-- Mobile Pagination Dots (visible on phones <= 640px, hidden on tablet and desktop) -->
+        <div id="skills-dots" class="flex sm:hidden justify-center items-center gap-2 mt-4"
+            aria-label="Skills navigation dots">
+            <button type="button"
+                class="skill-dot w-2.5 h-2.5 rounded-full transition-all duration-300 bg-[#1D9E75] scale-125 cursor-pointer focus:outline-none"
+                data-index="0" aria-label="Go to card 1"></button>
+            <button type="button"
+                class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
+                data-index="1" aria-label="Go to card 2"></button>
+            <button type="button"
+                class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
+                data-index="2" aria-label="Go to card 3"></button>
+            <button type="button"
+                class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
+                data-index="3" aria-label="Go to card 4"></button>
+            <button type="button"
+                class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
+                data-index="4" aria-label="Go to card 5"></button>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3 — Featured Projects -->
+<section class="pt-6 pb-16 lg:pt-12 lg:pb-24">
+    <div class="projects-wrap px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
+        <div class="mb-8 text-center">
+            <div
+                class="inline-flex items-center px-4 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-[0.16em] shadow mb-3">
+                WORK</div>
+            <h3 class="text-3xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 leading-tight">Featured
+                projects</h3>
+            <div class="w-20 h-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-amber-400 rounded-full mx-auto mt-3">
+            </div>
+            <p class="text-slate-600 max-w-2xl mx-auto mt-3 text-[15px] lg:text-base">A few highlights from my academic
+                and personal work.</p>
+        </div>
+
+        <div class="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Project 1 -->
+            <div
+                class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
+                <div class="h-48 bg-slate-200 overflow-hidden">
+                    <img src="{% static 'images/climate.avif' %}" alt="Climate & Crop Advisor"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="h-1 bg-emerald-500"></div>
+                <div class="p-6">
+                    <h4 class="font-semibold text-lg mb-2">Climate &amp; Crop Advisor</h4>
+                    <p class="text-sm text-slate-600 mb-4">Correlates climate patterns with crop suitability to support
+                        farming decisions.</p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Python</span>
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Analysis</span>
+                    </div>
+                    <a href="https://climate-forecast.onrender.com/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium hover:bg-emerald-600 transition-colors">View
+                        Project</a>
+                </div>
             </div>
 
-            <div class="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Project 1 -->
-                <div class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
-                    <div class="h-48 bg-slate-200 overflow-hidden">
-                        <img src="{% static 'images/climate.avif' %}" alt="Climate & Crop Advisor" class="w-full h-full object-cover">
-                    </div>
-                    <div class="h-1 bg-emerald-500"></div>
-                    <div class="p-6">
-                        <h4 class="font-semibold text-lg mb-2">Climate &amp; Crop Advisor</h4>
-                        <p class="text-sm text-slate-600 mb-4">Correlates climate patterns with crop suitability to support farming decisions.</p>
-                        <div class="flex gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Python</span>
-                            <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Analysis</span>
-                        </div>
-                        <a href="https://climate-forecast.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium hover:bg-emerald-600 transition-colors">View Project</a>
-                    </div>
+            <!-- Project 2 -->
+            <div
+                class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
+                <div class="h-48 bg-slate-200 overflow-hidden">
+                    <img src="{% static 'images/academic.jpg' %}" alt="Academic Performance Dashboard"
+                        class="w-full h-full object-cover">
                 </div>
-
-                <!-- Project 2 -->
-                <div class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
-                    <div class="h-48 bg-slate-200 overflow-hidden">
-                        <img src="{% static 'images/academic.jpg' %}" alt="Academic Performance Dashboard" class="w-full h-full object-cover">
+                <div class="h-1 bg-blue-500"></div>
+                <div class="p-6">
+                    <h4 class="font-semibold text-lg mb-2">Academic Performance Dashboard</h4>
+                    <p class="text-sm text-slate-600 mb-4">Visualizes student performance trends and flags at-risk
+                        students.</p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Power BI</span>
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Dashboard</span>
                     </div>
-                    <div class="h-1 bg-blue-500"></div>
-                    <div class="p-6">
-                        <h4 class="font-semibold text-lg mb-2">Academic Performance Dashboard</h4>
-                        <p class="text-sm text-slate-600 mb-4">Visualizes student performance trends and flags at-risk students.</p>
-                        <div class="flex gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Power BI</span>
-                            <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Dashboard</span>
-                        </div>
-                        <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">View Project</a>
-                    </div>
+                    <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">View
+                        Project</a>
                 </div>
+            </div>
 
-                <!-- Project 3 -->
-                <div class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
-                    <div class="h-48 bg-slate-200 overflow-hidden">
-                        <img src="{% static 'images/youtube.jpg' %}" alt="YouTube Clone Project" class="w-full h-full object-cover">
+            <!-- Project 3 -->
+            <div
+                class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
+                <div class="h-48 bg-slate-200 overflow-hidden">
+                    <img src="{% static 'images/youtube.jpg' %}" alt="YouTube Clone Project"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="h-1 bg-amber-400"></div>
+                <div class="p-6">
+                    <h4 class="font-semibold text-lg mb-2">YouTube Clone Project</h4>
+                    <p class="text-sm text-slate-600 mb-4">Content platform focused on database modeling and user
+                        interaction data.</p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">SQL</span>
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Full-stack</span>
                     </div>
-                    <div class="h-1 bg-amber-400"></div>
-                    <div class="p-6">
-                        <h4 class="font-semibold text-lg mb-2">YouTube Clone Project</h4>
-                        <p class="text-sm text-slate-600 mb-4">Content platform focused on database modeling and user interaction data.</p>
-                        <div class="flex gap-2 mb-4">
-                            <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">SQL</span>
-                            <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Full-stack</span>
-                        </div>
-                        <a href="https://nariman-movie-recommendation.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-colors">View Project</a>
-                    </div>
+                    <a href="https://nariman-movie-recommendation.onrender.com/" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center px-4 py-2 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-colors">View
+                        Project</a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Section 4 — Metrics -->
-    <section class="py-12 lg:py-16">
-        <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-                <div class="scroll-hidden from-bottom bg-white border border-slate-200 rounded-xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-slate-900">3+</div>
-                    <p class="text-sm text-slate-600 mt-1">Projects Delivered</p>
+<!-- Section 4 — Metrics -->
+<section id="metrics-section" class="py-12 lg:py-16" tabindex="-1">
+    <div class="px-4 sm:px-8 md:px-12 lg:px-20 max-w-6xl mx-auto">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 items-stretch">
+            <!-- Card 1: Projects Delivered -->
+            <div class="metric-card group scroll-hidden from-bottom bg-white border-x border-b border-slate-200/90 border-t-[3.5px] border-t-[#1D9E75] rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-sm flex flex-col items-center justify-between">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 mb-3 transition-transform duration-200 group-hover:scale-105">
+                    <span class="material-symbols-outlined text-[22px]">folder</span>
                 </div>
-                <div class="scroll-hidden from-bottom bg-white border border-slate-200 rounded-xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-slate-900">2</div>
-                    <p class="text-sm text-slate-600 mt-1">Live Dashboards</p>
+                <div id="stat-projects" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">6+</div>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Projects Delivered</p>
+            </div>
+
+            <!-- Card 2: Dashboards Built -->
+            <div class="metric-card group scroll-hidden from-bottom delay-1 bg-white border-x border-b border-slate-200/90 border-t-[3.5px] border-t-[#1D9E75] rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-sm flex flex-col items-center justify-between">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 mb-3 transition-transform duration-200 group-hover:scale-105">
+                    <span class="material-symbols-outlined text-[22px]">bar_chart</span>
                 </div>
-                <div class="scroll-hidden from-bottom bg-white border border-slate-200 rounded-xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-slate-900">5+</div>
-                    <p class="text-sm text-slate-600 mt-1">Tools in Daily Use</p>
+                <div id="stat-dashboards" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">3</div>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Dashboards Built</p>
+            </div>
+
+            <!-- Card 3: Tools in Daily Use -->
+            <div class="metric-card group scroll-hidden from-bottom delay-2 bg-white border-x border-b border-slate-200/90 border-t-[3.5px] border-t-[#1D9E75] rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-sm flex flex-col items-center justify-between">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/20 mb-3 transition-transform duration-200 group-hover:scale-105">
+                    <span class="material-symbols-outlined text-[22px]">build</span>
                 </div>
-                <div class="scroll-hidden from-bottom bg-white border border-slate-200 rounded-xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-slate-900">Year 3</div>
-                    <p class="text-sm text-slate-600 mt-1">Data Analyst Track</p>
+                <div id="stat-tools" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">8+</div>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Tools in Daily Use</p>
+            </div>
+
+            <!-- Card 4: Computer Vision Projects -->
+            <div class="metric-card group scroll-hidden from-bottom delay-3 bg-white border-x border-b border-slate-200/90 border-t-[3.5px] border-t-[#1D9E75] rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-sm flex flex-col items-center justify-between">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/20 mb-3 transition-transform duration-200 group-hover:scale-105">
+                    <span class="material-symbols-outlined text-[22px]">visibility</span>
                 </div>
+                <div id="stat-cv" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">5+</div>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Computer Vision Projects</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Section 5 — Featured Case Study -->
-    <section class="py-12 lg:py-16">
-        <div class="w-[98vw] mx-auto px-0">
-            <div class="scroll-hidden from-bottom rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-2">
-                    <div class="p-7 lg:p-10">
-                        <div class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 mb-3">Case Study</div>
-                        <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-3">Academic Performance Dashboard</h4>
-                        <p class="text-slate-600 mb-6">Built an interactive dashboard to visualize student results, identify trends, and flag at-risk learners early for timely intervention.</p>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                            <div class="bg-slate-50 rounded-lg p-4">
-                                <div class="text-xs uppercase text-slate-500 mb-1">Problem</div>
-                                <p class="text-sm text-slate-700">Raw records made trend analysis and risk detection slow.</p>
-                            </div>
-                            <div class="bg-slate-50 rounded-lg p-4">
-                                <div class="text-xs uppercase text-slate-500 mb-1">Approach</div>
-                                <p class="text-sm text-slate-700">Cleaned data, created KPIs, and built filterable visuals.</p>
-                            </div>
-                            <div class="bg-slate-50 rounded-lg p-4">
-                                <div class="text-xs uppercase text-slate-500 mb-1">Result</div>
-                                <p class="text-sm text-slate-700">Faster reporting and clearer insights for decision-making.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">Power BI</span>
-                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">Data Cleaning</span>
-                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">SQL</span>
-                        </div>
-
-                        <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-3 bg-[#1a2b42] text-white rounded-lg font-semibold hover:bg-[#122033] transition-colors">View Full Case Study</a>
+<!-- Section 5 — Featured Case Study -->
+<section class="py-12 lg:py-16">
+    <div class="w-[98vw] mx-auto px-0">
+        <div class="scroll-hidden from-bottom rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-7 lg:p-10">
+                    <div class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 mb-3">Case Study
                     </div>
-                    <div class="h-72 lg:h-auto bg-slate-200">
-                        <img src="{% static 'images/academic.jpg' %}" alt="Featured case study preview" class="w-full h-full object-cover">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-3">Academic Performance Dashboard
+                    </h4>
+                    <p class="text-slate-600 mb-6">Built an interactive dashboard to visualize student results, identify
+                        trends, and flag at-risk learners early for timely intervention.</p>
 
-    <!-- Section 6 — Contact (inline, no card) -->
-    <section class="py-14">
-        <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
-            <div class="from-bottom flex flex-col lg:flex-row items-center justify-between gap-6">
-                <div class="max-w-2xl">
-                    <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-2">Looking for a Data Analyst Intern?</h4>
-                    <p class="text-slate-600">I am open to internships and collaborative projects where data can drive meaningful decisions.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <div class="text-xs uppercase text-slate-500 mb-1">Problem</div>
+                            <p class="text-sm text-slate-700">Raw records made trend analysis and risk detection slow.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <div class="text-xs uppercase text-slate-500 mb-1">Approach</div>
+                            <p class="text-sm text-slate-700">Cleaned data, created KPIs, and built filterable visuals.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <div class="text-xs uppercase text-slate-500 mb-1">Result</div>
+                            <p class="text-sm text-slate-700">Faster reporting and clearer insights for decision-making.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">Power
+                            BI</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">Data
+                            Cleaning</span>
+                        <span
+                            class="px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">SQL</span>
+                    </div>
+
+                    <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center px-5 py-3 bg-[#1a2b42] text-white rounded-lg font-semibold hover:bg-[#122033] transition-colors">View
+                        Full Case Study</a>
                 </div>
-                <div class="flex gap-3">
-                    <a href="/contact" class="inline-flex items-center px-5 py-3 bg-[#1D9E75] text-white rounded-md font-semibold hover:bg-[#178761] transition-colors">Get in Touch</a>
-                    <a href="/projects" class="inline-flex items-center px-5 py-3 border border-slate-300 text-slate-700 rounded-md font-semibold hover:bg-slate-50 transition-colors">View All Projects</a>
+                <div class="h-72 lg:h-auto bg-slate-200">
+                    <img src="{% static 'images/academic.jpg' %}" alt="Featured case study preview"
+                        class="w-full h-full object-cover">
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
+<!-- Section 6 — Contact (inline, no card) -->
+<section class="py-14">
+    <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
+        <div class="from-bottom flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-2">Looking for a Data Analyst Intern?
+                </h4>
+                <p class="text-slate-600">I am open to internships and collaborative projects where data can drive
+                    meaningful decisions.</p>
+            </div>
+            <div class="flex gap-3">
+                <a href="/contact"
+                    class="inline-flex items-center px-5 py-3 bg-[#1D9E75] text-white rounded-md font-semibold hover:bg-[#178761] transition-colors">Get
+                    in Touch</a>
+                <a href="/projects"
+                    class="inline-flex items-center px-5 py-3 border border-slate-300 text-slate-700 rounded-md font-semibold hover:bg-slate-50 transition-colors">View
+                    All Projects</a>
+            </div>
+        </div>
+    </div>
+</section>
 </div>
 </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const slider = document.querySelector('.skills-grid');
+        const dotsContainer = document.getElementById('skills-dots');
+        if (!slider || !dotsContainer) return;
+
+        const dots = Array.from(dotsContainer.querySelectorAll('.skill-dot'));
+        const cards = Array.from(slider.querySelectorAll('.skill-card'));
+        if (!dots.length || !cards.length) return;
+
+        let activeIndex = 0;
+
+        function updateActiveDot(index) {
+            if (index === activeIndex && dots[index].classList.contains('scale-125')) return;
+            activeIndex = index;
+            dots.forEach((dot, i) => {
+                const isActive = i === index;
+                if (isActive) {
+                    dot.classList.add('bg-[#1D9E75]', 'scale-125', 'w-2.5', 'h-2.5');
+                    dot.classList.remove('bg-slate-400/40', 'w-2', 'h-2');
+                } else {
+                    dot.classList.remove('bg-[#1D9E75]', 'scale-125', 'w-2.5', 'h-2.5');
+                    dot.classList.add('bg-slate-400/40', 'w-2', 'h-2');
+                }
+            });
+        }
+
+        function syncActiveCard() {
+            const sliderCenter = slider.scrollLeft + slider.clientWidth / 2;
+            let closestIndex = 0;
+            let minDistance = Infinity;
+
+            cards.forEach((card, index) => {
+                const cardCenter = card.offsetLeft + card.clientWidth / 2;
+                const distance = Math.abs(sliderCenter - cardCenter);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            updateActiveDot(closestIndex);
+        }
+
+        // Scroll listener with requestAnimationFrame for smooth dot synchronization
+        let ticking = false;
+        slider.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(function () {
+                    syncActiveCard();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Click dot to scroll smoothly to that card
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', function () {
+                const card = cards[index];
+                if (card) {
+                    const targetScroll = card.offsetLeft - (slider.clientWidth - card.clientWidth) / 2;
+                    slider.scrollTo({ left: targetScroll, behavior: 'smooth' });
+                    updateActiveDot(index);
+                }
+            });
+        });
+
+        // Mouse drag support for smooth swipe testing on desktop / devtools mobile emulation
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        slider.addEventListener('mousedown', function (e) {
+            if (window.innerWidth > 640) return;
+            isDown = true;
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+            slider.style.cursor = 'grabbing';
+            slider.style.userSelect = 'none';
+        });
+
+        window.addEventListener('mouseup', function () {
+            if (!isDown) return;
+            isDown = false;
+            slider.style.cursor = '';
+            slider.style.userSelect = '';
+            syncActiveCard();
+        });
+
+        slider.addEventListener('mousemove', function (e) {
+            if (!isDown || window.innerWidth > 640) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+
+        // ========================================================
+        // Section 4 — Animated Statistics Counter
+        // Triggers count-up whenever scrolled into view (up or down) or focused
+        // ========================================================
+        (function initMetricsCounter() {
+            const metricsSection = document.getElementById('metrics-section');
+            if (!metricsSection) return;
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const config = window.PORTFOLIO_METRICS || [
+                { id: 'stat-projects', value: 6, suffix: '+', label: 'Projects Delivered' },
+                { id: 'stat-dashboards', value: 3, suffix: '', label: 'Dashboards Built' },
+                { id: 'stat-tools', value: 8, suffix: '+', label: 'Tools in Daily Use' },
+                { id: 'stat-cv', value: 5, suffix: '+', label: 'Computer Vision Projects' }
+            ];
+
+            let animFrameId = null;
+            let isInView = false;
+
+            function renderFinalValues() {
+                if (animFrameId) {
+                    cancelAnimationFrame(animFrameId);
+                    animFrameId = null;
+                }
+                config.forEach(item => {
+                    const el = document.getElementById(item.id);
+                    if (el) {
+                        el.textContent = item.value + (item.suffix || '');
+                    }
+                });
+            }
+
+            function resetToZero() {
+                if (animFrameId) {
+                    cancelAnimationFrame(animFrameId);
+                    animFrameId = null;
+                }
+                config.forEach(item => {
+                    const el = document.getElementById(item.id);
+                    if (el) {
+                        el.textContent = '0' + (item.suffix || '');
+                    }
+                });
+            }
+
+            function animateCounters() {
+                if (prefersReducedMotion) {
+                    renderFinalValues();
+                    return;
+                }
+
+                if (animFrameId) {
+                    cancelAnimationFrame(animFrameId);
+                    animFrameId = null;
+                }
+
+                // Reset numbers to 0 with suffix before starting
+                config.forEach(item => {
+                    const el = document.getElementById(item.id);
+                    if (el) {
+                        el.textContent = '0' + (item.suffix || '');
+                    }
+                });
+
+                const duration = 1500; // 1.5 seconds
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    // Smooth ease-out cubic
+                    const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+                    config.forEach(item => {
+                        const el = document.getElementById(item.id);
+                        if (el) {
+                            const currentVal = Math.round(easedProgress * item.value);
+                            el.textContent = currentVal + (item.suffix || '');
+                        }
+                    });
+
+                    if (progress < 1) {
+                        animFrameId = requestAnimationFrame(update);
+                    } else {
+                        renderFinalValues();
+                    }
+                }
+
+                animFrameId = requestAnimationFrame(update);
+            }
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!isInView) {
+                                isInView = true;
+                                animateCounters();
+                            }
+                        } else {
+                            if (isInView) {
+                                isInView = false;
+                                resetToZero();
+                            }
+                        }
+                    });
+                }, {
+                    root: null,
+                    threshold: 0.15
+                });
+
+                observer.observe(metricsSection);
+            } else {
+                animateCounters();
+            }
+
+            // Also trigger count-up when section comes to focus
+            metricsSection.addEventListener('focusin', function () {
+                animateCounters();
+            });
+        })();
+    });
+</script>
 {% endblock %}

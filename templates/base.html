@@ -1,380 +1,808 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>{% block title %}Nariman - Data Science Portfolio{% endblock %}</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    "primary": "#001f3f", 
-                    "primary-light": "#003366", 
-                    "accent": "#ff6347", 
-                    "background-light": "#F8F8F8", 
-                    "text-main": "#f8fafc", 
-                    "text-muted": "#94a3b8", 
-                },
-                fontFamily: {
-                    "display": ["Manrope", "sans-serif"]
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{% block title %}Nariman - Data Science Portfolio{% endblock %}</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001f3f",
+                        "primary-light": "#003366",
+                        "accent": "#ff6347",
+                        "background-light": "#F8F8F8",
+                        "text-main": "#f8fafc",
+                        "text-muted": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
                 },
             },
-        },
-    }
-</script>
-<style>
-    :root { --site-header-height: 40px; }
-    .material-symbols-outlined {
-        font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        vertical-align: middle;
-    }
-    .bg-gradient-page-light {
-        background: radial-gradient(circle at top right, #f8fafc, #f1f5f9);
-    }
-    .glass {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-    }
-    /* Clean dark navy navbar */
-    .liquid-glass {
-        background: #2a3d52;
-        padding: 6px 0;
-        transition: all 220ms ease;
-    }
-    .nav-mobile {
-        transform-origin: top center;
-        transition: transform 250ms cubic-bezier(.2,.9,.2,1), opacity 200ms ease;
-    }
-    .nav-mobile.hidden { transform: translateY(-6px) scaleY(.98); opacity: 0; pointer-events: none; }
-    .nav-mobile.open { transform: translateY(0) scaleY(1); opacity: 1; pointer-events: auto; }
-    /* Mobile nav uses same dark navy styling */
-    .nav-mobile .liquid-glass {
-        background: #1a2740;
-        border-radius: 8px;
-        padding: 8px 0;
-    }
-    .nav-mobile .nav-pill {
-        display: block;
-        width: 100%;
-        text-align: left;
-        padding: 10px 14px;
-        margin: 4px 0;
-    }
-    .nav-mobile .nav-pill:hover {
-        background: rgba(255,255,255,0.08);
-        border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.15);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-    .nav-mobile .nav-pill.active {
-        background: rgba(255,255,255,0.1);
-        border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.2);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-    /* Centered nav and clean pill styling */
-    .nav-center { position: static; transform: none; display: flex; gap: 1.5rem; align-items: center; margin-left: auto; }
-    .nav-pill {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8px 14px;
-        border-radius: 0;
-        background: transparent;
-        border: none;
-        color: #ffffff;
-        font-weight: 500;
-        font-size: 14px;
-        letter-spacing: 0.3px;
-        opacity: 0.75;
-        transition: opacity 200ms ease, background 200ms ease, border 200ms ease, backdrop-filter 200ms ease, border-radius 200ms ease;
-        cursor: pointer;
-    }
-    .nav-pill:hover {
-        opacity: 1.0;
-        background: rgba(255,255,255,0.08);
-        border-radius: 12px;
-        border: 1px solid rgba(255,255,255,0.15);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-    .nav-pill:focus { outline: 2px solid rgba(255,255,255,0.15); outline-offset: -4px; }
-    /* Active pill style (selected) - with liquid glass effect */
-    .nav-pill.active {
-        opacity: 1.0;
-        background: rgba(255,255,255,0.1);
-        border-radius: 12px;
-        border: 1px solid rgba(255,255,255,0.2);
-        font-weight: 600;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-    .brand-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 6px 12px;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        color: #fff;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-    }
-    .brand-logo::before {
-        content: "";
-        width: 10px;
-        height: 10px;
-        border-radius: 9999px;
-        background: linear-gradient(135deg, #60a5fa, #22d3ee);
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
-        flex-shrink: 0;
-    }
-    .brand-logo-text {
-        font-size: 1.05rem;
-        font-weight: 900;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        line-height: 1;
-    }
-    
-    .text-gradient {
-        background: linear-gradient(to right, #3b82f6, #60a5fa);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    
-    @keyframes led-rotate {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-    
-    .led-btn {
-        position: relative;
-        overflow: hidden;
-        z-index: 1;
-        background: #000; /* Dark background for visibility */
-    }
-    .led-btn::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: conic-gradient(transparent, transparent, transparent, #3b82f6);
-        animation: led-rotate 4s linear infinite;
-        z-index: -2;
-    }
-    .led-btn::after {
-        content: "";
-        position: absolute;
-        inset: 2px;
-        background: inherit;
-        border-radius: inherit;
-        z-index: -1;
-    }
-    
-    @keyframes circulating {
-        0% { transform: scale(1) rotate(0deg); }
-        50% { transform: scale(1.05) rotate(2deg); }
-        100% { transform: scale(1) rotate(0deg); }
-    }
-    
-    .profile-glow {
-        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.1);
-        animation: circulating 10s ease-in-out infinite;
-    }
+        }
+    </script>
+    <style>
+        :root {
+            --site-header-height: 56px;
+        }
 
-    /* Scroll animations */
-    .scroll-hidden {
-        opacity: 0;
-        transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .scroll-hidden.from-bottom { transform: translateY(80px); }
-    .scroll-hidden.from-left { transform: translateX(-80px); }
-    .scroll-visible {
-        opacity: 1 !important;
-        transform: translate(0) !important;
-    }
-    /* Reveal delays for staggered cards */
-    .delay-1 { transition-delay: 100ms; }
-    .delay-2 { transition-delay: 200ms; }
-    .delay-3 { transition-delay: 300ms; }
-    .delay-4 { transition-delay: 400ms; }
-    .delay-5 { transition-delay: 500ms; }
-    .delay-6 { transition-delay: 600ms; }
-    
-    {% block extra_css %}{% endblock %}
-</style>
-<meta name="google-site-verification" content="rXP7jO5R5a8kEYXI3aC6EwroWKXJVMgpI8diS5bSJr4" />
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .bg-gradient-page-light {
+            background: radial-gradient(circle at top right, #f8fafc, #f1f5f9);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========================================================
+       Apple iOS-Inspired Liquid Glass Navbar
+       ======================================================== */
+        .liquid-glass {
+            background: #1a2b42;
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+            transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* iOS Segmented Floating Tab Bar Track - expands across remaining space */
+        .liquid-tabbar {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 100%;
+            max-width: 900px;
+            background: rgba(58, 68, 86, 0.65);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            padding: 5px 8px;
+            box-shadow:
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.18),
+                inset 0 -1px 2px 0 rgba(0, 0, 0, 0.35),
+                0 8px 26px -4px rgba(2, 6, 23, 0.45);
+            user-select: none;
+        }
+
+        /* Track inside which the morphing liquid indicator moves */
+        .liquid-indicator-track {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 8px;
+            right: 8px;
+            pointer-events: none;
+            border-radius: 9999px;
+            overflow: visible;
+            z-index: 1;
+        }
+
+        /* Liquid Morphing Pill Indicator */
+        .liquid-morph-indicator {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            opacity: 0;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow:
+                0 4px 16px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.6),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.15),
+                0 0 20px rgba(56, 189, 248, 0.35),
+                0 0 35px rgba(29, 158, 117, 0.22);
+            transform-origin: center center;
+            transition:
+                left 0.45s cubic-bezier(0.34, 1.45, 0.64, 1),
+                width 0.45s cubic-bezier(0.34, 1.45, 0.64, 1),
+                transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1),
+                opacity 0.25s ease;
+            will-change: left, width, transform, opacity;
+        }
+
+        /* Apple Liquid Glass top specular reflection */
+        .liquid-morph-indicator .liquid-specular {
+            position: absolute;
+            top: 1px;
+            left: 12%;
+            right: 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        /* Ambient fluid glow under the indicator */
+        .liquid-morph-indicator .liquid-glow {
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28), transparent 70%);
+            filter: blur(4px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Tabs Container - evenly spreads content with wide comfortable gap */
+        .liquid-tabs-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 4px;
+            gap: clamp(0.75rem, 2.5vw, 3rem);
+            z-index: 2;
+        }
+
+        /* Desktop Navigation Pill Links */
+        .nav-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 22px;
+            border-radius: 9999px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            transition: color 220ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-pill:hover {
+            color: #ffffff;
+        }
+
+        .nav-pill:active {
+            transform: scale(0.95);
+        }
+
+        .nav-pill.active {
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+        }
+
+        .nav-pill:focus-visible {
+            outline: 2px solid rgba(56, 189, 248, 0.5);
+            outline-offset: 2px;
+        }
+
+        /* ========================================================
+       Mobile iOS Liquid Glass Navigation
+       ======================================================== */
+        .nav-mobile {
+            transform-origin: top center;
+            transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+        }
+
+        .nav-mobile.hidden {
+            transform: translateY(-8px) scale(0.98);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .nav-mobile.open {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-liquid-glass {
+            background: #1a2b42;
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            padding: 6px;
+        }
+
+        .mobile-tab-track {
+            position: relative;
+        }
+
+        .mobile-liquid-indicator {
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            top: 0;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 4px 14px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4),
+                0 0 20px rgba(56, 189, 248, 0.25);
+            transition: top 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.2s ease;
+            opacity: 0;
+            pointer-events: none;
+            will-change: top, transform, opacity;
+        }
+
+        .mobile-nav-pill {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 44px;
+            padding: 0 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.75);
+            transition: color 200ms ease, transform 150ms ease;
+            text-decoration: none;
+            z-index: 2;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-nav-pill:active {
+            transform: scale(0.97);
+        }
+
+        .mobile-nav-pill.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .brand-logo::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #60a5fa, #22d3ee);
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+            flex-shrink: 0;
+        }
+
+        .brand-logo-text {
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes led-rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .led-btn {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            background: #000;
+            /* Dark background for visibility */
+        }
+
+        .led-btn::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, #3b82f6);
+            animation: led-rotate 4s linear infinite;
+            z-index: -2;
+        }
+
+        .led-btn::after {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            background: inherit;
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        @keyframes circulating {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.05) rotate(2deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .profile-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.1);
+            animation: circulating 10s ease-in-out infinite;
+        }
+
+        /* Scroll animations */
+        .scroll-hidden {
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .scroll-hidden.from-bottom {
+            transform: translateY(80px);
+        }
+
+        .scroll-hidden.from-left {
+            transform: translateX(-80px);
+        }
+
+        .scroll-visible {
+            opacity: 1 !important;
+            transform: translate(0) !important;
+        }
+
+        /* Reveal delays for staggered cards */
+        .delay-1 {
+            transition-delay: 100ms;
+        }
+
+        .delay-2 {
+            transition-delay: 200ms;
+        }
+
+        .delay-3 {
+            transition-delay: 300ms;
+        }
+
+        .delay-4 {
+            transition-delay: 400ms;
+        }
+
+        .delay-5 {
+            transition-delay: 500ms;
+        }
+
+        .delay-6 {
+            transition-delay: 600ms;
+        }
+
+            {
+            % block extra_css %
+        }
+
+            {
+            % endblock %
+        }
+    </style>
+    <meta name="google-site-verification" content="rXP7jO5R5a8kEYXI3aC6EwroWKXJVMgpI8diS5bSJr4" />
 </head>
-<body class="bg-gradient-page-light min-h-screen text-slate-900 font-display overflow-x-hidden antialiased selection:bg-blue-500 selection:text-white">
-<div class="relative flex min-h-screen w-full flex-col group/design-root">
-<header class="sticky top-0 z-50 w-full relative">
-    <div class="liquid-glass">
-        <div class="px-6 md:px-12 lg:px-24 flex h-10 items-center justify-between w-[98%] max-w-none mx-auto relative">
-            <div class="flex items-center gap-4">
-                <a class="flex items-center gap-2 group" href="/">
-                    <span class="brand-logo">
-                        <span class="brand-logo-text">Nariman</span>
-                    </span>
-                </a>
-            </div>
 
-            <nav class="hidden md:flex items-center gap-6 ml-auto">
-                <a class="nav-pill" href="/">Home</a>
-                <a class="nav-pill" href="/about">About</a>
-                <a class="nav-pill" href="/projects">Projects</a>
-                <a class="nav-pill" href="/blog">Blog</a>
-                <a class="nav-pill" href="/contact">Contact Me</a>
-            </nav>
+<body
+    class="bg-gradient-page-light min-h-screen text-slate-900 font-display overflow-x-hidden antialiased selection:bg-blue-500 selection:text-white">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root">
+        <header class="sticky top-0 z-50 w-full relative" id="site-header">
+            <div class="liquid-glass">
+                <div
+                    class="px-6 md:px-12 lg:px-24 flex h-14 items-center justify-between w-[98%] max-w-none mx-auto relative">
+                    <div class="flex items-center gap-4">
+                        <a class="flex items-center gap-2 group brand-link" href="/" aria-label="Nariman Osman Home">
+                            <span class="brand-logo">
+                                <span class="brand-logo-text">Nariman</span>
+                            </span>
+                        </a>
+                    </div>
 
-            <!-- Mobile: hamburger -->
-            <button id="nav-toggle" aria-controls="mobile-nav" aria-expanded="false" class="md:hidden p-3 -m-3 rounded-full hover:bg-white/5 transition-colors text-white">
-                <span id="nav-icon" class="material-symbols-outlined">menu</span>
-            </button>
-        </div>
-    </div>
+                    <!-- Desktop: iOS Liquid Morphing Tab Bar - expanded to occupy available space -->
+                    <nav class="hidden md:flex items-center flex-1 justify-end ml-8 lg:ml-14 min-w-0"
+                        aria-label="Main Navigation">
+                        <div class="liquid-tabbar" id="liquid-tabbar">
+                            <!-- Liquid Morphing Indicator Pill with glass specular reflection & ambient glow -->
+                            <div class="liquid-indicator-track" aria-hidden="true">
+                                <div class="liquid-morph-indicator" id="liquid-morph-indicator">
+                                    <span class="liquid-specular"></span>
+                                    <span class="liquid-glow"></span>
+                                </div>
+                            </div>
 
-    <!-- Mobile nav panel -->
-    <div id="mobile-nav" class="nav-mobile hidden md:hidden absolute left-0 right-0 top-full mt-2 px-6">
-        <div class="liquid-glass">
-            <div class="flex flex-col">
-                <a class="nav-pill text-left" href="/">Home</a>
-                <a class="nav-pill text-left" href="/about">About</a>
-                <a class="nav-pill text-left" href="/projects">Projects</a>
-                <a class="nav-pill text-left" href="/blog">Blog</a>
-                <a class="nav-pill text-left" href="/contact">Contact Me</a>
-            </div>
-        </div>
-    </div>
-</header>
+                            <!-- Navigation Items -->
+                            <div class="liquid-tabs-container">
+                                <a class="nav-pill" href="/">Home</a>
+                                <a class="nav-pill" href="/about">About</a>
+                                <a class="nav-pill" href="/projects">Projects</a>
+                                <a class="nav-pill" href="/blog">Blog</a>
+                                <a class="nav-pill" href="/contact">Contact Me</a>
+                            </div>
+                        </div>
+                    </nav>
 
-<main class="flex-grow">
-    {% block content %}
-    {% endblock %}
-</main>
-
-<footer class="py-12 border-t border-slate-200 bg-slate-50 text-slate-900">
-    <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-start gap-12">
-            <div class="flex flex-col gap-6 max-w-sm">
-                <a class="flex items-center gap-2 group" href="/">
-                    <span class="brand-logo !bg-slate-900 !border-slate-700">
-                        <span class="brand-logo-text text-white">Nariman</span>
-                    </span>
-                </a>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                    Dedicated to transforming complex data into significant socio-economic impact across healthcare and education in Africa.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-12 md:gap-24">
-                <div class="flex flex-col gap-4">
-                    <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Navigation</h4>
-                    <a href="/" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Home</a>
-                    <a href="/about" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">About</a>
-                    <a href="/projects" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Projects</a>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Connect</h4>
-                    <a href="https://www.linkedin.com/in/nariman-osman-b9a8783a3/" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">LinkedIn</a>
-                    <a href="https://x.com/NarimanOsman18" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Twitter/X</a>
-                    <a href="https://github.com/NarimanOusman/" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">GitHub</a>
-                    <a href="https://www.facebook.com/share/18TeRe51rZ/" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Facebook</a>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Legal</h4>
-                    <p class="text-xs text-slate-500">© 2026 Nariman Osman</p>
+                    <!-- Mobile: hamburger -->
+                    <button id="nav-toggle" aria-controls="mobile-nav" aria-expanded="false"
+                        class="md:hidden p-2.5 rounded-full hover:bg-white/10 active:scale-90 transition-all text-white flex items-center justify-center"
+                        aria-label="Toggle Navigation Menu">
+                        <span id="nav-icon" class="material-symbols-outlined text-[24px]">menu</span>
+                    </button>
                 </div>
             </div>
-        </div>
+
+            <!-- Mobile nav panel (iOS Liquid Glass Card) -->
+            <div id="mobile-nav" class="nav-mobile hidden md:hidden absolute left-0 right-0 top-full mt-2 px-6">
+                <div class="mobile-liquid-glass">
+                    <div class="mobile-tab-track" id="mobile-tab-track">
+                        <div class="mobile-liquid-indicator" id="mobile-liquid-indicator"></div>
+                        <div class="flex flex-col relative z-10">
+                            <a class="mobile-nav-pill" href="/">
+                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">home</span>
+                                <span>Home</span>
+                            </a>
+                            <a class="mobile-nav-pill" href="/about">
+                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">person</span>
+                                <span>About</span>
+                            </a>
+                            <a class="mobile-nav-pill" href="/projects">
+                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">code_blocks</span>
+                                <span>Projects</span>
+                            </a>
+                            <a class="mobile-nav-pill" href="/blog">
+                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">article</span>
+                                <span>Blog</span>
+                            </a>
+                            <a class="mobile-nav-pill" href="/contact">
+                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">chat</span>
+                                <span>Contact Me</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer class="py-12 border-t border-slate-200 bg-slate-50 text-slate-900">
+            <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                    <div class="flex flex-col gap-6 max-w-sm">
+                        <a class="flex items-center gap-2 group" href="/">
+                            <span class="brand-logo !bg-slate-900 !border-slate-700">
+                                <span class="brand-logo-text text-white">Nariman</span>
+                            </span>
+                        </a>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Dedicated to transforming complex data into significant socio-economic impact across
+                            healthcare and education in Africa.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-12 md:gap-24">
+                        <div class="flex flex-col gap-4">
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Navigation</h4>
+                            <a href="/" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+                            <a href="/about"
+                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">About</a>
+                            <a href="/projects"
+                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Projects</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Connect</h4>
+                            <a href="https://www.linkedin.com/in/nariman-osman-b9a8783a3/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">LinkedIn</a>
+                            <a href="https://x.com/NarimanOsman18" target="_blank" rel="noopener noreferrer"
+                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Twitter/X</a>
+                            <a href="https://github.com/NarimanOusman/" target="_blank" rel="noopener noreferrer"
+                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">GitHub</a>
+                            <a href="https://www.facebook.com/share/18TeRe51rZ/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Facebook</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Legal</h4>
+                            <p class="text-xs text-slate-500">© 2026 Nariman Osman</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Scroll Animation Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('scroll-visible');
+                    } else {
+                        entry.target.classList.remove('scroll-visible');
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.scroll-hidden').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // ========================================================
+            // iOS Liquid Morphing Tab Bar Navigation Logic
+            // ========================================================
+            (function initLiquidNavigation() {
+                const desktopTrack = document.getElementById('liquid-tabbar');
+                const desktopIndicatorTrack = desktopTrack ? desktopTrack.querySelector('.liquid-indicator-track') : null;
+                const desktopIndicator = document.getElementById('liquid-morph-indicator');
+                const desktopPills = desktopTrack ? Array.from(desktopTrack.querySelectorAll('.nav-pill')) : [];
+
+                const mobileNav = document.getElementById('mobile-nav');
+                const navToggle = document.getElementById('nav-toggle');
+                const navIcon = document.getElementById('nav-icon');
+                const mobileTrack = document.getElementById('mobile-tab-track');
+                const mobileIndicator = document.getElementById('mobile-liquid-indicator');
+                const mobilePills = mobileTrack ? Array.from(mobileTrack.querySelectorAll('.mobile-nav-pill')) : [];
+
+                let currentActiveDesktopPill = null;
+                let currentActiveMobilePill = null;
+                let morphTimeout = null;
+
+                // Path matching: normalize trailing slashes and detect active route
+                function getMatchedPill(pills) {
+                    const rawPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+                    // 1. Exact match
+                    let matched = pills.find(pill => {
+                        const href = (pill.getAttribute('href') || '').replace(/\/+$/, '') || '/';
+                        return rawPath === href;
+                    });
+                    // 2. Prefix match for sub-paths (except root)
+                    if (!matched && rawPath !== '/') {
+                        matched = pills.find(pill => {
+                            const href = (pill.getAttribute('href') || '').replace(/\/+$/, '') || '/';
+                            return href !== '/' && rawPath.startsWith(href);
+                        });
+                    }
+                    return matched || pills[0] || null;
+                }
+
+                // Animate Desktop Liquid Morphing Indicator with Spring Physics & Fluid Stretch
+                function moveDesktopIndicator(targetEl, animate = true) {
+                    if (!targetEl || !desktopIndicator || !desktopIndicatorTrack) return;
+
+                    const trackRect = desktopIndicatorTrack.getBoundingClientRect();
+                    const targetRect = targetEl.getBoundingClientRect();
+
+                    // Coordinate relative to indicator track
+                    const newLeft = targetRect.left - trackRect.left;
+                    const newWidth = targetRect.width;
+
+                    if (!animate) {
+                        desktopIndicator.style.transition = 'none';
+                        desktopIndicator.style.left = `${newLeft}px`;
+                        desktopIndicator.style.width = `${newWidth}px`;
+                        desktopIndicator.style.transform = 'scale(1) skewX(0deg)';
+                        desktopIndicator.style.opacity = '1';
+                        desktopIndicator.offsetHeight; // trigger reflow
+                        desktopIndicator.style.transition = '';
+                        return;
+                    }
+
+                    const currentLeft = parseFloat(desktopIndicator.style.left);
+                    const isInitial = isNaN(currentLeft) || desktopIndicator.style.opacity === '0';
+
+                    if (!isInitial) {
+                        const distance = newLeft - currentLeft;
+                        if (Math.abs(distance) > 4) {
+                            // Surface tension stretch calculation:
+                            // Stretches horizontally along vector and slightly thins vertically (fluid volume preservation)
+                            const stretchFactor = Math.min(Math.abs(distance) / 100, 0.3);
+                            const compressY = stretchFactor * 0.35;
+                            const shearFactor = Math.max(Math.min((distance / 80) * 4, 7), -7);
+
+                            desktopIndicator.style.transform = `scaleX(${1 + stretchFactor}) scaleY(${1 - compressY}) skewX(${-shearFactor}deg)`;
+
+                            clearTimeout(morphTimeout);
+                            morphTimeout = setTimeout(() => {
+                                desktopIndicator.style.transform = 'scale(1) skewX(0deg)';
+                            }, 220);
+                        }
+                    }
+
+                    desktopIndicator.style.left = `${newLeft}px`;
+                    desktopIndicator.style.width = `${newWidth}px`;
+                    desktopIndicator.style.opacity = '1';
+                }
+
+                // Animate Mobile Vertical Liquid Indicator
+                function moveMobileIndicator(targetEl, animate = true) {
+                    if (!targetEl || !mobileIndicator || !mobileTrack) return;
+
+                    const trackRect = mobileTrack.getBoundingClientRect();
+                    const targetRect = targetEl.getBoundingClientRect();
+                    const newTop = targetRect.top - trackRect.top;
+                    const newHeight = targetRect.height;
+
+                    if (!animate) {
+                        mobileIndicator.style.transition = 'none';
+                        mobileIndicator.style.top = `${newTop}px`;
+                        mobileIndicator.style.height = `${newHeight}px`;
+                        mobileIndicator.style.opacity = '1';
+                        mobileIndicator.offsetHeight; // trigger reflow
+                        mobileIndicator.style.transition = '';
+                        return;
+                    }
+
+                    mobileIndicator.style.top = `${newTop}px`;
+                    mobileIndicator.style.height = `${newHeight}px`;
+                    mobileIndicator.style.opacity = '1';
+                }
+
+                // Initialize state and active indicators
+                function setupNavigation() {
+                    // Desktop active initialization
+                    currentActiveDesktopPill = getMatchedPill(desktopPills);
+                    desktopPills.forEach(pill => {
+                        pill.classList.toggle('active', pill === currentActiveDesktopPill);
+                    });
+                    if (currentActiveDesktopPill) {
+                        requestAnimationFrame(() => {
+                            moveDesktopIndicator(currentActiveDesktopPill, false);
+                        });
+                    }
+
+                    // Mobile active initialization
+                    currentActiveMobilePill = getMatchedPill(mobilePills);
+                    mobilePills.forEach(pill => {
+                        pill.classList.toggle('active', pill === currentActiveMobilePill);
+                    });
+                    if (currentActiveMobilePill) {
+                        requestAnimationFrame(() => {
+                            moveMobileIndicator(currentActiveMobilePill, false);
+                        });
+                    }
+                }
+
+                // Desktop Events: Hover & Elastic Return
+                desktopPills.forEach(pill => {
+                    pill.addEventListener('mouseenter', () => {
+                        moveDesktopIndicator(pill, true);
+                    });
+                    pill.addEventListener('click', () => {
+                        desktopPills.forEach(p => p.classList.remove('active'));
+                        pill.classList.add('active');
+                        currentActiveDesktopPill = pill;
+                        moveDesktopIndicator(pill, true);
+                    });
+                });
+
+                if (desktopTrack) {
+                    desktopTrack.addEventListener('mouseleave', () => {
+                        if (currentActiveDesktopPill) {
+                            moveDesktopIndicator(currentActiveDesktopPill, true);
+                        }
+                    });
+                }
+
+                // Mobile Events
+                mobilePills.forEach(pill => {
+                    pill.addEventListener('click', () => {
+                        mobilePills.forEach(p => p.classList.remove('active'));
+                        pill.classList.add('active');
+                        currentActiveMobilePill = pill;
+                        moveMobileIndicator(pill, true);
+                    });
+                });
+
+                // Mobile Nav Toggle Drawer
+                if (navToggle && mobileNav && navIcon) {
+                    navToggle.addEventListener('click', function () {
+                        const isOpen = mobileNav.classList.contains('open');
+                        if (isOpen) {
+                            mobileNav.classList.remove('open');
+                            mobileNav.classList.add('hidden');
+                            navIcon.textContent = 'menu';
+                            navToggle.setAttribute('aria-expanded', 'false');
+                        } else {
+                            mobileNav.classList.remove('hidden');
+                            requestAnimationFrame(() => {
+                                mobileNav.classList.add('open');
+                                if (currentActiveMobilePill) {
+                                    moveMobileIndicator(currentActiveMobilePill, false);
+                                }
+                            });
+                            navIcon.textContent = 'close';
+                            navToggle.setAttribute('aria-expanded', 'true');
+                        }
+                    });
+
+                    // Close mobile menu on outside click
+                    document.addEventListener('click', (e) => {
+                        if (!navToggle.contains(e.target) && !mobileNav.contains(e.target) && mobileNav.classList.contains('open')) {
+                            mobileNav.classList.remove('open');
+                            mobileNav.classList.add('hidden');
+                            navIcon.textContent = 'menu';
+                            navToggle.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                }
+
+                // Debounced Window Resize Repositioning
+                let resizeTimer = null;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        if (currentActiveDesktopPill) {
+                            moveDesktopIndicator(currentActiveDesktopPill, false);
+                        }
+                        if (currentActiveMobilePill) {
+                            moveMobileIndicator(currentActiveMobilePill, false);
+                        }
+                    }, 80);
+                });
+
+                // Boot
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', setupNavigation);
+                } else {
+                    setupNavigation();
+                }
+            })();
+        </script>
     </div>
-</footer>
-
-<script>
-    // Scroll Animation Observer
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('scroll-visible');
-            } else {
-                entry.target.classList.remove('scroll-visible');
-            }
-        });
-    }, observerOptions);
-    document.querySelectorAll('.scroll-hidden').forEach((el) => {
-        observer.observe(el);
-    });
-
-    // Mobile nav toggle
-    const navToggle = document.getElementById('nav-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-    const navIcon = document.getElementById('nav-icon');
-    if (navToggle && mobileNav && navIcon) {
-        navToggle.addEventListener('click', function () {
-            const isOpen = mobileNav.classList.contains('open');
-            if (isOpen) {
-                mobileNav.classList.remove('open');
-                mobileNav.classList.add('hidden');
-                navIcon.textContent = 'menu';
-                navToggle.setAttribute('aria-expanded', 'false');
-            } else {
-                mobileNav.classList.remove('hidden');
-                requestAnimationFrame(() => mobileNav.classList.add('open'));
-                navIcon.textContent = 'close';
-                navToggle.setAttribute('aria-expanded', 'true');
-            }
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!navToggle.contains(e.target) && !mobileNav.contains(e.target) && mobileNav.classList.contains('open')) {
-                mobileNav.classList.remove('open');
-                mobileNav.classList.add('hidden');
-                navIcon.textContent = 'menu';
-                navToggle.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-
-    // Highlight active nav item based on current page
-    function setActiveNav() {
-        const navLinks = document.querySelectorAll('.nav-pill');
-        const currentPath = window.location.pathname.split('/')[1] || '';
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            const href = link.getAttribute('href').split('/')[1] || '';
-            
-            // Match current page: /projects -> projects, /about -> about, etc.
-            if ((currentPath === href) || (currentPath === '' && href === '')) {
-                link.classList.add('active');
-            }
-        });
-    }
-
-    // Run on page load and on nav link click
-    document.addEventListener('DOMContentLoaded', setActiveNav);
-    document.querySelectorAll('.nav-pill').forEach(link => {
-        link.addEventListener('click', () => setTimeout(setActiveNav, 100));
-    });
-</script>
-</div>
 </body>
+
 </html>
