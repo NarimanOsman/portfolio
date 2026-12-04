@@ -963,3 +963,42 @@ msgstr "انتقل إلى القسم التالي"
 msgid "Scroll"
 msgstr "مرّر"
 
+msgid "Core Skills"
+msgstr "المهارات الأساسية"
+
+msgid "Storytelling"
+msgstr "سرد القصص بالبيانات"
+
+msgid "Cleaning and exploring raw data to find the patterns that drive decisions."
+msgstr "تنظيف البيانات الخام واستكشافها لاكتشاف الأنماط التي توجّه القرارات."
+
+msgid "Apps that detect, track, and recognize objects in images and video."
+msgstr "تطبيقات تكتشف الأجسام وتتتبعها وتتعرّف عليها في الصور ومقاطع الفيديو."
+
+msgid "Charts and visuals that make complex data easy to understand."
+msgstr "رسوم بيانية ومرئيات تجعل البيانات المعقدة سهلة الفهم."
+
+msgid "Designing databases and writing efficient queries for reliable systems."
+msgstr "تصميم قواعد البيانات وكتابة استعلامات فعّالة لأنظمة موثوقة."
+
+msgid "Reports and dashboards that track performance and keep stakeholders informed."
+msgstr "تقارير ولوحات معلومات تتابع الأداء وتُبقي أصحاب المصلحة على اطلاع."
+
+msgid "Natural Language Processing"
+msgstr "معالجة اللغات الطبيعية"
+
+msgid "PROCESS · CLASSIFY · UNDERSTAND"
+msgstr "معالجة · تصنيف · فهم"
+
+msgid "Turning text into insight with sentiment analysis, classification, and language models."
+msgstr "تحويل النصوص إلى رؤى من خلال تحليل المشاعر والتصنيف والنماذج اللغوية."
+
+msgid "View more skills"
+msgstr "عرض المزيد من المهارات"
+
+msgid "Show fewer skills"
+msgstr "عرض مهارات أقل"
+
+msgid "Go to card"
+msgstr "الانتقال إلى البطاقة"
+

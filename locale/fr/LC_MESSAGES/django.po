@@ -963,3 +963,42 @@ msgstr "Défiler vers la section suivante"
 msgid "Scroll"
 msgstr "Défiler"
 
+msgid "Core Skills"
+msgstr "Compétences clés"
+
+msgid "Storytelling"
+msgstr "Storytelling"
+
+msgid "Cleaning and exploring raw data to find the patterns that drive decisions."
+msgstr "Nettoyer et explorer des données brutes pour révéler les tendances qui guident les décisions."
+
+msgid "Apps that detect, track, and recognize objects in images and video."
+msgstr "Des applications qui détectent, suivent et reconnaissent des objets dans les images et les vidéos."
+
+msgid "Charts and visuals that make complex data easy to understand."
+msgstr "Des graphiques et des visuels qui rendent les données complexes faciles à comprendre."
+
+msgid "Designing databases and writing efficient queries for reliable systems."
+msgstr "Concevoir des bases de données et écrire des requêtes efficaces pour des systèmes fiables."
+
+msgid "Reports and dashboards that track performance and keep stakeholders informed."
+msgstr "Des rapports et tableaux de bord qui suivent la performance et tiennent les parties prenantes informées."
+
+msgid "Natural Language Processing"
+msgstr "Traitement du langage naturel"
+
+msgid "PROCESS · CLASSIFY · UNDERSTAND"
+msgstr "TRAITER · CLASSER · COMPRENDRE"
+
+msgid "Turning text into insight with sentiment analysis, classification, and language models."
+msgstr "Transformer le texte en informations grâce à l'analyse des sentiments, la classification et les modèles de langage."
+
+msgid "View more skills"
+msgstr "Voir plus de compétences"
+
+msgid "Show fewer skills"
+msgstr "Afficher moins de compétences"
+
+msgid "Go to card"
+msgstr "Aller à la carte"
+
