@@ -160,6 +160,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Static files collection for production
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Vercel's @vercel/python build does not run collectstatic, so STATIC_ROOT is empty there.
+# Let WhiteNoise serve files straight from STATICFILES_DIRS instead.
+WHITENOISE_USE_FINDERS = True
+
 
 # Production security hardening (Vercel terminates HTTPS in front of Django)
 if not DEBUG:
