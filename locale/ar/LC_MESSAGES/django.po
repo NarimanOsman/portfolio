@@ -720,8 +720,8 @@ msgstr "أرحّب بفرص التدريب والمشاريع التعاونية
 msgid "View All Projects"
 msgstr "عرض جميع المشاريع"
 
-msgid "Portfolio Projects - Nariman Ousman"
-msgstr "مشاريع ملف الأعمال - Nariman Ousman"
+msgid "Portfolio Projects - Nariman Osman"
+msgstr "مشاريع ملف الأعمال - Nariman Osman"
 
 msgid "Featured projects cover image"
 msgstr "صورة غلاف المشاريع المميزة"

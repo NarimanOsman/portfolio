@@ -720,8 +720,8 @@ msgstr "Les stages et les projets collaboratifs où les données éclairent des 
 msgid "View All Projects"
 msgstr "Voir tous les projets"
 
-msgid "Portfolio Projects - Nariman Ousman"
-msgstr "Projets du portfolio - Nariman Ousman"
+msgid "Portfolio Projects - Nariman Osman"
+msgstr "Projets du portfolio - Nariman Osman"
 
 msgid "Featured projects cover image"
 msgstr "Image de couverture des projets à la une"
