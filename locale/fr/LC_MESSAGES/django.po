@@ -507,8 +507,8 @@ msgstr "/in/nariman-osman"
 msgid "GitHub"
 msgstr "GitHub"
 
-msgid "/NarimanOusman"
-msgstr "/NarimanOusman"
+msgid "/NarimanOsman"
+msgstr "/NarimanOsman"
 
 msgid "Facebook"
 msgstr "Facebook"
