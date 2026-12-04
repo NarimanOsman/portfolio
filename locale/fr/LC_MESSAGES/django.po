@@ -941,3 +941,25 @@ msgstr "Analyse du temps d'étude"
 
 msgid "Education monitoring insights"
 msgstr "Suivi de l'éducation"
+
+msgid "Nariman Osman presenting a project"
+msgstr "Nariman Osman présentant un projet"
+
+msgid "Focus areas"
+msgstr "Domaines d'intérêt"
+
+msgid "Geospatial Thinking"
+msgstr "Pensée géospatiale"
+
+msgid "Optimization"
+msgstr "Optimisation"
+
+msgid "Open to opportunities"
+msgstr "Disponible pour de nouvelles opportunités"
+
+msgid "Scroll to the next section"
+msgstr "Défiler vers la section suivante"
+
+msgid "Scroll"
+msgstr "Défiler"
+

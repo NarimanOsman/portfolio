@@ -40,63 +40,433 @@ window.PORTFOLIO_METRICS = [
 ];
 </script>
 <style>
-    /* Hero animations */
-    .hero-copy-anim {
-        transform: translateY(80px);
-    }
-
-    .hero-image-anim {
-        transform: translateX(80px);
-    }
-
-    @keyframes rotation_481 {
-        0% {
-            transform: rotateZ(0deg);
-        }
-
-        100% {
-            transform: rotateZ(360deg);
-        }
-    }
-
-    .photo-ring {
+    /* ===================== Hero (design D) ===================== */
+    .hd {
         position: relative;
-        border-radius: 50%;
-        padding: 4px;
+        min-height: 100vh;
+        min-height: 100svh;
+        background: #0f1c2e;
+        overflow: hidden;
         isolation: isolate;
+        display: flex;
+        flex-direction: column;
     }
 
-    .photo-ring::before {
-        content: '';
+    /* photo layer: right side on desktop, left side in Arabic */
+    .hd-photo {
         position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        padding: 4px;
-        background: linear-gradient(90deg, transparent 0%, #20c997 18%, #35b8ff 40%, #7c3aed 62%, #20c997 82%, transparent 100%);
-        animation: rotation_481 5000ms infinite linear;
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-        z-index: 0;
-        filter: drop-shadow(0 0 10px rgba(53, 184, 255, 0.95)) drop-shadow(0 0 22px rgba(32, 201, 151, 0.75));
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 60%;
+        z-index: -2;
+        overflow: hidden;
     }
 
-    .photo-ring::after {
-        content: '';
+    .hd-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 60% 22%;
+        display: block;
+        animation: hd-zoom 1.8s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    /* fade the photo into the navy behind the text, and into the next section */
+    .hd-photo::after {
+        content: "";
         position: absolute;
-        inset: -10px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(53, 184, 255, 0.18) 0%, rgba(32, 201, 151, 0.10) 38%, transparent 72%);
-        filter: blur(12px);
-        animation: floating 2600ms infinite linear;
-        pointer-events: none;
+        inset: -1px;
+        background:
+            linear-gradient(to right, #0f1c2e 0%, rgba(15, 28, 46, .92) 14%, rgba(15, 28, 46, .45) 42%, rgba(15, 28, 46, .08) 75%, rgba(15, 28, 46, .15) 100%),
+            linear-gradient(to top, #0f1c2e 0%, rgba(15, 28, 46, .6) 14%, transparent 38%),
+            linear-gradient(to bottom, rgba(15, 28, 46, .55) 0%, transparent 18%);
+    }
+
+    [dir="rtl"] .hd-photo::after {
+        background:
+            linear-gradient(to left, #0f1c2e 0%, rgba(15, 28, 46, .92) 14%, rgba(15, 28, 46, .45) 42%, rgba(15, 28, 46, .08) 75%, rgba(15, 28, 46, .15) 100%),
+            linear-gradient(to top, #0f1c2e 0%, rgba(15, 28, 46, .6) 14%, transparent 38%),
+            linear-gradient(to bottom, rgba(15, 28, 46, .55) 0%, transparent 18%);
+    }
+
+    /* soft green glow + dot texture behind the text */
+    .hd::before {
+        content: "";
+        position: absolute;
         z-index: -1;
+        inset-block-start: 10%;
+        inset-inline-start: -10%;
+        width: 60%;
+        height: 80%;
+        background: radial-gradient(closest-side, rgba(29, 158, 117, .16), transparent);
+        pointer-events: none;
     }
 
-    .photo-ring>* {
+    .hd::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+        background-size: 22px 22px;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 45%);
+        mask-image: linear-gradient(to right, #000 0%, transparent 45%);
+        pointer-events: none;
+    }
+
+    [dir="rtl"] .hd::after {
+        -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 45%);
+        mask-image: linear-gradient(to left, #000 0%, transparent 45%);
+    }
+
+    .hd-inner {
+        flex: 1;
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: calc(var(--site-header-height) + var(--nav-gap)) clamp(1.25rem, 5vw, 4rem) 6rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .hd-copy {
+        max-width: 620px;
+    }
+
+    .hd-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: .75rem;
+        font-size: .8rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: #5fd3a8;
+    }
+
+    .hd-eyebrow::before {
+        content: "";
+        width: 32px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #1D9E75, #35b8ff);
+    }
+
+    [dir="rtl"] .hd-eyebrow {
+        letter-spacing: 0;
+        font-size: .95rem;
+    }
+
+    .hd-name {
+        margin: 1rem 0 .9rem;
+        font-size: clamp(3rem, 7.2vw, 6rem);
+        font-weight: 800;
+        line-height: .98;
+        letter-spacing: -.03em;
+        color: #fff;
+    }
+
+    .hd-name span {
+        display: block;
+        background: linear-gradient(100deg, #ffffff 10%, #8ff0c9 60%, #35b8ff 110%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hd-tagline {
+        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+        font-weight: 700;
+        color: #5fd3a8;
+        margin-bottom: 1.25rem;
+    }
+
+    .hd-lead {
+        font-size: 1.06rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, .78);
+        margin-bottom: 1.5rem;
+    }
+
+    .hd-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-bottom: 2rem;
+    }
+
+    .hd-chip {
+        font-size: .82rem;
+        font-weight: 600;
+        padding: .4rem .85rem;
+        border-radius: 999px;
+        color: rgba(255, 255, 255, .88);
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(255, 255, 255, .14);
+        transition: border-color .2s, background .2s, color .2s;
+    }
+
+    .hd-chip:hover {
+        border-color: rgba(95, 211, 168, .6);
+        background: rgba(29, 158, 117, .14);
+        color: #fff;
+    }
+
+    .hd-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .75rem 1rem;
+    }
+
+    .hd-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .8rem 1.4rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+    }
+
+    .hd-btn .material-symbols-outlined {
+        font-size: 20px;
+        transition: transform .2s;
+    }
+
+    .hd-btn-primary {
+        background: #1D9E75;
+        color: #fff;
+        box-shadow: 0 10px 28px -10px rgba(29, 158, 117, .8);
+    }
+
+    .hd-btn-primary:hover {
+        background: #18b583;
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px -10px rgba(29, 158, 117, .9);
+    }
+
+    .hd-btn-primary:hover .material-symbols-outlined {
+        transform: translateX(3px);
+    }
+
+    [dir="rtl"] .hd-btn-primary .material-symbols-outlined {
+        transform: scaleX(-1);
+    }
+
+    [dir="rtl"] .hd-btn-primary:hover .material-symbols-outlined {
+        transform: scaleX(-1) translateX(3px);
+    }
+
+    .hd-btn-ghost {
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, .45);
+        background: rgba(255, 255, 255, .03);
+        backdrop-filter: blur(6px);
+    }
+
+    .hd-btn-ghost:hover {
+        border-color: #fff;
+        background: rgba(255, 255, 255, .1);
+        transform: translateY(-2px);
+    }
+
+    .hd-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-weight: 600;
+        font-size: .95rem;
+        color: rgba(255, 255, 255, .75);
+        padding: .5rem .25rem;
+        border-bottom: 1px solid transparent;
+        transition: color .2s, border-color .2s;
+    }
+
+    .hd-link:hover {
+        color: #5fd3a8;
+        border-color: #5fd3a8;
+    }
+
+    .hd-link .material-symbols-outlined {
+        font-size: 19px;
+    }
+
+    /* glass "availability" card */
+    .hd-card {
+        position: absolute;
+        inset-inline-end: clamp(1.25rem, 5vw, 4rem);
+        bottom: 2.5rem;
+        max-width: 320px;
+        padding: 1rem 1.15rem;
+        border-radius: 16px;
+        background: rgba(15, 28, 46, .72);
+        border: 1px solid rgba(255, 255, 255, .14);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6);
+    }
+
+    .hd-card-title {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        font-weight: 700;
+        color: #fff;
+        font-size: .95rem;
+        margin-bottom: .35rem;
+    }
+
+    .hd-card p {
+        font-size: .82rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, .7);
+    }
+
+    .hd-card-loc {
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+        margin-top: .6rem;
+        font-size: .8rem;
+        font-weight: 600;
+        color: #5fd3a8;
+    }
+
+    .hd-card-loc .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+    .hd-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #34d399;
+        animation: hd-pulse 2s infinite;
+        flex-shrink: 0;
+    }
+
+    /* scroll cue */
+    .hd-scroll {
+        position: absolute;
+        bottom: 2rem;
+        inset-inline-start: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .4rem;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, .5);
+        transition: color .2s;
+    }
+
+    [dir="rtl"] .hd-scroll {
+        transform: translateX(50%);
+        letter-spacing: 0;
+    }
+
+    .hd-scroll:hover {
+        color: #fff;
+    }
+
+    .hd-scroll i {
+        width: 22px;
+        height: 34px;
+        border: 2px solid currentColor;
+        border-radius: 12px;
         position: relative;
-        z-index: 1;
+    }
+
+    .hd-scroll i::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 6px;
+        width: 3px;
+        height: 7px;
+        margin-left: -1.5px;
+        border-radius: 2px;
+        background: currentColor;
+        animation: hd-wheel 1.8s infinite;
+    }
+
+    /* entrance animation, staggered */
+    .hd-rise {
+        animation: hd-rise .9s cubic-bezier(.22, 1, .36, 1) both;
+        animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+    }
+
+    @keyframes hd-rise {
+        from { opacity: 0; transform: translateY(26px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @keyframes hd-zoom {
+        from { transform: scale(1.08); opacity: .4; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes hd-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
+        70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    @keyframes hd-wheel {
+        0% { opacity: 1; transform: translateY(0); }
+        80% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 0; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hd-rise, .hd-photo img, .hd-dot, .hd-scroll i::after { animation: none; }
+    }
+
+    /* tablets & phones: photo on top, text below */
+    @media (max-width: 1023px) {
+        .hd-photo {
+            width: 100%;
+            height: 62svh;
+            inset-block-end: auto;
+        }
+
+        .hd-photo img {
+            object-position: 62% 18%;
+        }
+
+        .hd-photo::after,
+        [dir="rtl"] .hd-photo::after {
+            background:
+                linear-gradient(to top, #0f1c2e 0%, rgba(15, 28, 46, .85) 18%, rgba(15, 28, 46, .2) 48%, transparent 70%),
+                linear-gradient(to bottom, rgba(15, 28, 46, .7) 0%, transparent 22%);
+        }
+
+        .hd::after { display: none; }
+
+        .hd-inner {
+            align-items: flex-end;
+            padding-top: 44svh;
+            padding-bottom: 2.5rem;
+        }
+
+        .hd-card {
+            position: static;
+            max-width: none;
+            margin: 0 clamp(1.25rem, 5vw, 4rem) 2.5rem;
+        }
+
+        .hd-scroll { display: none; }
+    }
+
+    @media (max-width: 640px) {
+        .hd-lead { font-size: 1rem; }
+        .hd-btn { flex: 1 1 auto; justify-content: center; }
+        .hd-link { width: 100%; justify-content: center; }
     }
 
     /* Skills card animations — Desktop: slide from bottom */
@@ -121,37 +491,6 @@ window.PORTFOLIO_METRICS = [
 
     /* Mobile: 98% width cards */
     @media (max-width: 767px) {
-
-        /* Hero mobile reordering */
-        section[aria-label="Hero"]>div>div {
-            display: flex;
-            flex-direction: column;
-        }
-
-        section[aria-label="Hero"]>div>div>div:first-child {
-            order: 2;
-        }
-
-        section[aria-label="Hero"]>div>div>div:last-child {
-            order: 1;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-copy-anim {
-            transform: translateX(-80px);
-        }
-
-        .hero-image-anim {
-            transform: translateY(0);
-        }
-
-        .hero-copy {
-            padding-bottom: 2.5rem;
-        }
-
-        .hero-copy .flex.flex-wrap.items-center.gap-3 {
-            margin-bottom: 1.5rem;
-        }
 
         /* Reduce wrapper side padding around card sections on mobile */
         .projects-wrap {
@@ -347,60 +686,48 @@ window.PORTFOLIO_METRICS = [
     }
 </style>
 <!-- Section 1 — Hero -->
-<section style="height:100vh; padding-top:calc(var(--site-header-height) + var(--nav-gap)); background:#1a2b42; position:relative; overflow:hidden;"
-    aria-label="{% translate 'Hero' %}">
-    <!-- decorative faint blob -->
-    <div
-        style="position:absolute; right:-120px; top:-80px; width:480px; height:480px; background:#1e3452; opacity:0.12; border-radius:50%; filter:blur(30px); pointer-events:none;">
+<section class="hd" aria-label="{% translate 'Hero' %}">
+    <div class="hd-photo">
+        <img src="{% static 'images/profile.jpeg' %}" alt="{% translate 'Nariman Osman presenting a project' %}"
+            fetchpriority="high" decoding="async">
     </div>
 
-    <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto h-full" style="position:relative; z-index:2;">
-        <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 h-full">
-            <!-- Left column (65%) -->
-            <div
-                class="hero-copy hero-copy-anim scroll-hidden w-full lg:w-[65%] text-white h-auto lg:h-full flex flex-col justify-start pt-6 md:pt-0 md:justify-center">
-                <div class="text-sm font-semibold" style="color:#1D9E75; margin-bottom:0.75rem;">{% translate "Aspiring Data Analyst · Year 4" %}</div>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-4" style="font-weight:600; color:#ffffff;">
-                    {% translate "Nariman Osman" %}</h1>
-                <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">{% translate "I turn data into decisions." %}</h2>
-                <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">{% translate "South Sudanese Year 4 data student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and beyond. I combine data analysis, machine learning, and web development to build practical, data-driven solutions." %}</p>
-                <div class="flex flex-wrap items-center gap-3 mb-6 md:hidden">
-                    <a href="{% url 'projects' %}" class="inline-flex items-center px-4 py-2"
-                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">{% translate "View Projects" %}</a>
-                    <a href="{% url 'contact' %}" class="inline-flex items-center px-4 py-2"
-                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">{% translate "Contact Me" %}</a>
-                </div>
-                <p class="hidden md:block text-slate-300 text-sm md:text-base mb-4">{% translate "Focus areas: Data analysis · Machine learning · Computer vision · Geospatial thinking · Optimization" %}</p>
-                <p class="hidden md:block text-slate-400 text-sm mb-6">{% translate "Available for internships, collaborations, and research projects. Open to remote and local opportunities." %}</p>
-
-                <div class="hidden md:flex flex-wrap items-center gap-3">
-                    <a href="{% url 'projects' %}" class="inline-flex items-center px-4 py-2"
-                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">{% translate "View Projects" %}</a>
-                    <a href="{% url 'contact' %}" class="inline-flex items-center px-4 py-2"
-                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">{% translate "Contact Me" %}</a>
-                </div>
-            </div>
-
-            <!-- Right column (photo) -->
-            <div
-                class="hero-image hero-image-anim scroll-hidden w-full lg:w-[35%] flex justify-center lg:justify-end h-auto lg:h-full items-start lg:items-center mt-6 md:mt-0">
-                <div id="photo-wrap"
-                    class="photo-ring w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[30rem] lg:h-[30rem] overflow-hidden flex items-center justify-center"
-                    style="background:#0f2030; aspect-ratio:1/1; box-shadow:0 0 24px rgba(53,184,255,0.45), 0 0 48px rgba(32,201,151,0.25);">
-                    <img src="{% static 'images/profile.jpeg' %}" alt="{% translate 'Nariman' %}" class="w-full h-full object-cover"
-                        style="display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; background:#0f2030;"
-                        onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
-                    <div id="initials"
-                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; color:#1D9E75; font-weight:700; font-size:36px;">
-                        N.O.</div>
-                </div>
+    <div class="hd-inner">
+        <div class="hd-copy">
+            <div class="hd-eyebrow hd-rise" style="--i:0">{% translate "Aspiring Data Analyst · Year 4" %}</div>
+            <h1 class="hd-name hd-rise" style="--i:1">Nariman <span>Osman</span></h1>
+            <p class="hd-tagline hd-rise" style="--i:2">{% translate "I turn data into decisions." %}</p>
+            <p class="hd-lead hd-rise" style="--i:3">{% translate "South Sudanese Year 4 data student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and beyond. I combine data analysis, machine learning, and web development to build practical, data-driven solutions." %}</p>
+            <ul class="hd-chips hd-rise" style="--i:4" aria-label="{% translate 'Focus areas' %}">
+                <li class="hd-chip">{% translate "Data Analysis" %}</li>
+                <li class="hd-chip">{% translate "Machine Learning" %}</li>
+                <li class="hd-chip">{% translate "Computer Vision" %}</li>
+                <li class="hd-chip">{% translate "Geospatial Thinking" %}</li>
+                <li class="hd-chip">{% translate "Optimization" %}</li>
+            </ul>
+            <div class="hd-cta hd-rise" style="--i:5">
+                <a href="{% url 'projects' %}" class="hd-btn hd-btn-primary">{% translate "View Projects" %}
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                <a href="{% url 'contact' %}" class="hd-btn hd-btn-ghost">{% translate "Contact Me" %}</a>
+                <a href="{% static 'Nariman_CV.pdf' %}" download class="hd-link">
+                    <span class="material-symbols-outlined" aria-hidden="true">download</span>{% translate "Download My CV" %}</a>
             </div>
         </div>
     </div>
+
+    <div class="hd-card hd-rise" style="--i:6">
+        <div class="hd-card-title"><span class="hd-dot" aria-hidden="true"></span>{% translate "Open to opportunities" %}</div>
+        <p>{% translate "Available for internships, collaborations, and research projects. Open to remote and local opportunities." %}</p>
+        <div class="hd-card-loc"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Kigali, Rwanda" %}</div>
+    </div>
+
+    <a href="#what-i-do" class="hd-scroll" aria-label="{% translate 'Scroll to the next section' %}">
+        <i aria-hidden="true"></i>{% translate "Scroll" %}
+    </a>
 </section>
 
 <!-- Section 2 — What I Do -->
-<section class="py-16 lg:py-24">
+<section id="what-i-do" class="py-16 lg:py-24">
     <div class="skills-wrap px-6 md:px-10 lg:px-8 max-w-6xl mx-auto">
         <div class="mb-12 text-center">
             <div class="text-sm md:text-base font-semibold uppercase mb-3 tracking-[0.22em]" style="color:#1D9E75;">
