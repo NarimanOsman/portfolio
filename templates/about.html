@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}About - Nariman Osman{% endblock %}
+{% block title %}{% translate "About - Nariman Osman" %}{% endblock %}
 
 {% block extra_css %}
 </style>
@@ -294,40 +295,42 @@
 </style>
 {% endblock %}
 
+{% block nav_tone %}light{% endblock %}
+{% block main_offset %}0{% endblock %}
 {% block content %}
 <div class="layout-container flex flex-col items-center">
-<div class="w-full w-[98%] max-w-none px-4 pt-12 pb-8 md:pt-20 md:pb-12 md:px-10 bg-black">
+<div class="w-full w-[98%] max-w-none px-4 pt-[128px] pb-8 md:pt-[160px] md:pb-12 md:px-10 bg-black">
 <div class="flex flex-col-reverse md:flex-row gap-12 items-center md:items-start">
 <div class="flex flex-1 flex-col gap-6">
 <div class="space-y-3">
-<span class="inline-block rounded-full bg-teal-100/70 px-3 py-1 text-xs font-bold text-teal-700 tracking-wide uppercase border border-teal-700/30 shadow-sm">About Me</span>
+<span class="inline-block rounded-full bg-teal-100/70 px-3 py-1 text-xs font-bold text-teal-700 tracking-wide uppercase border border-teal-700/30 shadow-sm">{% translate "About Me" %}</span>
 <h1 class="text-3xl md:text-6xl font-black leading-tight tracking-tight bg-gradient-to-r from-blue-900 via-blue-700 to-sky-400 bg-clip-text text-transparent">
-                                Data Scientist &amp; Researcher
+                                {% translate "Data Scientist & Researcher" %}
                             </h1>
 </div>
 <p class="text-slate-700 text-base md:text-xl leading-relaxed font-medium">
-              Passionate about leveraging data science to solve critical challenges in <span class="text-teal-700 font-bold">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking.
+              {% blocktranslate trimmed %}Passionate about leveraging data science to solve critical challenges in <span class="text-teal-700 font-bold">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking.{% endblocktranslate %}
                         </p>
 <div class="flex flex-wrap gap-6 pt-2">
 <div class="flex items-center gap-2 text-slate-600 font-medium text-sm md:text-base">
 <span class="material-symbols-outlined text-teal-700 text-[20px] md:text-[22px]">location_on</span>
-<span>Kigali, Rwanda</span>
+<span>{% translate "Kigali, Rwanda" %}</span>
 </div>
 <div class="flex items-center gap-2 text-slate-600 font-medium text-sm md:text-base">
 <span class="material-symbols-outlined text-teal-700 text-[20px] md:text-[22px]">language</span>
-<span>English, Arabic</span>
+<span>{% translate "English, Arabic" %}</span>
 </div>
 </div>
 <div class="mt-8">
   <a href="/static/Nariman_CV.pdf" download class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-teal-600 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-blue-600/40 transition-all no-underline">
     <span class="material-symbols-outlined text-[20px]">download</span>
-    Download My CV
+    {% translate "Download My CV" %}
   </a>
 </div>
 </div>
 <div class="relative w-full md:w-2/5 lg:w-[42%] flex justify-center md:justify-end -mt-10 md:-mt-12 lg:-mt-16 hero-image-container">
   <div class="relative h-[26rem] w-[26rem] sm:h-[30rem] sm:w-[30rem] lg:h-[34rem] lg:w-[34rem] overflow-hidden shadow-none">
-  <img alt="Professional headshot of a data scientist in a modern office setting" class="h-full w-full object-cover" src="/static/images/update2.png"/>
+  <img alt="{% translate 'Professional headshot of a data scientist in a modern office setting' %}" class="h-full w-full object-cover" src="/static/images/update2.png"/>
   </div>
 </div>
 </div>
@@ -341,32 +344,32 @@
 <div class="p-2 bg-blue-100/90 rounded-lg shadow-sm">
 <span class="material-symbols-outlined text-blue-700 text-2xl md:text-3xl">school</span>
 </div>
-<h2 class="text-2xl md:text-3xl font-bold leading-tight text-white">Education</h2>
+<h2 class="text-2xl md:text-3xl font-bold leading-tight text-white">{% translate "Education" %}</h2>
 </div>
 <div class="p-4 md:p-6">
-<h3 class="text-xl md:text-2xl font-bold text-white">School of Science and Technology</h3>
-<p class="text-blue-200 md:text-blue-100 font-bold text-base md:text-lg mt-1">Kigali Independent University (ULK)</p>
-<p class="text-white text-sm md:text-base mt-2">I am a Data Scientist and Web Developer, building practical digital solutions from data insights.</p>
+<h3 class="text-xl md:text-2xl font-bold text-white">{% translate "School of Science and Technology" %}</h3>
+<p class="text-blue-200 md:text-blue-100 font-bold text-base md:text-lg mt-1">{% translate "Kigali Independent University (ULK)" %}</p>
+<p class="text-white text-sm md:text-base mt-2">{% translate "I am a Data Scientist and Web Developer, building practical digital solutions from data insights." %}</p>
 </div>
 <div class="space-y-2 p-4 md:p-6">
 <div class="flex items-center gap-2 text-white font-medium text-sm md:text-base">
 <span class="material-symbols-outlined text-[18px] md:text-[20px]">location_on</span>
-<span>Gisozi Campus, Kigali, Rwanda</span>
+<span>{% translate "Gisozi Campus, Kigali, Rwanda" %}</span>
 </div>
 <div class="flex items-center gap-2 text-white font-medium text-sm md:text-base">
 <span class="material-symbols-outlined text-[18px] md:text-[20px]">calendar_month</span>
-<span>2023 - 2027 (Bachelor's Degree)</span>
+<span>{% translate "2023 - 2027 (Bachelor's Degree)" %}</span>
 </div>
 </div>
 </div>
 <!-- label for image -->
-<div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-md shadow-sm backdrop-blur-md">ULK Campus</div>
+<div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-md shadow-sm backdrop-blur-md">{% translate "ULK Campus" %}</div>
 </div>
 <div class="w-full bg-[#ffffff] py-16 md:py-20 flex justify-center border-t border-slate-200">
   <div class="w-full w-[98%] max-w-none px-6 md:px-12 skills-container-wrapper">
     <div class="flex flex-col items-center gap-3 mb-10 relative z-10">
-      <h2 class="text-5xl md:text-6xl font-extrabold leading-tight text-center bg-clip-text text-transparent" style="background: linear-gradient(90deg,#0b1f4d 0%, #0f4c7a 52%, #0f766e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Technical &amp; Professional Skills</h2>
-      <p class="text-teal-600 text-xl md:text-2xl text-center max-w-3xl">Hover over cards to see application context. Click a card for details.</p>
+      <h2 class="text-5xl md:text-6xl font-extrabold leading-tight text-center bg-clip-text text-transparent" style="background: linear-gradient(90deg,#0b1f4d 0%, #0f4c7a 52%, #0f766e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{% translate "Technical & Professional Skills" %}</h2>
+      <p class="text-teal-600 text-xl md:text-2xl text-center max-w-3xl">{% translate "Hover over cards to see application context. Click a card for details." %}</p>
       <div class="mt-2 w-24 h-1 rounded-full bg-gradient-to-r from-[#0b1f4d] to-[#0f766e]"></div>
     </div>
     <div class="skill-grid">
@@ -375,12 +378,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">forum</span>
         </div>
-        <h3 class="skill-title">Communication</h3>
-        <span class="skill-tag">Soft Skill</span>
+        <h3 class="skill-title">{% translate "Communication" %}</h3>
+        <span class="skill-tag">{% translate "Soft Skill" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Clear communication of research findings and technical ideas to academic and professional audiences.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Clear communication of research findings and technical ideas to academic and professional audiences." %}</p>
           </div>
         </div>
       </div>
@@ -390,12 +393,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">code</span>
         </div>
-        <h3 class="skill-title">Programming &amp; Tools</h3>
-        <span class="skill-tag">Technical</span>
+        <h3 class="skill-title">{% translate "Programming & Tools" %}</h3>
+        <span class="skill-tag">{% translate "Technical" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Hands-on work with Python, R, SQL, and Git for clean, reproducible development and data pipelines.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Hands-on work with Python, R, SQL, and Git for clean, reproducible development and data pipelines." %}</p>
           </div>
         </div>
       </div>
@@ -405,12 +408,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">psychology</span>
         </div>
-        <h3 class="skill-title">ML &amp; Statistics</h3>
-        <span class="skill-tag">Core Science</span>
+        <h3 class="skill-title">{% translate "ML & Statistics" %}</h3>
+        <span class="skill-tag">{% translate "Core Science" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Building and interpreting models with statistical thinking to support prediction, clustering, and regression work.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Building and interpreting models with statistical thinking to support prediction, clustering, and regression work." %}</p>
           </div>
         </div>
       </div>
@@ -420,12 +423,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">bar_chart</span>
         </div>
-        <h3 class="skill-title">Data Visualization</h3>
-        <span class="skill-tag">Analytics</span>
+        <h3 class="skill-title">{% translate "Data Visualization" %}</h3>
+        <span class="skill-tag">{% translate "Analytics" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Turning datasets into clear charts and dashboards that communicate insights at a glance.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Turning datasets into clear charts and dashboards that communicate insights at a glance." %}</p>
           </div>
         </div>
       </div>
@@ -435,12 +438,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">cloud</span>
         </div>
-        <h3 class="skill-title">Big Data &amp; Cloud</h3>
-        <span class="skill-tag">Infrastructure</span>
+        <h3 class="skill-title">{% translate "Big Data & Cloud" %}</h3>
+        <span class="skill-tag">{% translate "Infrastructure" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Working with scalable data systems and cloud tools for storage, hosting, and analysis workflows.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Working with scalable data systems and cloud tools for storage, hosting, and analysis workflows." %}</p>
           </div>
         </div>
       </div>
@@ -450,12 +453,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">rocket_launch</span>
         </div>
-        <h3 class="skill-title">Web &amp; Deployment</h3>
-        <span class="skill-tag">DevOps</span>
+        <h3 class="skill-title">{% translate "Web & Deployment" %}</h3>
+        <span class="skill-tag">{% translate "DevOps" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Creating and deploying web apps with Django and Flask for interactive, user-friendly experiences.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Creating and deploying web apps with Django and Flask for interactive, user-friendly experiences." %}</p>
           </div>
         </div>
       </div>
@@ -465,12 +468,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">menu_book</span>
         </div>
-        <h3 class="skill-title">Domain Knowledge</h3>
-        <span class="skill-tag">Context</span>
+        <h3 class="skill-title">{% translate "Domain Knowledge" %}</h3>
+        <span class="skill-tag">{% translate "Context" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Applying healthcare and education context to produce practical solutions that fit real-world needs.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Applying healthcare and education context to produce practical solutions that fit real-world needs." %}</p>
           </div>
         </div>
       </div>
@@ -480,12 +483,12 @@
           <div class="glow-blob"></div>
           <span class="material-symbols-outlined">history_edu</span>
         </div>
-        <h3 class="skill-title">Soft &amp; Academic Skills</h3>
-        <span class="skill-tag">Academic</span>
+        <h3 class="skill-title">{% translate "Soft & Academic Skills" %}</h3>
+        <span class="skill-tag">{% translate "Academic" %}</span>
         <div class="accent-bar"></div>
         <div class="overlay">
           <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">Research discipline, collaboration, and structured academic writing with a strong study workflow.</p>
+            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Research discipline, collaboration, and structured academic writing with a strong study workflow." %}</p>
           </div>
         </div>
       </div>
@@ -496,8 +499,8 @@
 <div class="w-full bg-white py-16 md:py-20 flex justify-center border-t border-slate-200">
     <div class="w-full w-[98%] max-w-none px-6 md:px-12">
       <div class="flex flex-col items-center gap-3 mb-10">
-        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-center bg-clip-text text-transparent" style="background: linear-gradient(90deg,#0b1f4d 0%, #0f4c7a 52%, #0f766e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Professional Experience</h2>
-        <p class="text-teal-600 text-lg md:text-xl text-center max-w-2xl">Timeline of roles and key responsibilities</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-center bg-clip-text text-transparent" style="background: linear-gradient(90deg,#0b1f4d 0%, #0f4c7a 52%, #0f766e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{% translate "Professional Experience" %}</h2>
+        <p class="text-teal-600 text-lg md:text-xl text-center max-w-2xl">{% translate "Timeline of roles and key responsibilities" %}</p>
         <div class="mt-2 w-24 h-1 rounded-full bg-gradient-to-r from-[#0b1f4d] to-[#0f766e]"></div>
       </div>
     
@@ -505,16 +508,16 @@
       <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-shadow">
         <div class="flex flex-col md:flex-row md:h-[300px] h-full">
           <div class="experience-card-image relative md:w-[38%] h-56 md:h-full overflow-hidden">
-            <img alt="Data management and analytics" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/data.jpg"/>
+            <img alt="{% translate 'Data management and analytics' %}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/data.jpg"/>
             <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/90 to-transparent md:inset-y-0 md:bottom-auto md:right-0 md:h-auto md:w-[32%] md:bg-gradient-to-l md:from-white md:via-white/85 md:to-transparent"></div>
           </div>
           <div class="relative flex-1 p-6 md:p-8 flex flex-col justify-center bg-gradient-to-r from-white/98 via-white/92 to-white/82">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 gap-2">
-              <h3 class="text-lg md:text-xl font-bold text-slate-900">Data Management &amp; Analytics</h3>
+              <h3 class="text-lg md:text-xl font-bold text-slate-900">{% translate "Data Management & Analytics" %}</h3>
               <span class="text-sm font-semibold text-blue-600">2023 - 2026</span>
             </div>
-            <p class="text-slate-600 font-medium mb-3">Kigali Independent University</p>
-            <p class="text-slate-600 text-sm leading-relaxed">Skilled in managing databases, ensuring data quality, and applying ETL processes. Experienced in data cleaning and data governance to support efficient data analysis and decision-making. Working with real-world healthcare and education datasets and applying data science concepts in practical academic work.</p>
+            <p class="text-slate-600 font-medium mb-3">{% translate "Kigali Independent University" %}</p>
+            <p class="text-slate-600 text-sm leading-relaxed">{% translate "Skilled in managing databases, ensuring data quality, and applying ETL processes. Experienced in data cleaning and data governance to support efficient data analysis and decision-making. Working with real-world healthcare and education datasets and applying data science concepts in practical academic work." %}</p>
           </div>
         </div>
       </div>
@@ -522,16 +525,16 @@
       <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-shadow">
         <div class="flex flex-col md:flex-row md:h-[300px] h-full">
           <div class="experience-card-image relative md:w-[38%] h-56 md:h-full overflow-hidden">
-            <img alt="Web development and full-stack development" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/full.webp"/>
+            <img alt="{% translate 'Web development and full-stack development' %}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/full.webp"/>
             <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/90 to-transparent md:inset-y-0 md:bottom-auto md:right-0 md:h-auto md:w-[32%] md:bg-gradient-to-l md:from-white md:via-white/85 md:to-transparent"></div>
           </div>
           <div class="relative flex-1 p-6 md:p-8 flex flex-col justify-center bg-gradient-to-r from-white/98 via-white/92 to-white/82">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 gap-2">
-              <h3 class="text-lg md:text-xl font-bold text-slate-900">Web Developer &amp; Full-Stack Developer</h3>
+              <h3 class="text-lg md:text-xl font-bold text-slate-900">{% translate "Web Developer & Full-Stack Developer" %}</h3>
               <span class="text-sm font-semibold text-teal-600">2023 - 2026</span>
             </div>
-            <p class="text-slate-600 font-medium mb-3">Freelance &amp; Academic Projects</p>
-            <p class="text-slate-600 text-sm leading-relaxed">Proficient in building responsive websites with HTML, CSS, and JavaScript, and experienced in backend development with Python and PHP. Skilled in creating optimized, user-friendly web applications for data visualization and academic use cases.</p>
+            <p class="text-slate-600 font-medium mb-3">{% translate "Freelance & Academic Projects" %}</p>
+            <p class="text-slate-600 text-sm leading-relaxed">{% translate "Proficient in building responsive websites with HTML, CSS, and JavaScript, and experienced in backend development with Python and PHP. Skilled in creating optimized, user-friendly web applications for data visualization and academic use cases." %}</p>
           </div>
         </div>
       </div>
@@ -539,16 +542,16 @@
       <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-shadow">
         <div class="flex flex-col md:flex-row md:h-[300px] h-full">
           <div class="experience-card-image relative md:w-[38%] h-56 md:h-full overflow-hidden">
-            <img alt="Computer science and data science student" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/datascience.jpg"/>
+            <img alt="{% translate 'Computer science and data science student' %}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/datascience.jpg"/>
             <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/90 to-transparent md:inset-y-0 md:bottom-auto md:right-0 md:h-auto md:w-[32%] md:bg-gradient-to-l md:from-white md:via-white/85 md:to-transparent"></div>
           </div>
           <div class="relative flex-1 p-6 md:p-8 flex flex-col justify-center bg-gradient-to-r from-white/98 via-white/92 to-white/82">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 gap-2">
-              <h3 class="text-lg md:text-xl font-bold text-slate-900">Computer Science &amp; Data Science Student</h3>
+              <h3 class="text-lg md:text-xl font-bold text-slate-900">{% translate "Computer Science & Data Science Student" %}</h3>
               <span class="text-sm font-semibold text-purple-600">2023 - 2026</span>
             </div>
-            <p class="text-slate-600 font-medium mb-3">Kigali Independent University</p>
-            <p class="text-slate-600 text-sm leading-relaxed">Motivated fourth-year Computer Science and Data Science student with strong interest in technology, programming, and data analysis. Eager to apply hands-on project experience and collaborative work to grow in the tech field.</p>
+            <p class="text-slate-600 font-medium mb-3">{% translate "Kigali Independent University" %}</p>
+            <p class="text-slate-600 text-sm leading-relaxed">{% translate "Motivated fourth-year Computer Science and Data Science student with strong interest in technology, programming, and data analysis. Eager to apply hands-on project experience and collaborative work to grow in the tech field." %}</p>
           </div>
         </div>
       </div>
@@ -559,14 +562,14 @@
 <!-- Tech Stack Showcase -->
 <div class="w-full py-16 md:py-20 flex justify-center border-t border-slate-200">
   <div class="w-full w-[98%] max-w-none px-6 md:px-12">
-    <h2 class="text-3xl font-black leading-tight text-slate-900 tracking-tight mb-4">Tech Stack Proficiency</h2>
-    <p class="text-slate-600 text-base md:text-lg mb-12">Expertise levels across key technologies</p>
+    <h2 class="text-3xl font-black leading-tight text-slate-900 tracking-tight mb-4">{% translate "Tech Stack Proficiency" %}</h2>
+    <p class="text-slate-600 text-base md:text-lg mb-12">{% translate "Expertise levels across key technologies" %}</p>
     
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">Python</span>
-          <span class="text-sm font-semibold text-blue-600">90%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">Python</span>
+          <span class="text-sm font-semibold text-blue-600">90%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full" style="width: 90%"></div>
@@ -575,8 +578,8 @@
 
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">R Programming</span>
-          <span class="text-sm font-semibold text-sky-600">65%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">R Programming</span>
+          <span class="text-sm font-semibold text-sky-600">65%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-sky-500 to-sky-600 h-3 rounded-full" style="width: 65%"></div>
@@ -585,8 +588,8 @@
 
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">SQL</span>
-          <span class="text-sm font-semibold text-teal-600">85%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">SQL</span>
+          <span class="text-sm font-semibold text-teal-600">85%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-teal-500 to-teal-600 h-3 rounded-full" style="width: 85%"></div>
@@ -595,8 +598,8 @@
 
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">Django &amp; Flask</span>
-          <span class="text-sm font-semibold text-green-600">80%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">Django &amp; Flask</span>
+          <span class="text-sm font-semibold text-green-600">80%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full" style="width: 80%"></div>
@@ -605,8 +608,8 @@
 
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">ML &amp; Statistics</span>
-          <span class="text-sm font-semibold text-orange-600">75%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">ML &amp; Statistics</span>
+          <span class="text-sm font-semibold text-orange-600">75%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-orange-500 to-orange-600 h-3 rounded-full" style="width: 75%"></div>
@@ -615,8 +618,8 @@
 
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">MongoDB &amp; Databases</span>
-          <span class="text-sm font-semibold text-rose-600">88%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">MongoDB &amp; Databases</span>
+          <span class="text-sm font-semibold text-rose-600">88%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-rose-500 to-rose-600 h-3 rounded-full" style="width: 88%"></div>
@@ -625,23 +628,23 @@
 
       <div>
         <div class="flex justify-between items-center mb-3">
-          <span class="font-bold text-slate-900">AWS &amp; Azure</span>
-          <span class="text-sm font-semibold text-purple-600">60%</span>
+          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">AWS &amp; Azure</span>
+          <span class="text-sm font-semibold text-purple-600">60%</span>{% endblocktranslate %}
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-3 rounded-full" style="width: 60%"></div>
         </div>
       </div>
     </div>
-    <p class="text-slate-500 text-xs mt-8">MongoDB expertise demonstrated through 12 professional certifications</p>
+    <p class="text-slate-500 text-xs mt-8">{% translate "MongoDB expertise demonstrated through 12 professional certifications" %}</p>
   </div>
 </div>
 
 <!-- Certifications & Achievements -->
 <div class="w-full bg-white py-16 md:py-20 flex justify-center border-t border-slate-200">
   <div class="w-full w-[98%] max-w-none px-6 md:px-12">
-    <h2 class="text-3xl font-black leading-tight text-slate-900 tracking-tight mb-4">Certifications &amp; Achievements</h2>
-    <p class="text-slate-600 text-base md:text-lg mb-12">Professional credentials and recognitions</p>
+    <h2 class="text-3xl font-black leading-tight text-slate-900 tracking-tight mb-4">{% translate "Certifications & Achievements" %}</h2>
+    <p class="text-slate-600 text-base md:text-lg mb-12">{% translate "Professional credentials and recognitions" %}</p>
     
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {% if certificates %}
@@ -652,22 +655,22 @@
                 <span class="material-symbols-outlined">verified</span>
               </div>
               <div class="flex-1">
-                <h3 class="font-bold text-slate-900 mb-1">Certificate {{ forloop.counter }}</h3>
-                <p class="text-sm text-slate-700 font-semibold">MongoDB University</p>
+                <h3 class="font-bold text-slate-900 mb-1">{% blocktranslate with number=forloop.counter %}Certificate {{ number }}{% endblocktranslate %}</h3>
+                <p class="text-sm text-slate-700 font-semibold">{% translate "MongoDB University" %}</p>
               </div>
             </div>
-            <p class="text-slate-600 text-sm">Click to view certificate</p>
+            <p class="text-slate-600 text-sm">{% translate "Click to view certificate" %}</p>
             <p class="text-xs text-slate-500 mt-3">{{ cert }}</p>
           </a>
         {% endfor %}
       {% else %}
-        <p class="text-slate-600">No certificates found in the `certificates` folder.</p>
+        <p class="text-slate-600">{% translate "No certificates found in the `certificates` folder." %}</p>
       {% endif %}
     </div>
 
     {% if certificates|length > 5 %}
       <div class="mt-6 flex justify-center">
-        <button id="toggle-certs" aria-expanded="false" class="px-6 py-2 bg-gradient-to-r from-[#0b1f4d] to-[#0f766e] text-white rounded-md shadow hover:opacity-95">Show more</button>
+        <button id="toggle-certs" aria-expanded="false" class="px-6 py-2 bg-gradient-to-r from-[#0b1f4d] to-[#0f766e] text-white rounded-md shadow hover:opacity-95">{% translate "Show more" %}</button>
       </div>
 
       <script>
@@ -679,11 +682,11 @@
             const expanded = btn.getAttribute('aria-expanded') === 'true';
             if (!expanded) {
               more.forEach(el => el.classList.remove('hidden'));
-              btn.textContent = 'Show less';
+              btn.textContent = "{% translate "Show less" as tr %}{{ tr|escapejs }}";
               btn.setAttribute('aria-expanded', 'true');
             } else {
               more.forEach(el => el.classList.add('hidden'));
-              btn.textContent = 'Show more';
+              btn.textContent = "{% translate "Show more" as tr %}{{ tr|escapejs }}";
               btn.setAttribute('aria-expanded', 'false');
               // scroll back to certificates section for usability
               btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -698,14 +701,14 @@
 <!-- Call-to-Action Section -->
 <div class="w-full py-16 md:py-20 flex justify-center border-t border-slate-200" style="background: linear-gradient(135deg, #0b1f4d 0%, #0f4c7a 52%, #0f766e 100%);">
   <div class="w-full w-[98%] max-w-none px-6 md:px-12 text-center">
-    <h2 class="text-3xl md:text-4xl font-black leading-tight text-white tracking-tight mb-4">Let's Collaborate</h2>
-    <p class="text-blue-100 text-base md:text-lg mb-8 max-w-2xl mx-auto">Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you.</p>
+    <h2 class="text-3xl md:text-4xl font-black leading-tight text-white tracking-tight mb-4">{% translate "Let's Collaborate" %}</h2>
+    <p class="text-blue-100 text-base md:text-lg mb-8 max-w-2xl mx-auto">{% translate "Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you." %}</p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a href="mailto:narimanrobo8@gmail.com" class="px-8 py-3 md:py-4 bg-white text-blue-900 font-bold rounded-lg border border-white transition-all shadow-lg hover:shadow-xl hover:bg-transparent hover:text-white no-underline">
-        Send Me an Email
+        {% translate "Send Me an Email" %}
       </a>
-      <a href="/projects" class="px-8 py-3 md:py-4 bg-teal-600 text-white font-bold rounded-lg hover:bg-teal-500 transition-all shadow-lg hover:shadow-xl hover:brightness-110 border border-teal-400 no-underline">
-        View My Projects
+      <a href="{% url 'projects' %}" class="px-8 py-3 md:py-4 bg-teal-600 text-white font-bold rounded-lg hover:bg-teal-500 transition-all shadow-lg hover:shadow-xl hover:brightness-110 border border-teal-400 no-underline">
+        {% translate "View My Projects" %}
       </a>
     </div>
   </div>
@@ -731,8 +734,8 @@
       </div>
       <p id="modal-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6"></p>
       <div class="flex gap-4">
-        <a href="/projects" class="flex-1 text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-all shadow-lg hover:shadow-blue-500/20 no-underline">Explore Projects</a>
-        <button onclick="closeSkillModal()" class="flex-1 text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm transition-all cursor-pointer">Close</button>
+        <a href="{% url 'projects' %}" class="flex-1 text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-all shadow-lg hover:shadow-blue-500/20 no-underline">{% translate "Explore Projects" %}</a>
+        <button onclick="closeSkillModal()" class="flex-1 text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm transition-all cursor-pointer">{% translate "Close" %}</button>
       </div>
     </div>
   </div>
@@ -740,52 +743,60 @@
 <script>
     const skillDetails = {
       'Communication': {
-        tag: 'Soft Skill',
+        title: "{% translate "Communication" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Soft Skill" as tr %}{{ tr|escapejs }}",
         icon: 'forum',
         accent: '#3b82f6',
-        desc: 'Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact.'
+        desc: "{% translate "Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact." as tr %}{{ tr|escapejs }}"
       },
       'Programming & Tools': {
-        tag: 'Technical',
+        title: "{% translate "Programming & Tools" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Technical" as tr %}{{ tr|escapejs }}",
         icon: 'code',
         accent: '#a855f7',
-        desc: 'Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step.'
+        desc: "{% translate "Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step." as tr %}{{ tr|escapejs }}"
       },
       'ML & Statistics': {
-        tag: 'Core Science',
+        title: "{% translate "ML & Statistics" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Core Science" as tr %}{{ tr|escapejs }}",
         icon: 'psychology',
         accent: '#fb923c',
-        desc: 'With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations.'
+        desc: "{% translate "With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations." as tr %}{{ tr|escapejs }}"
       },
       'Data Visualization': {
-        tag: 'Analytics',
+        title: "{% translate "Data Visualization" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Analytics" as tr %}{{ tr|escapejs }}",
         icon: 'bar_chart',
         accent: '#14b8a6',
-        desc: 'Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly.'
+        desc: "{% translate "Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly." as tr %}{{ tr|escapejs }}"
       },
       'Big Data & Cloud': {
-        tag: 'Infrastructure',
+        title: "{% translate "Big Data & Cloud" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Infrastructure" as tr %}{{ tr|escapejs }}",
         icon: 'cloud',
         accent: '#ef4444',
-        desc: 'Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses.'
+        desc: "{% translate "Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses." as tr %}{{ tr|escapejs }}"
       },
       'Web & Deployment': {
-        tag: 'DevOps',
+        title: "{% translate "Web & Deployment" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "DevOps" as tr %}{{ tr|escapejs }}",
         icon: 'rocket_launch',
         accent: '#06b6d4',
-        desc: 'To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets.'
+        desc: "{% translate "To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets." as tr %}{{ tr|escapejs }}"
       },
       'Domain Knowledge': {
-        tag: 'Context',
+        title: "{% translate "Domain Knowledge" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Context" as tr %}{{ tr|escapejs }}",
         icon: 'menu_book',
         accent: '#10b981',
-        desc: 'Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions.'
+        desc: "{% translate "Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions." as tr %}{{ tr|escapejs }}"
       },
       'Soft & Academic Skills': {
-        tag: 'Academic',
+        title: "{% translate "Soft & Academic Skills" as tr %}{{ tr|escapejs }}",
+        tag: "{% translate "Academic" as tr %}{{ tr|escapejs }}",
         icon: 'history_edu',
         accent: '#ec4899',
-        desc: 'An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing.'
+        desc: "{% translate "An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing." as tr %}{{ tr|escapejs }}"
       }
     };
 
@@ -800,7 +811,7 @@
       const icon = document.getElementById('modal-icon');
       const accent = document.getElementById('modal-accent');
       
-      title.textContent = name;
+      title.textContent = data.title || name;
       tag.textContent = data.tag;
       desc.textContent = data.desc;
       

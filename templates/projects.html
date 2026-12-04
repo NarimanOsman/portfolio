@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Portfolio Projects - Nariman Ousman{% endblock %}
+{% block title %}{% translate "Portfolio Projects - Nariman Ousman" %}{% endblock %}
 
+{% block nav_tone %}dark{% endblock %}
+{% block main_offset %}0{% endblock %}
 {% block content %}
 <style>
 /* Project card — improved color, sizing and responsive behavior */
@@ -156,8 +159,9 @@
 
 /* Full-screen cover hero */
 .projects-hero {
-    min-height: calc(100vh - 3rem);
-    height: calc(100vh - 3rem);
+    min-height: 100vh;
+    height: 100vh;
+    padding-top: calc(var(--site-header-height) + var(--nav-gap));
     position: relative;
     overflow: hidden;
     background: #0b1220;
@@ -187,8 +191,7 @@
     .projects-hero {
         min-height: 100svh;
         height: 100svh;
-        margin-top: -3rem;
-        padding-top: 3rem;
+        padding-top: calc(var(--site-header-height) + var(--nav-gap));
     }
     .projects-hero-image {
         object-fit: cover;
@@ -214,18 +217,18 @@
 }
 </style>
 <section class="projects-hero w-full">
-    <img class="projects-hero-image" src="/static/images/2.png" alt="Featured projects cover image">
+    <img class="projects-hero-image" src="/static/images/2.png" alt="{% translate 'Featured projects cover image' %}">
     <div class="projects-hero-overlay"></div>
     <div class="projects-hero-content w-full max-w-[1280px] mx-auto px-3 md:px-6">
         <div class="max-w-3xl pt-14 md:pt-0 pb-10 md:pb-0">
             <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-sky-100 backdrop-blur-md mb-5">
-                Portfolio
+                {% translate "Portfolio" %}
             </p>
             <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.98] mb-4 max-w-2xl text-balance text-sky-300">
-                Featured Projects
+                {% translate "Featured Projects" %}
             </h1>
             <p class="max-w-2xl text-lg md:text-2xl leading-relaxed text-sky-200">
-                Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts.
+                {% translate "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts." %}
             </p>
         </div>
     </div>
@@ -235,16 +238,16 @@
     <div class="mb-5 md:mb-6 flex justify-center">
         <label class="project-search-shell" for="project-search">
             <span class="project-search-icon material-symbols-outlined text-[20px]">search</span>
-            <input id="project-search" class="project-search-input text-sm md:text-base" type="search" placeholder="Search projects by name, description, or stack" autocomplete="off">
+            <input id="project-search" class="project-search-input text-sm md:text-base" type="search" placeholder="{% translate 'Search projects by name, description, or stack' %}" autocomplete="off">
         </label>
     </div>
     <div class="flex flex-wrap gap-3 mb-8 justify-start md:justify-center">
-        <button type="button" class="project-filter-btn is-active" data-project-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="project-filter-btn" data-project-filter="web" aria-pressed="false">Web</button>
-        <button type="button" class="project-filter-btn" data-project-filter="utility" aria-pressed="false">Utility</button>
-        <button type="button" class="project-filter-btn" data-project-filter="agritech" aria-pressed="false">AgriTech</button>
-        <button type="button" class="project-filter-btn" data-project-filter="healthcare" aria-pressed="false">Healthcare</button>
-        <button type="button" class="project-filter-btn" data-project-filter="education" aria-pressed="false">Education</button>
+        <button type="button" class="project-filter-btn is-active" data-project-filter="all" aria-pressed="true">{% translate "All" %}</button>
+        <button type="button" class="project-filter-btn" data-project-filter="web" aria-pressed="false">{% translate "Web" %}</button>
+        <button type="button" class="project-filter-btn" data-project-filter="utility" aria-pressed="false">{% translate "Utility" %}</button>
+        <button type="button" class="project-filter-btn" data-project-filter="agritech" aria-pressed="false">{% translate "AgriTech" %}</button>
+        <button type="button" class="project-filter-btn" data-project-filter="healthcare" aria-pressed="false">{% translate "Healthcare" %}</button>
+        <button type="button" class="project-filter-btn" data-project-filter="education" aria-pressed="false">{% translate "Education" %}</button>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-24 xl:gap-60 justify-items-center">
         <!-- YouTube Clone Card -->
@@ -253,36 +256,34 @@
             data-project="youtube" data-category="web">
             <div class="aspect-video w-full overflow-hidden relative">
                 <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/youtube.jpg" alt="YouTube Clone project screenshot">
+                    <img class="project-card-image" src="/static/images/youtube.jpg" alt="{% translate 'YouTube Clone project screenshot' %}">
                     <div class="project-card-overlay"></div>
                 </div>
                 <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">01</div>
                 <div class="absolute bottom-4 left-4 z-10">
-                    <span
+                    {% blocktranslate trimmed %}<span
                         class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30 rounded">YouTube
-                        Clone</span>
+                        Clone</span>{% endblocktranslate %}
                 </div>
             </div>
             <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">YouTube Clone
-                    Project</h3>
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">{% translate "YouTube Clone Project" %}</h3>
                 <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    A high-performance video streaming platform clone featuring real-time search, category filtering,
-                    and a seamless video playback experience.
+                    {% translate "A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience." %}
                 </p>
                 <div class="card-stack flex flex-wrap">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Django</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Django</span>
                     <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">JavaScript</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">APIs</span>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">APIs</span>{% endblocktranslate %}
                 </div>
                 <div class="mt-auto">
                     <div class="card-actions">
                         <a class="primary-action w-full flex items-center justify-center gap-2 bg-primary text-white text-sm font-bold hover:bg-primary-hover transition-all shadow-lg shadow-primary/20 group-hover:shadow-primary/40"
                             href="https://nariman-movie-recommendation.onrender.com" target="_blank">
-                            <span>View Project</span>
+                            <span>{% translate "View Project" %}</span>
                             <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
                         </a>
-                        <button type="button" data-project-open="youtube" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-primary/40 hover:bg-white/10 transition-all" aria-label="Open YouTube project details">
+                        <button type="button" data-project-open="youtube" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-primary/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open YouTube project details' %}">
                             <span class="material-symbols-outlined text-[18px]">share</span>
                         </button>
                     </div>
@@ -296,36 +297,34 @@
             data-project="currency" data-category="utility">
             <div class="aspect-video w-full overflow-hidden relative">
                 <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/currency.jpg" alt="Currency Converter project screenshot">
+                    <img class="project-card-image" src="/static/images/currency.jpg" alt="{% translate 'Currency Converter project screenshot' %}">
                     <div class="project-card-overlay"></div>
                 </div>
                 <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">02</div>
                 <div class="absolute bottom-4 left-4 z-10">
-                    <span
+                    {% blocktranslate trimmed %}<span
                         class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-400 border border-emerald-400/30 rounded">Utility
-                        App</span>
+                        App</span>{% endblocktranslate %}
                 </div>
             </div>
             <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Currency
-                    Converter</h3>
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">{% translate "Currency Converter" %}</h3>
                 <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    A real-time financial utility providing instant currency conversions with live exchange rate data
-                    and a clean, intuitive user interface.
+                    {% translate "A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface." %}
                 </p>
                 <div class="card-stack flex flex-wrap">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
                     <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">APIs</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">UI</span>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">UI</span>{% endblocktranslate %}
                 </div>
                 <div class="mt-auto">
                     <div class="card-actions">
                         <a class="primary-action w-full flex items-center justify-center gap-2 bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20 group-hover:shadow-emerald-500/40"
                             href="https://narimanosman-currency-convertor.onrender.com" target="_blank">
-                            <span>View Project</span>
+                            <span>{% translate "View Project" %}</span>
                             <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
                         </a>
-                        <button type="button" data-project-open="currency" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-emerald-400/40 hover:bg-white/10 transition-all" aria-label="Open Currency Converter project details">
+                        <button type="button" data-project-open="currency" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-emerald-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Currency Converter project details' %}">
                             <span class="material-symbols-outlined text-[18px]">share</span>
                         </button>
                     </div>
@@ -339,35 +338,33 @@
             data-project="climate" data-category="agritech">
             <div class="aspect-video w-full overflow-hidden relative">
                 <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/climate.avif" alt="Climate and crop advisor project screenshot">
+                    <img class="project-card-image" src="/static/images/climate.avif" alt="{% translate 'Climate and crop advisor project screenshot' %}">
                     <div class="project-card-overlay"></div>
                 </div>
                 <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">03</div>
                 <div class="absolute bottom-4 left-4 z-10">
-                    <span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-sky-400/20 text-sky-400 border border-sky-400/30 rounded">AgriTech</span>
+                    {% blocktranslate trimmed %}<span
+                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-sky-400/20 text-sky-400 border border-sky-400/30 rounded">AgriTech</span>{% endblocktranslate %}
                 </div>
             </div>
             <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-sky-400 transition-colors">Climate & Crop
-                    Advisor</h3>
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-sky-400 transition-colors">{% translate "Climate & Crop Advisor" %}</h3>
                 <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    An intelligent agricultural tool that analyzes soil contents (pH, Nitrogen, etc.) to recommend the
-                    most suitable crops, optimizing yield.
+                    {% translate "An intelligent agricultural tool that analyzes soil contents (pH, Nitrogen, etc.) to recommend the most suitable crops, optimizing yield." %}
                 </p>
                 <div class="card-stack flex flex-wrap">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Machine Learning</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Machine Learning</span>
                     <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Data Analysis</span>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Data Analysis</span>{% endblocktranslate %}
                 </div>
                 <div class="mt-auto">
                     <div class="card-actions">
                         <a class="primary-action w-full flex items-center justify-center gap-2 bg-sky-500 text-white text-sm font-bold hover:bg-sky-600 transition-all shadow-lg shadow-sky-500/20 group-hover:shadow-sky-500/40"
                             href="https://climate-forecast.onrender.com" target="_blank">
-                            <span>View Project</span>
+                            <span>{% translate "View Project" %}</span>
                             <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
                         </a>
-                        <button type="button" data-project-open="climate" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-sky-400/40 hover:bg-white/10 transition-all" aria-label="Open Climate & Crop Advisor project details">
+                        <button type="button" data-project-open="climate" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-sky-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Climate & Crop Advisor project details' %}">
                             <span class="material-symbols-outlined text-[18px]">share</span>
                         </button>
                     </div>
@@ -381,35 +378,33 @@
             data-project="hospital" data-category="healthcare">
             <div class="aspect-video w-full overflow-hidden relative">
                 <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/hospital.jpg" alt="Hospital management project screenshot">
+                    <img class="project-card-image" src="/static/images/hospital.jpg" alt="{% translate 'Hospital management project screenshot' %}">
                     <div class="project-card-overlay"></div>
                 </div>
                 <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">04</div>
                 <div class="absolute bottom-4 left-4 z-10">
-                    <span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-rose-400/20 text-rose-400 border border-rose-400/30 rounded">Healthcare</span>
+                    {% blocktranslate trimmed %}<span
+                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-rose-400/20 text-rose-400 border border-rose-400/30 rounded">Healthcare</span>{% endblocktranslate %}
                 </div>
             </div>
             <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">Hospital
-                    Management</h3>
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">{% translate "Hospital Management" %}</h3>
                 <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records
-                    and facility management. (Backend in progress)
+                    {% translate "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management. (Backend in progress)" %}
                 </p>
                 <div class="card-stack flex flex-wrap">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Django</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Django</span>
                     <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Healthcare</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Records</span>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Records</span>{% endblocktranslate %}
                 </div>
                 <div class="mt-auto">
                     <div class="card-actions">
                         <a class="primary-action w-full flex items-center justify-center gap-2 bg-rose-500 text-white text-sm font-bold hover:bg-rose-600 transition-all shadow-lg shadow-rose-500/20 group-hover:shadow-rose-500/40"
                            href="https://wau-teaching-hospital.onrender.com" target="_blank">
-                            <span>View Project</span>
+                            <span>{% translate "View Project" %}</span>
                             <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
                         </a>
-                        <button type="button" data-project-open="hospital" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-rose-400/40 hover:bg-white/10 transition-all" aria-label="Open Hospital Management project details">
+                        <button type="button" data-project-open="hospital" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-rose-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Hospital Management project details' %}">
                             <span class="material-symbols-outlined text-[18px]">share</span>
                         </button>
                     </div>
@@ -423,35 +418,33 @@
             data-project="dashboard" data-category="education">
             <div class="aspect-video w-full overflow-hidden relative">
                 <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/study.avif" alt="Academic dashboard project screenshot">
+                    <img class="project-card-image" src="/static/images/study.avif" alt="{% translate 'Academic dashboard project screenshot' %}">
                     <div class="project-card-overlay"></div>
                 </div>
                 <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">05</div>
                 <div class="absolute bottom-4 left-4 z-10">
-                    <span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-purple-400/20 text-purple-400 border border-purple-400/30 rounded">EdTech</span>
+                    {% blocktranslate trimmed %}<span
+                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-purple-400/20 text-purple-400 border border-purple-400/30 rounded">EdTech</span>{% endblocktranslate %}
                 </div>
             </div>
             <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Academic
-                    Performance Dashboard</h3>
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">{% translate "Academic Performance Dashboard" %}</h3>
                 <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    A data-driven dashboard for educational monitoring, tracking student progress and identifying
-                    performance trends through study-time analytics.
+                    {% translate "A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics." %}
                 </p>
                 <div class="card-stack flex flex-wrap">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Analytics</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Analytics</span>
                     <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Dashboard</span>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Dashboard</span>{% endblocktranslate %}
                 </div>
                 <div class="mt-auto">
                     <div class="card-actions">
                         <a class="primary-action w-full flex items-center justify-center gap-2 bg-purple-500 text-white text-sm font-bold hover:bg-purple-600 transition-all shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40"
                             href="https://nariman-academic-performance-dashboard.onrender.com" target="_blank">
-                            <span>View Project</span>
+                            <span>{% translate "View Project" %}</span>
                             <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
                         </a>
-                        <button type="button" data-project-open="dashboard" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-purple-400/40 hover:bg-white/10 transition-all" aria-label="Open Academic Performance Dashboard project details">
+                        <button type="button" data-project-open="dashboard" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-purple-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Academic Performance Dashboard project details' %}">
                             <span class="material-symbols-outlined text-[18px]">share</span>
                         </button>
                     </div>
@@ -464,46 +457,46 @@
         <div class="rounded-3xl border border-white/10 bg-gradient-to-r from-[#081427] via-[#0b1f4d] to-[#0f766e] px-6 py-8 md:px-10 md:py-10 shadow-2xl shadow-black/20">
             <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-200/80 mb-3">Questions & answers</p>
-                    <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight text-white mb-4">A quick FAQ before we build something together.</h2>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-200/80 mb-3">{% translate "Questions & answers" %}</p>
+                    <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight text-white mb-4">{% translate "A quick FAQ before we build something together." %}</h2>
                     <p class="max-w-2xl text-sm md:text-base leading-relaxed text-sky-100/80 mb-6">
-                        Here are a few common questions about the kind of work I do. If your idea is different, contact me and I’ll help shape it.
+                        {% translate "Here are a few common questions about the kind of work I do. If your idea is different, contact me and I’ll help shape it." %}
                     </p>
                     <div class="flex flex-wrap gap-3">
-                        <a href="/contact" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-sky-100">
-                            Contact Me
+                        <a href="{% url 'contact' %}" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-sky-100">
+                            {% translate "Contact Me" %}
                         </a>
                         <a href="#project-search" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
-                            Search Projects
+                            {% translate "Search Projects" %}
                         </a>
                     </div>
                 </div>
                 <div class="space-y-4">
                     <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
                         <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
-                            <span>What kind of projects do you build?</span>
+                            <span>{% translate "What kind of projects do you build?" %}</span>
                             <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
                         </summary>
                         <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
-                            I build practical websites, dashboards, data tools, and application prototypes with clean UI and useful functionality.
+                            {% translate "I build practical websites, dashboards, data tools, and application prototypes with clean UI and useful functionality." %}
                         </p>
                     </details>
                     <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
                         <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
-                            <span>Can you make a custom design?</span>
+                            <span>{% translate "Can you make a custom design?" %}</span>
                             <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
                         </summary>
                         <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
-                            Yes. I can adapt the layout, colors, and content so the page matches your brand or portfolio style.
+                            {% translate "Yes. I can adapt the layout, colors, and content so the page matches your brand or portfolio style." %}
                         </p>
                     </details>
                     <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
                         <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
-                            <span>How do we get started?</span>
+                            <span>{% translate "How do we get started?" %}</span>
                             <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
                         </summary>
                         <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
-                            Send me your idea, the goal, and any examples you like. From there, I can help shape the structure and next steps.
+                            {% translate "Send me your idea, the goal, and any examples you like. From there, I can help shape the structure and next steps." %}
                         </p>
                     </details>
                 </div>
@@ -518,16 +511,16 @@
                 <p id="project-modal-category" class="text-xs font-bold uppercase tracking-[0.2em] text-text-secondary mb-2"></p>
                 <h2 id="project-modal-title" class="text-2xl md:text-3xl font-extrabold text-white leading-tight"></h2>
             </div>
-            <button type="button" id="project-modal-close" class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10">Close</button>
+            <button type="button" id="project-modal-close" class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10">{% translate "Close" %}</button>
         </div>
         <div class="p-6 md:p-8 space-y-6">
             <p id="project-modal-description" class="text-text-secondary leading-relaxed"></p>
             <div>
-                <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70 mb-3">Tech Stack</h3>
+                <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70 mb-3">{% translate "Tech Stack" %}</h3>
                 <div id="project-modal-stack" class="flex flex-wrap gap-2"></div>
             </div>
             <div>
-                <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70 mb-3">Highlights</h3>
+                <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70 mb-3">{% translate "Highlights" %}</h3>
                 <ul id="project-modal-highlights" class="space-y-3 text-sm text-text-secondary"></ul>
             </div>
         </div>
@@ -551,39 +544,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const projects = {
         youtube: {
-            title: 'YouTube Clone Project',
-            category: 'Web',
-            description: 'A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience.',
-            stack: ['Django', 'JavaScript', 'APIs'],
-            highlights: ['Real-time search and filtering', 'Responsive video browsing interface', 'Clean playback-focused layout']
+            title: "{% translate "YouTube Clone Project" as tr %}{{ tr|escapejs }}",
+            category: "{% translate "Web" as tr %}{{ tr|escapejs }}",
+            description: "{% translate "A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience." as tr %}{{ tr|escapejs }}",
+            stack: ["{% translate "Django" as tr %}{{ tr|escapejs }}", "{% translate "JavaScript" as tr %}{{ tr|escapejs }}", "{% translate "APIs" as tr %}{{ tr|escapejs }}"],
+            highlights: ["{% translate "Real-time search and filtering" as tr %}{{ tr|escapejs }}", "{% translate "Responsive video browsing interface" as tr %}{{ tr|escapejs }}", "{% translate "Clean playback-focused layout" as tr %}{{ tr|escapejs }}"]
         },
         currency: {
-            title: 'Currency Converter',
-            category: 'Utility',
-            description: 'A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface.',
-            stack: ['Python', 'APIs', 'UI'],
-            highlights: ['Live exchange rate handling', 'Fast conversion workflow', 'Simple and practical user interface']
+            title: "{% translate "Currency Converter" as tr %}{{ tr|escapejs }}",
+            category: "{% translate "Utility" as tr %}{{ tr|escapejs }}",
+            description: "{% translate "A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface." as tr %}{{ tr|escapejs }}",
+            stack: ["{% translate "Python" as tr %}{{ tr|escapejs }}", "{% translate "APIs" as tr %}{{ tr|escapejs }}", "{% translate "UI" as tr %}{{ tr|escapejs }}"],
+            highlights: ["{% translate "Live exchange rate handling" as tr %}{{ tr|escapejs }}", "{% translate "Fast conversion workflow" as tr %}{{ tr|escapejs }}", "{% translate "Simple and practical user interface" as tr %}{{ tr|escapejs }}"]
         },
         climate: {
-            title: 'Climate & Crop Advisor',
-            category: 'AgriTech',
-            description: 'An intelligent agricultural tool that analyzes soil contents such as pH and nitrogen to recommend the most suitable crops, helping optimize yield.',
-            stack: ['Machine Learning', 'Python', 'Data Analysis'],
-            highlights: ['Soil-based crop recommendations', 'Agriculture-focused decision support', 'Data-driven yield optimization']
+            title: "{% translate "Climate & Crop Advisor" as tr %}{{ tr|escapejs }}",
+            category: "{% translate "AgriTech" as tr %}{{ tr|escapejs }}",
+            description: "{% translate "An intelligent agricultural tool that analyzes soil contents such as pH and nitrogen to recommend the most suitable crops, helping optimize yield." as tr %}{{ tr|escapejs }}",
+            stack: ["{% translate "Machine Learning" as tr %}{{ tr|escapejs }}", "{% translate "Python" as tr %}{{ tr|escapejs }}", "{% translate "Data Analysis" as tr %}{{ tr|escapejs }}"],
+            highlights: ["{% translate "Soil-based crop recommendations" as tr %}{{ tr|escapejs }}", "{% translate "Agriculture-focused decision support" as tr %}{{ tr|escapejs }}", "{% translate "Data-driven yield optimization" as tr %}{{ tr|escapejs }}"]
         },
         hospital: {
-            title: 'Hospital Management',
-            category: 'Healthcare',
-            description: 'A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management.',
-            stack: ['Django', 'Healthcare', 'Records'],
-            highlights: ['Patient record management', 'Facility workflow support', 'Backend-first healthcare tooling']
+            title: "{% translate "Hospital Management" as tr %}{{ tr|escapejs }}",
+            category: "{% translate "Healthcare" as tr %}{{ tr|escapejs }}",
+            description: "{% translate "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management." as tr %}{{ tr|escapejs }}",
+            stack: ["{% translate "Django" as tr %}{{ tr|escapejs }}", "{% translate "Healthcare" as tr %}{{ tr|escapejs }}", "{% translate "Records" as tr %}{{ tr|escapejs }}"],
+            highlights: ["{% translate "Patient record management" as tr %}{{ tr|escapejs }}", "{% translate "Facility workflow support" as tr %}{{ tr|escapejs }}", "{% translate "Backend-first healthcare tooling" as tr %}{{ tr|escapejs }}"]
         },
         dashboard: {
-            title: 'Academic Performance Dashboard',
-            category: 'Education',
-            description: 'A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics.',
-            stack: ['Analytics', 'Python', 'Dashboard'],
-            highlights: ['Student performance tracking', 'Study-time analytics', 'Education monitoring insights']
+            title: "{% translate "Academic Performance Dashboard" as tr %}{{ tr|escapejs }}",
+            category: "{% translate "Education" as tr %}{{ tr|escapejs }}",
+            description: "{% translate "A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics." as tr %}{{ tr|escapejs }}",
+            stack: ["{% translate "Analytics" as tr %}{{ tr|escapejs }}", "{% translate "Python" as tr %}{{ tr|escapejs }}", "{% translate "Dashboard" as tr %}{{ tr|escapejs }}"],
+            highlights: ["{% translate "Student performance tracking" as tr %}{{ tr|escapejs }}", "{% translate "Study-time analytics" as tr %}{{ tr|escapejs }}", "{% translate "Education monitoring insights" as tr %}{{ tr|escapejs }}"]
         }
     };
 

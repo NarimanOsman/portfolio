@@ -1,18 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+{% load i18n static i18n_extras %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>{% block title %}Nariman - Data Science Portfolio{% endblock %}</title>
+    <title>{% block title %}{% translate "Nariman - Data Science Portfolio" %}{% endblock %}</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
+    <script>
+        // Apply saved theme (or the device setting) before the page paints, to avoid a flash
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('site-theme'); } catch (e) { }
+            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (t === 'dark') document.documentElement.classList.add('dark');
+        })();
+        // Remember the visitor's language: if they chose French/Arabic before and arrive
+        // from outside the site on an English page, send them to their language.
+        (function () {
+            try {
+                var pref = localStorage.getItem('site-lang'), cur = document.documentElement.lang;
+                var internal = document.referrer && new URL(document.referrer).host === location.host;
+                if (cur === 'en' && (pref === 'fr' || pref === 'ar') && !internal) {
+                    location.replace('/' + pref + location.pathname + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'en' %}" />
+    <link rel="alternate" hreflang="fr" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'fr' %}" />
+    <link rel="alternate" hreflang="ar" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'ar' %}" />
+    <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'en' %}" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -33,6 +59,8 @@
     <style>
         :root {
             --site-header-height: 56px;
+            /* Breathing room between the navbar and the start of each page */
+            --nav-gap: 24px;
         }
 
         .material-symbols-outlined {
@@ -52,51 +80,138 @@
         }
 
         /* ========================================================
-       Apple iOS-Inspired Liquid Glass Navbar
-       ======================================================== */
-        .liquid-glass {
-            background: #1a2b42;
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-            transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+           Site header: invisible at the top, glass bar once content scrolls under it
+           ======================================================== */
+        #site-header {
+            margin-bottom: calc(-1 * var(--site-header-height));
         }
 
-        /* iOS Segmented Floating Tab Bar Track - expands across remaining space */
-        .liquid-tabbar {
-            position: relative;
+        .nav-shell {
+            height: var(--site-header-height);
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            box-shadow: none;
+            transition: background 300ms ease, box-shadow 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease;
+        }
+
+        #site-header.is-scrolled .nav-shell,
+        #site-header.menu-open .nav-shell {
+            background: rgba(26, 43, 66, 0.82);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -6px rgba(2, 6, 23, 0.45);
+        }
+
+        html.dark #site-header.is-scrolled .nav-shell,
+        html.dark #site-header.menu-open .nav-shell {
+            background: rgba(13, 23, 38, 0.82);
+        }
+
+        .nav-row {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-row {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+            }
+
+            .nav-row .nav-controls {
+                justify-self: end;
+            }
+        }
+
+        /* Logo */
+        .brand-link {
             display: inline-flex;
             align-items: center;
-            width: 100%;
-            max-width: 900px;
-            background: rgba(58, 68, 86, 0.65);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 9999px;
-            padding: 5px 8px;
-            box-shadow:
-                inset 0 1px 1px 0 rgba(255, 255, 255, 0.18),
-                inset 0 -1px 2px 0 rgba(0, 0, 0, 0.35),
-                0 8px 26px -4px rgba(2, 6, 23, 0.45);
-            user-select: none;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            min-width: 0;
+            justify-self: start;
         }
 
-        /* Track inside which the morphing liquid indicator moves */
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 12px rgba(34, 211, 238, 0.25));
+            transition: transform 300ms cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+
+        /* The "N" inside the hexagon: white on dark, navy on light backgrounds */
+        .brand-mark-n {
+            stroke: #ffffff;
+            transition: stroke 300ms ease;
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .brand-mark-n,
+        .footer-brand .brand-mark-n {
+            stroke: #0f172a;
+        }
+
+        html.dark .footer-brand .brand-mark-n {
+            stroke: #ffffff;
+        }
+
+        .brand-link:hover .brand-mark {
+            transform: rotate(-6deg) scale(1.05);
+        }
+
+        .brand-word {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-name {
+            font-family: Manrope, sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .brand-role {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #5eead4;
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+
+        [dir="rtl"] .brand-role {
+            letter-spacing: 0;
+            font-size: 11px;
+        }
+
+        [dir="rtl"] body {
+            font-family: Cairo, Manrope, sans-serif;
+        }
+
+        /* Desktop links: no surrounding pill, centered, tight spacing */
+        .nav-links {
+            position: relative;
+            display: flex;
+            gap: 2px;
+            padding: 5px 0;
+        }
+
         .liquid-indicator-track {
             position: absolute;
-            top: 5px;
-            bottom: 5px;
-            left: 8px;
-            right: 8px;
+            inset: 5px 0;
             pointer-events: none;
-            border-radius: 9999px;
-            overflow: visible;
             z-index: 1;
         }
 
-        /* Liquid Morphing Pill Indicator */
         .liquid-morph-indicator {
             position: absolute;
             top: 0;
@@ -106,16 +221,12 @@
             opacity: 0;
             border-radius: 9999px;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.28);
             box-shadow:
                 0 4px 16px rgba(0, 0, 0, 0.25),
                 inset 0 1px 1px rgba(255, 255, 255, 0.6),
-                inset 0 -1px 1px rgba(0, 0, 0, 0.15),
                 0 0 20px rgba(56, 189, 248, 0.35),
                 0 0 35px rgba(29, 158, 117, 0.22);
-            transform-origin: center center;
             transition:
                 left 0.45s cubic-bezier(0.34, 1.45, 0.64, 1),
                 width 0.45s cubic-bezier(0.34, 1.45, 0.64, 1),
@@ -124,85 +235,302 @@
             will-change: left, width, transform, opacity;
         }
 
-        /* Apple Liquid Glass top specular reflection */
-        .liquid-morph-indicator .liquid-specular {
-            position: absolute;
-            top: 1px;
-            left: 12%;
-            right: 12%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
-            border-radius: 9999px;
-            pointer-events: none;
-        }
-
-        /* Ambient fluid glow under the indicator */
-        .liquid-morph-indicator .liquid-glow {
-            position: absolute;
-            inset: -2px;
-            border-radius: 9999px;
-            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28), transparent 70%);
-            filter: blur(4px);
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        /* Tabs Container - evenly spreads content with wide comfortable gap */
-        .liquid-tabs-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 0 4px;
-            gap: clamp(0.75rem, 2.5vw, 3rem);
-            z-index: 2;
-        }
-
-        /* Desktop Navigation Pill Links */
         .nav-pill {
             position: relative;
+            z-index: 2;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 8px 22px;
+            padding: 7px 14px;
             border-radius: 9999px;
-            background: transparent;
-            border: none;
             color: rgba(255, 255, 255, 0.78);
             font-weight: 500;
             font-size: 14px;
-            letter-spacing: 0.3px;
             text-decoration: none;
-            transition: color 220ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
-            cursor: pointer;
-            user-select: none;
             white-space: nowrap;
+            transition: color 220ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
             -webkit-tap-highlight-color: transparent;
         }
 
-        .nav-pill:hover {
+        .nav-pill:hover,
+        .nav-pill.active {
             color: #ffffff;
+        }
+
+        .nav-pill.active {
+            font-weight: 600;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
         }
 
         .nav-pill:active {
             transform: scale(0.95);
         }
 
-        .nav-pill.active {
-            color: #ffffff;
-            font-weight: 600;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
-        }
-
-        .nav-pill:focus-visible {
-            outline: 2px solid rgba(56, 189, 248, 0.5);
+        .nav-pill:focus-visible,
+        .nav-btn:focus-visible,
+        .brand-link:focus-visible,
+        .lang-option:focus-visible,
+        .lang-seg a:focus-visible {
+            outline: 2px solid rgba(56, 189, 248, 0.6);
             outline-offset: 2px;
         }
 
+        /* Round control buttons: language, theme, menu */
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            margin-inline-start: auto;
+        }
+
+        .nav-btn {
+            height: 38px;
+            min-width: 38px;
+            padding: 0 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(58, 68, 86, 0.65);
+            color: rgba(255, 255, 255, 0.9);
+            font: 600 13px Manrope, sans-serif;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 6px 18px -6px rgba(2, 6, 23, 0.5);
+            transition: background 200ms, color 200ms, border-color 200ms, transform 150ms;
+        }
+
+        .nav-btn:hover {
+            background: rgba(90, 104, 128, 0.7);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.94);
+        }
+
+        .nav-btn .material-symbols-outlined {
+            font-size: 19px;
+        }
+
+        .lang-chevron {
+            font-size: 16px !important;
+            opacity: 0.7;
+            transition: transform 250ms;
+        }
+
+        .lang-switch.open .lang-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Sun / moon toggle */
+        .theme-btn {
+            width: 38px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-btn .material-symbols-outlined {
+            position: absolute;
+            transition: transform 450ms cubic-bezier(0.34, 1.45, 0.64, 1), opacity 300ms;
+        }
+
+        .theme-btn .icon-sun {
+            color: #fcd34d;
+        }
+
+        .theme-btn .icon-moon {
+            color: #bfdbfe;
+            transform: translateY(26px) rotate(-90deg);
+            opacity: 0;
+        }
+
+        html.dark .theme-btn .icon-sun {
+            transform: translateY(-26px) rotate(90deg);
+            opacity: 0;
+        }
+
+        html.dark .theme-btn .icon-moon {
+            transform: none;
+            opacity: 1;
+        }
+
+        /* Language dropdown */
+        .lang-switch {
+            position: relative;
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            inset-inline-end: 0;
+            width: 210px;
+            padding: 6px;
+            border-radius: 16px;
+            background: #1f324d;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            transform: translateY(-6px) scale(0.98);
+            transform-origin: top;
+            pointer-events: none;
+            visibility: hidden;
+            transition: opacity 200ms, transform 250ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 250ms;
+        }
+
+        html.dark .lang-menu {
+            background: #14223a;
+        }
+
+        .lang-switch.open .lang-menu {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+            visibility: visible;
+            transition: opacity 200ms, transform 250ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 11px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .lang-option:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .lang-option .lang-code {
+            font: 700 11px Manrope, sans-serif;
+            letter-spacing: 0.06em;
+            padding: 3px 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #93c5fd;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .lang-option .lang-name {
+            flex: 1;
+        }
+
+        .lang-option .lang-check {
+            color: #34d399;
+            font-size: 18px;
+            opacity: 0;
+        }
+
+        .lang-option.current {
+            background: rgba(56, 189, 248, 0.12);
+            color: #fff;
+        }
+
+        .lang-option.current .lang-check {
+            opacity: 1;
+        }
+
+        .font-arabic {
+            font-family: Cairo, Manrope, sans-serif !important;
+        }
+
+        /* Pages whose top is light: dark logo/links until the glass bar appears */
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .brand-name {
+            color: #0f172a;
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .brand-role {
+            color: #0f766e;
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .nav-pill {
+            color: #475569;
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .nav-pill:hover,
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .nav-pill.active {
+            color: #0f172a;
+            text-shadow: none;
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .liquid-morph-indicator {
+            background: rgba(15, 23, 42, 0.06);
+            border-color: rgba(15, 23, 42, 0.12);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .nav-btn {
+            background: rgba(15, 23, 42, 0.06);
+            border-color: rgba(15, 23, 42, 0.12);
+            color: #0f172a;
+            box-shadow: none;
+        }
+
+        [data-nav-tone="light"] #site-header:not(.is-scrolled):not(.menu-open) .theme-btn .icon-sun {
+            color: #d97706;
+        }
+
+        /* Phone / tablet header */
+        @media (max-width: 1023px) {
+            .nav-row {
+                gap: 16px;
+            }
+
+            .brand-link {
+                gap: 8px;
+            }
+
+            .brand-mark {
+                width: 30px;
+                height: 30px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .brand-role {
+                font-size: 8.5px;
+                letter-spacing: 0.14em;
+            }
+
+            .nav-controls {
+                gap: 4px;
+            }
+
+            .nav-btn {
+                height: 34px;
+                min-width: 34px;
+                padding: 0 8px;
+                font-size: 12px;
+            }
+
+            .nav-btn .material-symbols-outlined {
+                font-size: 17px;
+            }
+
+            .theme-btn,
+            .menu-btn {
+                width: 34px;
+                padding: 0;
+            }
+
+            .lang-btn .lang-globe,
+            .lang-btn .lang-chevron {
+                display: none;
+            }
+        }
+
         /* ========================================================
-       Mobile iOS Liquid Glass Navigation
-       ======================================================== */
+           Phone menu panel
+           ======================================================== */
         .nav-mobile {
             transform-origin: top center;
             transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
@@ -221,14 +549,16 @@
         }
 
         .mobile-liquid-glass {
-            background: #1a2b42;
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            background: #1f324d;
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 20px;
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2);
             overflow: hidden;
             padding: 6px;
+        }
+
+        html.dark .mobile-liquid-glass {
+            background: #14223a;
         }
 
         .mobile-tab-track {
@@ -243,23 +573,22 @@
             height: 44px;
             border-radius: 14px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.22);
             box-shadow:
                 0 4px 14px rgba(0, 0, 0, 0.25),
                 inset 0 1px 1px rgba(255, 255, 255, 0.4),
                 0 0 20px rgba(56, 189, 248, 0.25);
-            transition: top 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.2s ease;
+            transition: top 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.2s ease;
             opacity: 0;
             pointer-events: none;
-            will-change: top, transform, opacity;
+            will-change: top, opacity;
         }
 
         .mobile-nav-pill {
             position: relative;
             display: flex;
             align-items: center;
+            gap: 12px;
             height: 44px;
             padding: 0 16px;
             border-radius: 14px;
@@ -272,6 +601,11 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        .mobile-nav-pill .material-symbols-outlined {
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
         .mobile-nav-pill:active {
             transform: scale(0.97);
         }
@@ -281,34 +615,57 @@
             font-weight: 600;
         }
 
-        .brand-logo {
-            display: inline-flex;
+        .mobile-lang-row {
+            margin-top: 6px;
+            padding: 10px 10px 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 6px 12px;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .mobile-lang-row small {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 12px;
+        }
+
+        .lang-seg {
+            display: flex;
+            background: rgba(0, 0, 0, 0.25);
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 3px;
+        }
+
+        .lang-seg a {
+            color: rgba(255, 255, 255, 0.7);
+            font: 700 12px Manrope, sans-serif;
+            padding: 6px 11px;
+            border-radius: 9999px;
+            text-decoration: none;
+        }
+
+        .lang-seg a.current {
+            background: rgba(255, 255, 255, 0.16);
             color: #fff;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
         }
 
-        .brand-logo::before {
-            content: "";
-            width: 10px;
-            height: 10px;
-            border-radius: 9999px;
-            background: linear-gradient(135deg, #60a5fa, #22d3ee);
-            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
-            flex-shrink: 0;
+        /* Footer logo on a light background */
+        .footer-brand .brand-name {
+            color: #0f172a;
         }
 
-        .brand-logo-text {
-            font-size: 1.05rem;
-            font-weight: 900;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            line-height: 1;
+        .footer-brand .brand-role {
+            color: #0f766e;
+        }
+
+        html.dark .footer-brand .brand-name {
+            color: #f1f5f9;
+        }
+
+        html.dark .footer-brand .brand-role {
+            color: #5eead4;
         }
 
         .text-gradient {
@@ -420,140 +777,162 @@
             transition-delay: 600ms;
         }
 
-            {
-            % block extra_css %
-        }
-
-            {
-            % endblock %
-        }
     </style>
+    {% block extra_css %}{% endblock %}
     <meta name="google-site-verification" content="rXP7jO5R5a8kEYXI3aC6EwroWKXJVMgpI8diS5bSJr4" />
 </head>
 
-<body
+<body data-nav-tone="{% block nav_tone %}light{% endblock %}"
     class="bg-gradient-page-light min-h-screen text-slate-900 font-display overflow-x-hidden antialiased selection:bg-blue-500 selection:text-white">
     <div class="relative flex min-h-screen w-full flex-col group/design-root">
-        <header class="sticky top-0 z-50 w-full relative" id="site-header">
-            <div class="liquid-glass">
-                <div
-                    class="px-6 md:px-12 lg:px-24 flex h-14 items-center justify-between w-[98%] max-w-none mx-auto relative">
-                    <div class="flex items-center gap-4">
-                        <a class="flex items-center gap-2 group brand-link" href="/" aria-label="Nariman Osman Home">
-                            <span class="brand-logo">
-                                <span class="brand-logo-text">Nariman</span>
-                            </span>
-                        </a>
-                    </div>
+        <header class="sticky top-0 z-50 w-full" id="site-header">
+            <div class="nav-shell">
+                <div class="nav-row px-4 md:px-12 lg:px-16 w-full max-w-[1500px] mx-auto relative">
+                    <a class="brand-link" href="{% url 'index' %}" aria-label="{% translate 'Nariman Osman, home' %}">
+                        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="brand-grad-header" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1D9E75"/></linearGradient></defs><polygon points="18,2.5 31.5,10.3 31.5,25.7 18,33.5 4.5,25.7 4.5,10.3" fill="rgba(34,211,238,.1)" stroke="url(#brand-grad-header)" stroke-width="2.2" stroke-linejoin="round"/><path class="brand-mark-n" d="M13 23.5V12.5L23 23.5V12.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span class="brand-word">
+                            <span class="brand-name">Nariman Osman</span>
+                            <span class="brand-role">{% translate 'Data Analyst' %}</span>
+                        </span>
+                    </a>
 
-                    <!-- Desktop: iOS Liquid Morphing Tab Bar - expanded to occupy available space -->
-                    <nav class="hidden md:flex items-center flex-1 justify-end ml-8 lg:ml-14 min-w-0"
-                        aria-label="Main Navigation">
-                        <div class="liquid-tabbar" id="liquid-tabbar">
-                            <!-- Liquid Morphing Indicator Pill with glass specular reflection & ambient glow -->
+                    <!-- Desktop links -->
+                    <nav class="hidden lg:flex justify-center" aria-label="{% translate 'Main navigation' %}">
+                        <div class="nav-links" id="liquid-tabbar">
                             <div class="liquid-indicator-track" aria-hidden="true">
-                                <div class="liquid-morph-indicator" id="liquid-morph-indicator">
-                                    <span class="liquid-specular"></span>
-                                    <span class="liquid-glow"></span>
-                                </div>
+                                <div class="liquid-morph-indicator" id="liquid-morph-indicator"></div>
                             </div>
-
-                            <!-- Navigation Items -->
-                            <div class="liquid-tabs-container">
-                                <a class="nav-pill" href="/">Home</a>
-                                <a class="nav-pill" href="/about">About</a>
-                                <a class="nav-pill" href="/projects">Projects</a>
-                                <a class="nav-pill" href="/blog">Blog</a>
-                                <a class="nav-pill" href="/contact">Contact Me</a>
-                            </div>
+                            <a class="nav-pill" href="{% url 'index' %}">{% translate 'Home' %}</a>
+                            <a class="nav-pill" href="{% url 'about' %}">{% translate 'About' %}</a>
+                            <a class="nav-pill" href="{% url 'projects' %}">{% translate 'Projects' %}</a>
+                            <a class="nav-pill" href="{% url 'blog' %}">{% translate 'Blog' %}</a>
+                            <a class="nav-pill" href="{% url 'contact' %}">{% translate 'Contact Me' %}</a>
                         </div>
                     </nav>
 
-                    <!-- Mobile: hamburger -->
-                    <button id="nav-toggle" aria-controls="mobile-nav" aria-expanded="false"
-                        class="md:hidden p-2.5 rounded-full hover:bg-white/10 active:scale-90 transition-all text-white flex items-center justify-center"
-                        aria-label="Toggle Navigation Menu">
-                        <span id="nav-icon" class="material-symbols-outlined text-[24px]">menu</span>
-                    </button>
+                    <div class="nav-controls">
+                        <!-- Language -->
+                        <div class="lang-switch" id="lang-switch">
+                            <button type="button" class="nav-btn lang-btn" id="lang-btn" aria-haspopup="true"
+                                aria-expanded="false" aria-controls="lang-menu" aria-label="{% translate 'Change language' %}">
+                                <span class="material-symbols-outlined lang-globe" aria-hidden="true">language</span>
+                                <span>{{ LANGUAGE_CODE|upper }}</span>
+                                <span class="material-symbols-outlined lang-chevron" aria-hidden="true">expand_more</span>
+                            </button>
+                            <div class="lang-menu" id="lang-menu">
+                                <a class="lang-option{% if LANGUAGE_CODE == 'en' %} current{% endif %}" href="{% lang_url 'en' %}" hreflang="en" lang="en" dir="ltr" data-lang="en"{% if LANGUAGE_CODE == 'en' %} aria-current="true"{% endif %}>
+                                    <span class="lang-code">EN</span><span class="lang-name">English</span><span class="material-symbols-outlined lang-check" aria-hidden="true">check</span>
+                                </a>
+                                <a class="lang-option{% if LANGUAGE_CODE == 'fr' %} current{% endif %}" href="{% lang_url 'fr' %}" hreflang="fr" lang="fr" dir="ltr" data-lang="fr"{% if LANGUAGE_CODE == 'fr' %} aria-current="true"{% endif %}>
+                                    <span class="lang-code">FR</span><span class="lang-name">Français</span><span class="material-symbols-outlined lang-check" aria-hidden="true">check</span>
+                                </a>
+                                <a class="lang-option{% if LANGUAGE_CODE == 'ar' %} current{% endif %}" href="{% lang_url 'ar' %}" hreflang="ar" lang="ar" data-lang="ar"{% if LANGUAGE_CODE == 'ar' %} aria-current="true"{% endif %}>
+                                    <span class="lang-code">AR</span><span class="lang-name font-arabic">العربية</span><span class="material-symbols-outlined lang-check" aria-hidden="true">check</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Dark mode -->
+                        <button type="button" class="nav-btn theme-btn" id="theme-toggle" aria-pressed="false"
+                            aria-label="{% translate 'Switch between light and dark mode' %}">
+                            <span class="material-symbols-outlined icon-sun" aria-hidden="true">light_mode</span>
+                            <span class="material-symbols-outlined icon-moon" aria-hidden="true">dark_mode</span>
+                        </button>
+
+                        <!-- Phone menu -->
+                        <button type="button" id="nav-toggle" class="nav-btn menu-btn lg:hidden" aria-controls="mobile-nav"
+                            aria-expanded="false" aria-label="{% translate 'Open menu' %}">
+                            <span id="nav-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Mobile nav panel (iOS Liquid Glass Card) -->
-            <div id="mobile-nav" class="nav-mobile hidden md:hidden absolute left-0 right-0 top-full mt-2 px-6">
+            <!-- Phone menu panel -->
+            <div id="mobile-nav" class="nav-mobile hidden lg:hidden absolute left-0 right-0 top-full mt-2 px-3">
                 <div class="mobile-liquid-glass">
                     <div class="mobile-tab-track" id="mobile-tab-track">
                         <div class="mobile-liquid-indicator" id="mobile-liquid-indicator"></div>
                         <div class="flex flex-col relative z-10">
-                            <a class="mobile-nav-pill" href="/">
-                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">home</span>
-                                <span>Home</span>
+                            <a class="mobile-nav-pill" href="{% url 'index' %}">
+                                <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                                <span>{% translate 'Home' %}</span>
                             </a>
-                            <a class="mobile-nav-pill" href="/about">
-                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">person</span>
-                                <span>About</span>
+                            <a class="mobile-nav-pill" href="{% url 'about' %}">
+                                <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                                <span>{% translate 'About' %}</span>
                             </a>
-                            <a class="mobile-nav-pill" href="/projects">
-                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">code_blocks</span>
-                                <span>Projects</span>
+                            <a class="mobile-nav-pill" href="{% url 'projects' %}">
+                                <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
+                                <span>{% translate 'Projects' %}</span>
                             </a>
-                            <a class="mobile-nav-pill" href="/blog">
-                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">article</span>
-                                <span>Blog</span>
+                            <a class="mobile-nav-pill" href="{% url 'blog' %}">
+                                <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                                <span>{% translate 'Blog' %}</span>
                             </a>
-                            <a class="mobile-nav-pill" href="/contact">
-                                <span class="material-symbols-outlined text-[20px] mr-3 opacity-70">chat</span>
-                                <span>Contact Me</span>
+                            <a class="mobile-nav-pill" href="{% url 'contact' %}">
+                                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                                <span>{% translate 'Contact Me' %}</span>
                             </a>
+                        </div>
+                    </div>
+                    <div class="mobile-lang-row">
+                        <small>{% translate 'Language' %}</small>
+                        <div class="lang-seg">
+                            <a href="{% lang_url 'en' %}" hreflang="en" data-lang="en" class="{% if LANGUAGE_CODE == 'en' %}current{% endif %}">EN</a>
+                            <a href="{% lang_url 'fr' %}" hreflang="fr" data-lang="fr" class="{% if LANGUAGE_CODE == 'fr' %}current{% endif %}">FR</a>
+                            <a href="{% lang_url 'ar' %}" hreflang="ar" data-lang="ar" class="font-arabic{% if LANGUAGE_CODE == 'ar' %} current{% endif %}" aria-label="العربية">ع</a>
                         </div>
                     </div>
                 </div>
             </div>
         </header>
 
-        <main class="flex-grow">
+        <main class="flex-grow" style="padding-top: {% block main_offset %}calc(var(--site-header-height) + var(--nav-gap)){% endblock %};">
             {% block content %}
             {% endblock %}
         </main>
 
-        <footer class="py-12 border-t border-slate-200 bg-slate-50 text-slate-900">
+        <footer class="py-12 border-t border-slate-200 bg-slate-50 text-slate-900 dark:bg-[#0b1220] dark:border-slate-800 dark:text-slate-100">
             <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
                 <div class="flex flex-col md:flex-row justify-between items-start gap-12">
                     <div class="flex flex-col gap-6 max-w-sm">
-                        <a class="flex items-center gap-2 group" href="/">
-                            <span class="brand-logo !bg-slate-900 !border-slate-700">
-                                <span class="brand-logo-text text-white">Nariman</span>
+                        <a class="brand-link footer-brand" href="{% url 'index' %}" aria-label="{% translate 'Nariman Osman, home' %}">
+                            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="brand-grad-footer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1D9E75"/></linearGradient></defs><polygon points="18,2.5 31.5,10.3 31.5,25.7 18,33.5 4.5,25.7 4.5,10.3" fill="rgba(34,211,238,.1)" stroke="url(#brand-grad-footer)" stroke-width="2.2" stroke-linejoin="round"/><path class="brand-mark-n" d="M13 23.5V12.5L23 23.5V12.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span class="brand-word">
+                                <span class="brand-name">Nariman Osman</span>
+                                <span class="brand-role">{% translate 'Data Analyst' %}</span>
                             </span>
                         </a>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            Dedicated to transforming complex data into significant socio-economic impact across
-                            healthcare and education in Africa.
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            {% translate 'Dedicated to transforming complex data into significant socio-economic impact across healthcare and education in Africa.' %}
                         </p>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-12 md:gap-24">
                         <div class="flex flex-col gap-4">
-                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Navigation</h4>
-                            <a href="/" class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Home</a>
-                            <a href="/about"
-                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">About</a>
-                            <a href="/projects"
-                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Projects</a>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-sky-400">{% translate 'Navigation' %}</h4>
+                            <a href="{% url 'index' %}" class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">{% translate 'Home' %}</a>
+                            <a href="{% url 'about' %}"
+                                class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">{% translate 'About' %}</a>
+                            <a href="{% url 'projects' %}"
+                                class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">{% translate 'Projects' %}</a>
                         </div>
                         <div class="flex flex-col gap-4">
-                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Connect</h4>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-sky-400">{% translate 'Connect' %}</h4>
                             <a href="https://www.linkedin.com/in/nariman-osman-b9a8783a3/" target="_blank"
                                 rel="noopener noreferrer"
-                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">LinkedIn</a>
+                                class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">LinkedIn</a>
                             <a href="https://x.com/NarimanOsman18" target="_blank" rel="noopener noreferrer"
-                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Twitter/X</a>
+                                class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">Twitter/X</a>
                             <a href="https://github.com/NarimanOusman/" target="_blank" rel="noopener noreferrer"
-                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">GitHub</a>
+                                class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">GitHub</a>
                             <a href="https://www.facebook.com/share/18TeRe51rZ/" target="_blank"
                                 rel="noopener noreferrer"
-                                class="text-sm text-slate-600 hover:text-blue-600 transition-colors">Facebook</a>
+                                class="text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">Facebook</a>
                         </div>
                         <div class="flex flex-col gap-4">
-                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600">Legal</h4>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-sky-400">{% translate 'Legal' %}</h4>
                             <p class="text-xs text-slate-500">© 2026 Nariman Osman</p>
                         </div>
                     </div>
@@ -582,7 +961,66 @@
             });
 
             // ========================================================
-            // iOS Liquid Morphing Tab Bar Navigation Logic
+            // Header: glass bar appears once the page scrolls under it
+            // ========================================================
+            (function initHeaderScroll() {
+                const header = document.getElementById('site-header');
+                if (!header) return;
+                const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+                window.addEventListener('scroll', update, { passive: true });
+                update();
+            })();
+
+            // ========================================================
+            // Dark mode toggle (saved in localStorage)
+            // ========================================================
+            (function initThemeToggle() {
+                const btn = document.getElementById('theme-toggle');
+                if (!btn) return;
+                const root = document.documentElement;
+                const sync = () => btn.setAttribute('aria-pressed', root.classList.contains('dark') ? 'true' : 'false');
+                btn.addEventListener('click', () => {
+                    const dark = root.classList.toggle('dark');
+                    try { localStorage.setItem('site-theme', dark ? 'dark' : 'light'); } catch (e) { }
+                    sync();
+                });
+                sync();
+            })();
+
+            // ========================================================
+            // Language menu (remembers the choice for next visit)
+            // ========================================================
+            (function initLanguageMenu() {
+                const wrap = document.getElementById('lang-switch');
+                const btn = document.getElementById('lang-btn');
+                if (wrap && btn) {
+                    const setOpen = (open) => {
+                        wrap.classList.toggle('open', open);
+                        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    };
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        setOpen(!wrap.classList.contains('open'));
+                    });
+                    document.addEventListener('click', (e) => {
+                        if (!wrap.contains(e.target)) setOpen(false);
+                    });
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape' && wrap.classList.contains('open')) {
+                            setOpen(false);
+                            btn.focus();
+                        }
+                    });
+                }
+                document.querySelectorAll('[data-lang]').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        try { localStorage.setItem('site-lang', link.dataset.lang); } catch (e) { }
+                    });
+                });
+            })();
+
+            // ========================================================
+            // Sliding pill under the nav links + phone menu
             // ========================================================
             (function initLiquidNavigation() {
                 const desktopTrack = document.getElementById('liquid-tabbar');
@@ -590,6 +1028,7 @@
                 const desktopIndicator = document.getElementById('liquid-morph-indicator');
                 const desktopPills = desktopTrack ? Array.from(desktopTrack.querySelectorAll('.nav-pill')) : [];
 
+                const header = document.getElementById('site-header');
                 const mobileNav = document.getElementById('mobile-nav');
                 const navToggle = document.getElementById('nav-toggle');
                 const navIcon = document.getElementById('nav-icon');
@@ -601,32 +1040,25 @@
                 let currentActiveMobilePill = null;
                 let morphTimeout = null;
 
-                // Path matching: normalize trailing slashes and detect active route
+                // Match the current URL (works with the /fr/ and /ar/ prefixes too)
                 function getMatchedPill(pills) {
-                    const rawPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
-                    // 1. Exact match
-                    let matched = pills.find(pill => {
-                        const href = (pill.getAttribute('href') || '').replace(/\/+$/, '') || '/';
-                        return rawPath === href;
-                    });
-                    // 2. Prefix match for sub-paths (except root)
-                    if (!matched && rawPath !== '/') {
+                    const norm = (p) => (p || '/').replace(/\/+$/, '') || '/';
+                    const rawPath = norm(window.location.pathname);
+                    let matched = pills.find(pill => norm(pill.getAttribute('href')) === rawPath);
+                    if (!matched) {
+                        const home = pills[0] ? norm(pills[0].getAttribute('href')) : '/';
                         matched = pills.find(pill => {
-                            const href = (pill.getAttribute('href') || '').replace(/\/+$/, '') || '/';
-                            return href !== '/' && rawPath.startsWith(href);
+                            const href = norm(pill.getAttribute('href'));
+                            return href !== home && rawPath.startsWith(href + '/');
                         });
                     }
-                    return matched || pills[0] || null;
+                    return matched || null;
                 }
 
-                // Animate Desktop Liquid Morphing Indicator with Spring Physics & Fluid Stretch
                 function moveDesktopIndicator(targetEl, animate = true) {
                     if (!targetEl || !desktopIndicator || !desktopIndicatorTrack) return;
-
                     const trackRect = desktopIndicatorTrack.getBoundingClientRect();
                     const targetRect = targetEl.getBoundingClientRect();
-
-                    // Coordinate relative to indicator track
                     const newLeft = targetRect.left - trackRect.left;
                     const newWidth = targetRect.width;
 
@@ -636,91 +1068,67 @@
                         desktopIndicator.style.width = `${newWidth}px`;
                         desktopIndicator.style.transform = 'scale(1) skewX(0deg)';
                         desktopIndicator.style.opacity = '1';
-                        desktopIndicator.offsetHeight; // trigger reflow
+                        desktopIndicator.offsetHeight; // apply without animating
                         desktopIndicator.style.transition = '';
                         return;
                     }
 
                     const currentLeft = parseFloat(desktopIndicator.style.left);
-                    const isInitial = isNaN(currentLeft) || desktopIndicator.style.opacity === '0';
-
+                    const isInitial = isNaN(currentLeft) || desktopIndicator.style.opacity !== '1';
                     if (!isInitial) {
                         const distance = newLeft - currentLeft;
                         if (Math.abs(distance) > 4) {
-                            // Surface tension stretch calculation:
-                            // Stretches horizontally along vector and slightly thins vertically (fluid volume preservation)
+                            // Liquid stretch while moving
                             const stretchFactor = Math.min(Math.abs(distance) / 100, 0.3);
                             const compressY = stretchFactor * 0.35;
                             const shearFactor = Math.max(Math.min((distance / 80) * 4, 7), -7);
-
                             desktopIndicator.style.transform = `scaleX(${1 + stretchFactor}) scaleY(${1 - compressY}) skewX(${-shearFactor}deg)`;
-
                             clearTimeout(morphTimeout);
                             morphTimeout = setTimeout(() => {
                                 desktopIndicator.style.transform = 'scale(1) skewX(0deg)';
                             }, 220);
                         }
                     }
-
                     desktopIndicator.style.left = `${newLeft}px`;
                     desktopIndicator.style.width = `${newWidth}px`;
                     desktopIndicator.style.opacity = '1';
                 }
 
-                // Animate Mobile Vertical Liquid Indicator
                 function moveMobileIndicator(targetEl, animate = true) {
                     if (!targetEl || !mobileIndicator || !mobileTrack) return;
-
                     const trackRect = mobileTrack.getBoundingClientRect();
                     const targetRect = targetEl.getBoundingClientRect();
-                    const newTop = targetRect.top - trackRect.top;
-                    const newHeight = targetRect.height;
-
-                    if (!animate) {
-                        mobileIndicator.style.transition = 'none';
-                        mobileIndicator.style.top = `${newTop}px`;
-                        mobileIndicator.style.height = `${newHeight}px`;
-                        mobileIndicator.style.opacity = '1';
-                        mobileIndicator.offsetHeight; // trigger reflow
-                        mobileIndicator.style.transition = '';
-                        return;
-                    }
-
-                    mobileIndicator.style.top = `${newTop}px`;
-                    mobileIndicator.style.height = `${newHeight}px`;
+                    if (!animate) mobileIndicator.style.transition = 'none';
+                    mobileIndicator.style.top = `${targetRect.top - trackRect.top}px`;
+                    mobileIndicator.style.height = `${targetRect.height}px`;
                     mobileIndicator.style.opacity = '1';
+                    if (!animate) {
+                        mobileIndicator.offsetHeight;
+                        mobileIndicator.style.transition = '';
+                    }
                 }
 
-                // Initialize state and active indicators
                 function setupNavigation() {
-                    // Desktop active initialization
                     currentActiveDesktopPill = getMatchedPill(desktopPills);
                     desktopPills.forEach(pill => {
-                        pill.classList.toggle('active', pill === currentActiveDesktopPill);
+                        const on = pill === currentActiveDesktopPill;
+                        pill.classList.toggle('active', on);
+                        if (on) pill.setAttribute('aria-current', 'page');
                     });
                     if (currentActiveDesktopPill) {
-                        requestAnimationFrame(() => {
-                            moveDesktopIndicator(currentActiveDesktopPill, false);
-                        });
+                        requestAnimationFrame(() => moveDesktopIndicator(currentActiveDesktopPill, false));
                     }
 
-                    // Mobile active initialization
                     currentActiveMobilePill = getMatchedPill(mobilePills);
                     mobilePills.forEach(pill => {
-                        pill.classList.toggle('active', pill === currentActiveMobilePill);
+                        const on = pill === currentActiveMobilePill;
+                        pill.classList.toggle('active', on);
+                        if (on) pill.setAttribute('aria-current', 'page');
                     });
-                    if (currentActiveMobilePill) {
-                        requestAnimationFrame(() => {
-                            moveMobileIndicator(currentActiveMobilePill, false);
-                        });
-                    }
                 }
 
-                // Desktop Events: Hover & Elastic Return
                 desktopPills.forEach(pill => {
-                    pill.addEventListener('mouseenter', () => {
-                        moveDesktopIndicator(pill, true);
-                    });
+                    pill.addEventListener('mouseenter', () => moveDesktopIndicator(pill, true));
                     pill.addEventListener('click', () => {
                         desktopPills.forEach(p => p.classList.remove('active'));
                         pill.classList.add('active');
@@ -731,13 +1139,11 @@
 
                 if (desktopTrack) {
                     desktopTrack.addEventListener('mouseleave', () => {
-                        if (currentActiveDesktopPill) {
-                            moveDesktopIndicator(currentActiveDesktopPill, true);
-                        }
+                        if (currentActiveDesktopPill) moveDesktopIndicator(currentActiveDesktopPill, true);
+                        else if (desktopIndicator) desktopIndicator.style.opacity = '0';
                     });
                 }
 
-                // Mobile Events
                 mobilePills.forEach(pill => {
                     pill.addEventListener('click', () => {
                         mobilePills.forEach(p => p.classList.remove('active'));
@@ -747,58 +1153,59 @@
                     });
                 });
 
-                // Mobile Nav Toggle Drawer
-                if (navToggle && mobileNav && navIcon) {
+                function closeMobileNav() {
+                    mobileNav.classList.remove('open');
+                    mobileNav.classList.add('hidden');
+                    header.classList.remove('menu-open');
+                    navIcon.textContent = 'menu';
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+
+                if (navToggle && mobileNav && navIcon && header) {
                     navToggle.addEventListener('click', function () {
-                        const isOpen = mobileNav.classList.contains('open');
-                        if (isOpen) {
-                            mobileNav.classList.remove('open');
-                            mobileNav.classList.add('hidden');
-                            navIcon.textContent = 'menu';
-                            navToggle.setAttribute('aria-expanded', 'false');
+                        if (mobileNav.classList.contains('open')) {
+                            closeMobileNav();
                         } else {
                             mobileNav.classList.remove('hidden');
+                            header.classList.add('menu-open');
                             requestAnimationFrame(() => {
                                 mobileNav.classList.add('open');
-                                if (currentActiveMobilePill) {
-                                    moveMobileIndicator(currentActiveMobilePill, false);
-                                }
+                                if (currentActiveMobilePill) moveMobileIndicator(currentActiveMobilePill, false);
                             });
                             navIcon.textContent = 'close';
                             navToggle.setAttribute('aria-expanded', 'true');
                         }
                     });
 
-                    // Close mobile menu on outside click
                     document.addEventListener('click', (e) => {
                         if (!navToggle.contains(e.target) && !mobileNav.contains(e.target) && mobileNav.classList.contains('open')) {
-                            mobileNav.classList.remove('open');
-                            mobileNav.classList.add('hidden');
-                            navIcon.textContent = 'menu';
-                            navToggle.setAttribute('aria-expanded', 'false');
+                            closeMobileNav();
                         }
+                    });
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape' && mobileNav.classList.contains('open')) closeMobileNav();
                     });
                 }
 
-                // Debounced Window Resize Repositioning
                 let resizeTimer = null;
                 window.addEventListener('resize', () => {
                     clearTimeout(resizeTimer);
                     resizeTimer = setTimeout(() => {
-                        if (currentActiveDesktopPill) {
-                            moveDesktopIndicator(currentActiveDesktopPill, false);
-                        }
-                        if (currentActiveMobilePill) {
-                            moveMobileIndicator(currentActiveMobilePill, false);
-                        }
+                        if (currentActiveDesktopPill) moveDesktopIndicator(currentActiveDesktopPill, false);
+                        if (currentActiveMobilePill) moveMobileIndicator(currentActiveMobilePill, false);
                     }, 80);
                 });
 
-                // Boot
                 if (document.readyState === 'loading') {
                     document.addEventListener('DOMContentLoaded', setupNavigation);
                 } else {
                     setupNavigation();
+                }
+                // Re-measure once web fonts have loaded (link widths change)
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => {
+                        if (currentActiveDesktopPill) moveDesktopIndicator(currentActiveDesktopPill, false);
+                    });
                 }
             })();
         </script>

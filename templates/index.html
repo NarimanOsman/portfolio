@@ -1,8 +1,11 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Nariman - Data Science Portfolio{% endblock %}
+{% block title %}{% translate "Nariman - Data Science Portfolio" %}{% endblock %}
 
 {% load static %}
+{% block nav_tone %}dark{% endblock %}
+{% block main_offset %}0{% endblock %}
 {% block content %}
 <!-- ==========================================================================
      STATISTICS / METRICS CONFIGURATION
@@ -14,25 +17,25 @@ window.PORTFOLIO_METRICS = [
         id: "stat-projects",
         value: 6,
         suffix: "+",
-        label: "Projects Delivered"
+        label: "{% translate "Projects Delivered" as tr %}{{ tr|escapejs }}"
     },
     {
         id: "stat-dashboards",
         value: 3,
         suffix: "",
-        label: "Dashboards Built"
+        label: "{% translate "Dashboards Built" as tr %}{{ tr|escapejs }}"
     },
     {
         id: "stat-tools",
         value: 8,
         suffix: "+",
-        label: "Tools in Daily Use"
+        label: "{% translate "Tools in Daily Use" as tr %}{{ tr|escapejs }}"
     },
     {
         id: "stat-cv",
         value: 5,
         suffix: "+",
-        label: "Computer Vision Projects"
+        label: "{% translate "Computer Vision Projects" as tr %}{{ tr|escapejs }}"
     }
 ];
 </script>
@@ -344,8 +347,8 @@ window.PORTFOLIO_METRICS = [
     }
 </style>
 <!-- Section 1 — Hero -->
-<section style="height:calc(100vh - var(--site-header-height)); background:#1a2b42; position:relative; overflow:hidden;"
-    aria-label="Hero">
+<section style="height:100vh; padding-top:calc(var(--site-header-height) + var(--nav-gap)); background:#1a2b42; position:relative; overflow:hidden;"
+    aria-label="{% translate 'Hero' %}">
     <!-- decorative faint blob -->
     <div
         style="position:absolute; right:-120px; top:-80px; width:480px; height:480px; background:#1e3452; opacity:0.12; border-radius:50%; filter:blur(30px); pointer-events:none;">
@@ -356,33 +359,25 @@ window.PORTFOLIO_METRICS = [
             <!-- Left column (65%) -->
             <div
                 class="hero-copy hero-copy-anim scroll-hidden w-full lg:w-[65%] text-white h-auto lg:h-full flex flex-col justify-start pt-6 md:pt-0 md:justify-center">
-                <div class="text-sm font-semibold" style="color:#1D9E75; margin-bottom:0.75rem;">Aspiring Data Analyst ·
-                    Year 4</div>
+                <div class="text-sm font-semibold" style="color:#1D9E75; margin-bottom:0.75rem;">{% translate "Aspiring Data Analyst · Year 4" %}</div>
                 <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-4" style="font-weight:600; color:#ffffff;">
-                    Nariman Osman</h1>
-                <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">I turn data into decisions.</h2>
-                <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">South Sudanese Year 4 data
-                    student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and
-                    beyond. I combine data analysis, machine learning, and web development to build practical,
-                    data-driven solutions.</p>
+                    {% translate "Nariman Osman" %}</h1>
+                <h2 class="text-2xl font-semibold mb-6" style="color:#1D9E75;">{% translate "I turn data into decisions." %}</h2>
+                <p class="text-base max-w-2xl mb-4" style="color:rgba(255,255,255,0.86);">{% translate "South Sudanese Year 4 data student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and beyond. I combine data analysis, machine learning, and web development to build practical, data-driven solutions." %}</p>
                 <div class="flex flex-wrap items-center gap-3 mb-6 md:hidden">
-                    <a href="/projects" class="inline-flex items-center px-4 py-2"
-                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
-                    <a href="/contact" class="inline-flex items-center px-4 py-2"
-                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact
-                        Me</a>
+                    <a href="{% url 'projects' %}" class="inline-flex items-center px-4 py-2"
+                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">{% translate "View Projects" %}</a>
+                    <a href="{% url 'contact' %}" class="inline-flex items-center px-4 py-2"
+                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">{% translate "Contact Me" %}</a>
                 </div>
-                <p class="hidden md:block text-slate-300 text-sm md:text-base mb-4">Focus areas: Data analysis · Machine
-                    learning · Computer vision · Geospatial thinking · Optimization</p>
-                <p class="hidden md:block text-slate-400 text-sm mb-6">Available for internships, collaborations, and
-                    research projects. Open to remote and local opportunities.</p>
+                <p class="hidden md:block text-slate-300 text-sm md:text-base mb-4">{% translate "Focus areas: Data analysis · Machine learning · Computer vision · Geospatial thinking · Optimization" %}</p>
+                <p class="hidden md:block text-slate-400 text-sm mb-6">{% translate "Available for internships, collaborations, and research projects. Open to remote and local opportunities." %}</p>
 
                 <div class="hidden md:flex flex-wrap items-center gap-3">
-                    <a href="/projects" class="inline-flex items-center px-4 py-2"
-                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">View Projects</a>
-                    <a href="/contact" class="inline-flex items-center px-4 py-2"
-                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">Contact
-                        Me</a>
+                    <a href="{% url 'projects' %}" class="inline-flex items-center px-4 py-2"
+                        style="background:#1D9E75; color:#fff; font-weight:600; border-radius:8px;">{% translate "View Projects" %}</a>
+                    <a href="{% url 'contact' %}" class="inline-flex items-center px-4 py-2"
+                        style="border:1px solid rgba(255,255,255,0.9); color:#fff; border-radius:8px; transition:all 180ms;">{% translate "Contact Me" %}</a>
                 </div>
             </div>
 
@@ -392,7 +387,7 @@ window.PORTFOLIO_METRICS = [
                 <div id="photo-wrap"
                     class="photo-ring w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[30rem] lg:h-[30rem] overflow-hidden flex items-center justify-center"
                     style="background:#0f2030; aspect-ratio:1/1; box-shadow:0 0 24px rgba(53,184,255,0.45), 0 0 48px rgba(32,201,151,0.25);">
-                    <img src="{% static 'images/profile.jpeg' %}" alt="Nariman" class="w-full h-full object-cover"
+                    <img src="{% static 'images/profile.jpeg' %}" alt="{% translate 'Nariman' %}" class="w-full h-full object-cover"
                         style="display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; background:#0f2030;"
                         onerror="this.style.display='none'; document.getElementById('initials').style.display='flex'">
                     <div id="initials"
@@ -409,13 +404,11 @@ window.PORTFOLIO_METRICS = [
     <div class="skills-wrap px-6 md:px-10 lg:px-8 max-w-6xl mx-auto">
         <div class="mb-12 text-center">
             <div class="text-sm md:text-base font-semibold uppercase mb-3 tracking-[0.22em]" style="color:#1D9E75;">
-                SKILLS</div>
-            <h3 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">What I do</h3>
-            <p class="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto mt-3">Tools and techniques I work with every
-                day</p>
+                {% translate "SKILLS" %}</div>
+            <h3 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">{% translate "What I do" %}</h3>
+            <p class="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto mt-3">{% translate "Tools and techniques I work with every day" %}</p>
             <p class="text-slate-500 text-base md:text-lg max-w-4xl mx-auto mt-4 leading-relaxed">
-                I use these tools to turn raw data into clear decisions, build practical web apps, and present results
-                in a way that is easy to understand and act on.
+                {% translate "I use these tools to turn raw data into clear decisions, build practical web apps, and present results in a way that is easy to understand and act on." %}
             </p>
         </div>
 
@@ -431,27 +424,24 @@ window.PORTFOLIO_METRICS = [
                             <span class="material-symbols-outlined" style="font-size: 24px;">bar_chart</span>
                         </div>
                         <div>
-                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Data
-                                Analysis</h4>
-                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">EXPLORE ·
-                                CLEAN · INTERPRET</p>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">{% translate "Data Analysis" %}</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">{% translate "EXPLORE · CLEAN · INTERPRET" %}</p>
                         </div>
                     </div>
 
                     <!-- Technology Tags -->
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span
+                        {% blocktranslate trimmed %}<span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">Python</span>
                         <span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">Pandas</span>
                         <span
-                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">NumPy</span>
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25">NumPy</span>{% endblocktranslate %}
                     </div>
 
                     <!-- Description -->
                     <p class="text-[14px] text-[#94A3B8] leading-relaxed">
-                        I transform raw datasets into meaningful insights through data cleaning, exploration, and
-                        statistical analysis, helping uncover patterns and support informed decisions.
+                        {% translate "I transform raw datasets into meaningful insights through data cleaning, exploration, and statistical analysis, helping uncover patterns and support informed decisions." %}
                     </p>
                 </div>
             </div>
@@ -467,27 +457,24 @@ window.PORTFOLIO_METRICS = [
                             <span class="material-symbols-outlined" style="font-size: 24px;">visibility</span>
                         </div>
                         <div>
-                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Computer
-                                Vision</h4>
-                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">DETECT ·
-                                TRACK · RECOGNIZE</p>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">{% translate "Computer Vision" %}</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">{% translate "DETECT · TRACK · RECOGNIZE" %}</p>
                         </div>
                     </div>
 
                     <!-- Technology Tags -->
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span
+                        {% blocktranslate trimmed %}<span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">OpenCV</span>
                         <span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">MediaPipe</span>
                         <span
-                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">Python</span>
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25">Python</span>{% endblocktranslate %}
                     </div>
 
                     <!-- Description -->
                     <p class="text-[14px] text-[#94A3B8] leading-relaxed">
-                        I develop computer vision applications that analyze images and videos to detect objects,
-                        recognize visual patterns, and support real-world automation.
+                        {% translate "I develop computer vision applications that analyze images and videos to detect objects, recognize visual patterns, and support real-world automation." %}
                     </p>
                 </div>
             </div>
@@ -503,28 +490,25 @@ window.PORTFOLIO_METRICS = [
                             <span class="material-symbols-outlined" style="font-size: 24px;">scatter_plot</span>
                         </div>
                         <div>
-                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Data
-                                Visualization</h4>
-                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">VISUALIZE
-                                · EXPLORE · COMMUNICATE</p>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">{% translate "Data Visualization" %}</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">{% translate "VISUALIZE · EXPLORE · COMMUNICATE" %}</p>
                         </div>
                     </div>
 
                     <!-- Technology Tags -->
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span
+                        {% blocktranslate trimmed %}<span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Power
                             BI</span>
                         <span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Tableau</span>
                         <span
-                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Matplotlib</span>
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25">Matplotlib</span>{% endblocktranslate %}
                     </div>
 
                     <!-- Description -->
                     <p class="text-[14px] text-[#94A3B8] leading-relaxed">
-                        I turn complex datasets into clear visualizations and interactive dashboards that reveal trends,
-                        highlight patterns, and make information easier to understand.
+                        {% translate "I turn complex datasets into clear visualizations and interactive dashboards that reveal trends, highlight patterns, and make information easier to understand." %}
                     </p>
                 </div>
             </div>
@@ -540,27 +524,24 @@ window.PORTFOLIO_METRICS = [
                             <span class="material-symbols-outlined" style="font-size: 24px;">storage</span>
                         </div>
                         <div>
-                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Database
-                                &amp; SQL</h4>
-                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">QUERY ·
-                                DESIGN · MANAGE</p>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">{% translate "Database & SQL" %}</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">{% translate "QUERY · DESIGN · MANAGE" %}</p>
                         </div>
                     </div>
 
                     <!-- Technology Tags -->
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span
+                        {% blocktranslate trimmed %}<span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">SQL</span>
                         <span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">MySQL</span>
                         <span
-                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">PostgreSQL</span>
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25">PostgreSQL</span>{% endblocktranslate %}
                     </div>
 
                     <!-- Description -->
                     <p class="text-[14px] text-[#94A3B8] leading-relaxed">
-                        I design and manage relational databases, write efficient SQL queries, and organize structured
-                        data to support reliable applications and data-driven systems.
+                        {% translate "I design and manage relational databases, write efficient SQL queries, and organize structured data to support reliable applications and data-driven systems." %}
                     </p>
                 </div>
             </div>
@@ -576,28 +557,25 @@ window.PORTFOLIO_METRICS = [
                             <span class="material-symbols-outlined" style="font-size: 24px;">analytics</span>
                         </div>
                         <div>
-                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">Reporting
-                                &amp; Dashboards</h4>
-                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">REPORT ·
-                                PRESENT · COMMUNICATE</p>
+                            <h4 class="text-[19px] font-semibold text-[#F1F5F9] leading-tight tracking-tight">{% translate "Reporting & Dashboards" %}</h4>
+                            <p class="text-[11px] font-semibold text-[#94A3B8] tracking-wider uppercase mt-1">{% translate "REPORT · PRESENT · COMMUNICATE" %}</p>
                         </div>
                     </div>
 
                     <!-- Technology Tags -->
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span
+                        {% blocktranslate trimmed %}<span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Excel</span>
                         <span
                             class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Power
                             BI</span>
                         <span
-                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Storytelling</span>
+                            class="px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25">Storytelling</span>{% endblocktranslate %}
                     </div>
 
                     <!-- Description -->
                     <p class="text-[14px] text-[#94A3B8] leading-relaxed">
-                        I create structured reports and business dashboards that communicate findings clearly, track
-                        performance, and help stakeholders understand important results.
+                        {% translate "I create structured reports and business dashboards that communicate findings clearly, track performance, and help stakeholders understand important results." %}
                     </p>
                 </div>
             </div>
@@ -605,22 +583,22 @@ window.PORTFOLIO_METRICS = [
 
         <!-- Mobile Pagination Dots (visible on phones <= 640px, hidden on tablet and desktop) -->
         <div id="skills-dots" class="flex sm:hidden justify-center items-center gap-2 mt-4"
-            aria-label="Skills navigation dots">
+            aria-label="{% translate 'Skills navigation dots' %}">
             <button type="button"
                 class="skill-dot w-2.5 h-2.5 rounded-full transition-all duration-300 bg-[#1D9E75] scale-125 cursor-pointer focus:outline-none"
-                data-index="0" aria-label="Go to card 1"></button>
+                data-index="0" aria-label="{% translate 'Go to card 1' %}"></button>
             <button type="button"
                 class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
-                data-index="1" aria-label="Go to card 2"></button>
+                data-index="1" aria-label="{% translate 'Go to card 2' %}"></button>
             <button type="button"
                 class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
-                data-index="2" aria-label="Go to card 3"></button>
+                data-index="2" aria-label="{% translate 'Go to card 3' %}"></button>
             <button type="button"
                 class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
-                data-index="3" aria-label="Go to card 4"></button>
+                data-index="3" aria-label="{% translate 'Go to card 4' %}"></button>
             <button type="button"
                 class="skill-dot w-2 h-2 rounded-full transition-all duration-300 bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer focus:outline-none"
-                data-index="4" aria-label="Go to card 5"></button>
+                data-index="4" aria-label="{% translate 'Go to card 5' %}"></button>
         </div>
     </div>
 </section>
@@ -631,13 +609,11 @@ window.PORTFOLIO_METRICS = [
         <div class="mb-8 text-center">
             <div
                 class="inline-flex items-center px-4 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-[0.16em] shadow mb-3">
-                WORK</div>
-            <h3 class="text-3xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 leading-tight">Featured
-                projects</h3>
+                {% translate "WORK" %}</div>
+            <h3 class="text-3xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 leading-tight">{% translate "Featured projects" %}</h3>
             <div class="w-20 h-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-amber-400 rounded-full mx-auto mt-3">
             </div>
-            <p class="text-slate-600 max-w-2xl mx-auto mt-3 text-[15px] lg:text-base">A few highlights from my academic
-                and personal work.</p>
+            <p class="text-slate-600 max-w-2xl mx-auto mt-3 text-[15px] lg:text-base">{% translate "A few highlights from my academic and personal work." %}</p>
         </div>
 
         <div class="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -645,21 +621,19 @@ window.PORTFOLIO_METRICS = [
             <div
                 class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
                 <div class="h-48 bg-slate-200 overflow-hidden">
-                    <img src="{% static 'images/climate.avif' %}" alt="Climate & Crop Advisor"
+                    <img src="{% static 'images/climate.avif' %}" alt="{% translate 'Climate & Crop Advisor' %}"
                         class="w-full h-full object-cover">
                 </div>
                 <div class="h-1 bg-emerald-500"></div>
                 <div class="p-6">
-                    <h4 class="font-semibold text-lg mb-2">Climate &amp; Crop Advisor</h4>
-                    <p class="text-sm text-slate-600 mb-4">Correlates climate patterns with crop suitability to support
-                        farming decisions.</p>
+                    <h4 class="font-semibold text-lg mb-2">{% translate "Climate & Crop Advisor" %}</h4>
+                    <p class="text-sm text-slate-600 mb-4">{% translate "Correlates climate patterns with crop suitability to support farming decisions." %}</p>
                     <div class="flex gap-2 mb-4">
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Python</span>
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Analysis</span>
+                        {% blocktranslate trimmed %}<span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Python</span>
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Analysis</span>{% endblocktranslate %}
                     </div>
                     <a href="https://climate-forecast.onrender.com/" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium hover:bg-emerald-600 transition-colors">View
-                        Project</a>
+                        class="inline-flex items-center px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium hover:bg-emerald-600 transition-colors">{% translate "View Project" %}</a>
                 </div>
             </div>
 
@@ -667,22 +641,20 @@ window.PORTFOLIO_METRICS = [
             <div
                 class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
                 <div class="h-48 bg-slate-200 overflow-hidden">
-                    <img src="{% static 'images/academic.jpg' %}" alt="Academic Performance Dashboard"
+                    <img src="{% static 'images/academic.jpg' %}" alt="{% translate 'Academic Performance Dashboard' %}"
                         class="w-full h-full object-cover">
                 </div>
                 <div class="h-1 bg-blue-500"></div>
                 <div class="p-6">
-                    <h4 class="font-semibold text-lg mb-2">Academic Performance Dashboard</h4>
-                    <p class="text-sm text-slate-600 mb-4">Visualizes student performance trends and flags at-risk
-                        students.</p>
+                    <h4 class="font-semibold text-lg mb-2">{% translate "Academic Performance Dashboard" %}</h4>
+                    <p class="text-sm text-slate-600 mb-4">{% translate "Visualizes student performance trends and flags at-risk students." %}</p>
                     <div class="flex gap-2 mb-4">
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Power BI</span>
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Dashboard</span>
+                        {% blocktranslate trimmed %}<span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Power BI</span>
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Dashboard</span>{% endblocktranslate %}
                     </div>
                     <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">View
-                        Project</a>
+                        class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">{% translate "View Project" %}</a>
                 </div>
             </div>
 
@@ -690,22 +662,20 @@ window.PORTFOLIO_METRICS = [
             <div
                 class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
                 <div class="h-48 bg-slate-200 overflow-hidden">
-                    <img src="{% static 'images/youtube.jpg' %}" alt="YouTube Clone Project"
+                    <img src="{% static 'images/youtube.jpg' %}" alt="{% translate 'YouTube Clone Project' %}"
                         class="w-full h-full object-cover">
                 </div>
                 <div class="h-1 bg-amber-400"></div>
                 <div class="p-6">
-                    <h4 class="font-semibold text-lg mb-2">YouTube Clone Project</h4>
-                    <p class="text-sm text-slate-600 mb-4">Content platform focused on database modeling and user
-                        interaction data.</p>
+                    <h4 class="font-semibold text-lg mb-2">{% translate "YouTube Clone Project" %}</h4>
+                    <p class="text-sm text-slate-600 mb-4">{% translate "Content platform focused on database modeling and user interaction data." %}</p>
                     <div class="flex gap-2 mb-4">
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">SQL</span>
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Full-stack</span>
+                        {% blocktranslate trimmed %}<span class="px-2 py-1 text-xs bg-slate-100 rounded-full">SQL</span>
+                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Full-stack</span>{% endblocktranslate %}
                     </div>
                     <a href="https://nariman-movie-recommendation.onrender.com/" target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center px-4 py-2 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-colors">View
-                        Project</a>
+                        class="inline-flex items-center px-4 py-2 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-colors">{% translate "View Project" %}</a>
                 </div>
             </div>
         </div>
@@ -722,7 +692,7 @@ window.PORTFOLIO_METRICS = [
                     <span class="material-symbols-outlined text-[22px]">folder</span>
                 </div>
                 <div id="stat-projects" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">6+</div>
-                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Projects Delivered</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">{% translate "Projects Delivered" %}</p>
             </div>
 
             <!-- Card 2: Dashboards Built -->
@@ -731,7 +701,7 @@ window.PORTFOLIO_METRICS = [
                     <span class="material-symbols-outlined text-[22px]">bar_chart</span>
                 </div>
                 <div id="stat-dashboards" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">3</div>
-                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Dashboards Built</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">{% translate "Dashboards Built" %}</p>
             </div>
 
             <!-- Card 3: Tools in Daily Use -->
@@ -740,7 +710,7 @@ window.PORTFOLIO_METRICS = [
                     <span class="material-symbols-outlined text-[22px]">build</span>
                 </div>
                 <div id="stat-tools" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">8+</div>
-                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Tools in Daily Use</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">{% translate "Tools in Daily Use" %}</p>
             </div>
 
             <!-- Card 4: Computer Vision Projects -->
@@ -749,7 +719,7 @@ window.PORTFOLIO_METRICS = [
                     <span class="material-symbols-outlined text-[22px]">visibility</span>
                 </div>
                 <div id="stat-cv" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-none my-1">5+</div>
-                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Computer Vision Projects</p>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">{% translate "Computer Vision Projects" %}</p>
             </div>
         </div>
     </div>
@@ -761,47 +731,45 @@ window.PORTFOLIO_METRICS = [
         <div class="scroll-hidden from-bottom rounded-2xl border border-slate-200 bg-white overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-2">
                 <div class="p-7 lg:p-10">
-                    <div class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 mb-3">Case Study
+                    <div class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 mb-3">{% translate "Case Study" %}
                     </div>
-                    <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-3">Academic Performance Dashboard
+                    <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-3">{% translate "Academic Performance Dashboard" %}
                     </h4>
-                    <p class="text-slate-600 mb-6">Built an interactive dashboard to visualize student results, identify
-                        trends, and flag at-risk learners early for timely intervention.</p>
+                    <p class="text-slate-600 mb-6">{% translate "Built an interactive dashboard to visualize student results, identify trends, and flag at-risk learners early for timely intervention." %}</p>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                         <div class="bg-slate-50 rounded-lg p-4">
-                            <div class="text-xs uppercase text-slate-500 mb-1">Problem</div>
-                            <p class="text-sm text-slate-700">Raw records made trend analysis and risk detection slow.
+                            <div class="text-xs uppercase text-slate-500 mb-1">{% translate "Problem" %}</div>
+                            <p class="text-sm text-slate-700">{% translate "Raw records made trend analysis and risk detection slow." %}
                             </p>
                         </div>
                         <div class="bg-slate-50 rounded-lg p-4">
-                            <div class="text-xs uppercase text-slate-500 mb-1">Approach</div>
-                            <p class="text-sm text-slate-700">Cleaned data, created KPIs, and built filterable visuals.
+                            <div class="text-xs uppercase text-slate-500 mb-1">{% translate "Approach" %}</div>
+                            <p class="text-sm text-slate-700">{% translate "Cleaned data, created KPIs, and built filterable visuals." %}
                             </p>
                         </div>
                         <div class="bg-slate-50 rounded-lg p-4">
-                            <div class="text-xs uppercase text-slate-500 mb-1">Result</div>
-                            <p class="text-sm text-slate-700">Faster reporting and clearer insights for decision-making.
+                            <div class="text-xs uppercase text-slate-500 mb-1">{% translate "Result" %}</div>
+                            <p class="text-sm text-slate-700">{% translate "Faster reporting and clearer insights for decision-making." %}
                             </p>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">Power
+                        {% blocktranslate trimmed %}<span class="px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">Power
                             BI</span>
                         <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">Data
                             Cleaning</span>
                         <span
-                            class="px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">SQL</span>
+                            class="px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">SQL</span>{% endblocktranslate %}
                     </div>
 
                     <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center px-5 py-3 bg-[#1a2b42] text-white rounded-lg font-semibold hover:bg-[#122033] transition-colors">View
-                        Full Case Study</a>
+                        class="inline-flex items-center px-5 py-3 bg-[#1a2b42] text-white rounded-lg font-semibold hover:bg-[#122033] transition-colors">{% translate "View Full Case Study" %}</a>
                 </div>
                 <div class="h-72 lg:h-auto bg-slate-200">
-                    <img src="{% static 'images/academic.jpg' %}" alt="Featured case study preview"
+                    <img src="{% static 'images/academic.jpg' %}" alt="{% translate 'Featured case study preview' %}"
                         class="w-full h-full object-cover">
                 </div>
             </div>
@@ -814,18 +782,15 @@ window.PORTFOLIO_METRICS = [
     <div class="px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
         <div class="from-bottom flex flex-col lg:flex-row items-center justify-between gap-6">
             <div class="max-w-2xl">
-                <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-2">Looking for a Data Analyst Intern?
+                <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-2">{% translate "Looking for a Data Analyst Intern?" %}
                 </h4>
-                <p class="text-slate-600">I am open to internships and collaborative projects where data can drive
-                    meaningful decisions.</p>
+                <p class="text-slate-600">{% translate "I am open to internships and collaborative projects where data can drive meaningful decisions." %}</p>
             </div>
             <div class="flex gap-3">
-                <a href="/contact"
-                    class="inline-flex items-center px-5 py-3 bg-[#1D9E75] text-white rounded-md font-semibold hover:bg-[#178761] transition-colors">Get
-                    in Touch</a>
-                <a href="/projects"
-                    class="inline-flex items-center px-5 py-3 border border-slate-300 text-slate-700 rounded-md font-semibold hover:bg-slate-50 transition-colors">View
-                    All Projects</a>
+                <a href="{% url 'contact' %}"
+                    class="inline-flex items-center px-5 py-3 bg-[#1D9E75] text-white rounded-md font-semibold hover:bg-[#178761] transition-colors">{% translate "Get in Touch" %}</a>
+                <a href="{% url 'projects' %}"
+                    class="inline-flex items-center px-5 py-3 border border-slate-300 text-slate-700 rounded-md font-semibold hover:bg-slate-50 transition-colors">{% translate "View All Projects" %}</a>
             </div>
         </div>
     </div>
@@ -942,10 +907,10 @@ window.PORTFOLIO_METRICS = [
 
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const config = window.PORTFOLIO_METRICS || [
-                { id: 'stat-projects', value: 6, suffix: '+', label: 'Projects Delivered' },
-                { id: 'stat-dashboards', value: 3, suffix: '', label: 'Dashboards Built' },
-                { id: 'stat-tools', value: 8, suffix: '+', label: 'Tools in Daily Use' },
-                { id: 'stat-cv', value: 5, suffix: '+', label: 'Computer Vision Projects' }
+                { id: 'stat-projects', value: 6, suffix: '+', label: "{% translate "Projects Delivered" as tr %}{{ tr|escapejs }}" },
+                { id: 'stat-dashboards', value: 3, suffix: '', label: "{% translate "Dashboards Built" as tr %}{{ tr|escapejs }}" },
+                { id: 'stat-tools', value: 8, suffix: '+', label: "{% translate "Tools in Daily Use" as tr %}{{ tr|escapejs }}" },
+                { id: 'stat-cv', value: 5, suffix: '+', label: "{% translate "Computer Vision Projects" as tr %}{{ tr|escapejs }}" }
             ];
 
             let animFrameId = null;

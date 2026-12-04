@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Portfolio Blog Page{% endblock %}
+{% block title %}{% translate "Portfolio Blog Page" %}{% endblock %}
 
+{% block nav_tone %}dark{% endblock %}
+{% block main_offset %}0{% endblock %}
 {% block content %}
 <style>
     .blog-shell {
@@ -12,7 +15,8 @@
     }
     .blog-hero {
         width: 100vw;
-        height: calc(100vh - var(--site-header-height, 52px));
+        height: 100vh;
+        padding-top: calc(var(--site-header-height) + var(--nav-gap));
         margin-left: calc(-50vw + 50%);
         border-radius: 0;
         overflow: hidden;
@@ -80,38 +84,38 @@
         <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center w-full px-6 md:px-10 py-10 md:py-14 max-w-7xl mx-auto">
             <div>
                 <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-sky-100 backdrop-blur-md mb-5">
-                    Blog + case studies
+                    {% translate "Blog + case studies" %}
                 </p>
                 <h1 class="text-4xl md:text-6xl font-black leading-[0.96] tracking-tight text-white max-w-2xl">
-                    Behind the code, the thinking, and the lessons learned.
+                    {% translate "Behind the code, the thinking, and the lessons learned." %}
                 </h1>
                 <p class="mt-5 max-w-2xl text-sm md:text-lg leading-relaxed text-sky-100/80">
-                    A space for short case notes: how I solved problems, what I built, and the lessons I learned along the way.
+                    {% translate "A space for short case notes: how I solved problems, what I built, and the lessons I learned along the way." %}
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
                     <a href="#blog-search" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-sky-100">
-                        Explore Posts
+                        {% translate "Explore Posts" %}
                     </a>
-                    <a href="/contact" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
-                        Ask a Question
+                    <a href="{% url 'contact' %}" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
+                        {% translate "Ask a Question" %}
                     </a>
                 </div>
             </div>
             <div class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 <div class="rounded-2xl border border-sky-400/45 bg-white/8 p-4 backdrop-blur-md">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">Latest theme</p>
-                    <p class="mt-2 text-lg font-extrabold text-white">Project write-ups</p>
-                    <p class="mt-2 text-sm text-sky-100/75">Short explanations of what was built and why.</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">{% translate "Latest theme" %}</p>
+                    <p class="mt-2 text-lg font-extrabold text-white">{% translate "Project write-ups" %}</p>
+                    <p class="mt-2 text-sm text-sky-100/75">{% translate "Short explanations of what was built and why." %}</p>
                 </div>
                 <div class="rounded-2xl border border-sky-400/45 bg-white/8 p-4 backdrop-blur-md">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">Goal</p>
-                    <p class="mt-2 text-lg font-extrabold text-white">Teach and document</p>
-                    <p class="mt-2 text-sm text-sky-100/75">Useful for visitors, recruiters, and future you.</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">{% translate "Goal" %}</p>
+                    <p class="mt-2 text-lg font-extrabold text-white">{% translate "Teach and document" %}</p>
+                    <p class="mt-2 text-sm text-sky-100/75">{% translate "Useful for visitors, recruiters, and future you." %}</p>
                 </div>
                 <div class="rounded-2xl border border-sky-400/45 bg-white/8 p-4 backdrop-blur-md">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">Format</p>
-                    <p class="mt-2 text-lg font-extrabold text-white">Blog + portfolio</p>
-                    <p class="mt-2 text-sm text-sky-100/75">A blend of articles, case studies, and reflections.</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-100/70">{% translate "Format" %}</p>
+                    <p class="mt-2 text-lg font-extrabold text-white">{% translate "Blog + portfolio" %}</p>
+                    <p class="mt-2 text-sm text-sky-100/75">{% translate "A blend of articles, case studies, and reflections." %}</p>
                 </div>
             </div>
         </div>
@@ -122,15 +126,15 @@
             <div class="flex justify-center">
                 <label id="blog-search" class="blog-search-shell" for="blog-query">
                     <span class="blog-search-icon material-symbols-outlined text-[20px]">search</span>
-                    <input id="blog-query" class="blog-search text-sm md:text-base" type="search" placeholder="Search posts, projects, or topics" autocomplete="off">
+                    <input id="blog-query" class="blog-search text-sm md:text-base" type="search" placeholder="{% translate 'Search posts, projects, or topics' %}" autocomplete="off">
                 </label>
             </div>
             <div class="flex flex-wrap justify-center gap-3">
-                <button type="button" class="blog-chip is-active" data-blog-filter="all">All</button>
-                <button type="button" class="blog-chip" data-blog-filter="how">How I Solve</button>
-                <button type="button" class="blog-chip" data-blog-filter="what">What I Solve</button>
-                <button type="button" class="blog-chip" data-blog-filter="learned">What I Learned</button>
-                <button type="button" class="blog-chip" data-blog-filter="project">Project Write-ups</button>
+                <button type="button" class="blog-chip is-active" data-blog-filter="all">{% translate "All" %}</button>
+                <button type="button" class="blog-chip" data-blog-filter="how">{% translate "How I Solve" %}</button>
+                <button type="button" class="blog-chip" data-blog-filter="what">{% translate "What I Solve" %}</button>
+                <button type="button" class="blog-chip" data-blog-filter="learned">{% translate "What I Learned" %}</button>
+                <button type="button" class="blog-chip" data-blog-filter="project">{% translate "Project Write-ups" %}</button>
             </div>
         </div>
     </section>
@@ -139,105 +143,105 @@
         <!-- Auto-generated posts from existing projects -->
         <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
             <div class="p-6 bg-gradient-to-br from-slate-800 via-slate-700 to-cyan-900 text-white">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
-                <h2 class="text-2xl font-extrabold leading-tight">Currency Converter — Fast, simple conversions</h2>
-                <p class="mt-3 text-sm leading-relaxed text-white/85">A real-time utility that provides instant conversions using live exchange rates and a clean, minimal UI focused on speed.</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">{% translate "Project write-up" %}</p>
+                <h2 class="text-2xl font-extrabold leading-tight">{% translate "Currency Converter — Fast, simple conversions" %}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">{% translate "A real-time utility that provides instant conversions using live exchange rates and a clean, minimal UI focused on speed." %}</p>
             </div>
             <div class="p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-2 text-xs text-slate-500">
-                    <span>5 min read</span>
+                    {% blocktranslate trimmed %}<span>5 min read</span>
                     <span>•</span>
-                    <span>Utility</span>
+                    <span>Utility</span>{% endblocktranslate %}
                 </div>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Built with Python and external exchange rate APIs to provide reliable conversions and a simple user experience.</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">{% translate "Built with Python and external exchange rate APIs to provide reliable conversions and a simple user experience." %}</p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">APIs</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">UI</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">UI</span>{% endblocktranslate %}
                 </div>
             </div>
         </article>
 
         <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
             <div class="p-6 bg-gradient-to-br from-slate-800 via-blue-900 to-sky-900 text-white">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
-                <h2 class="text-2xl font-extrabold leading-tight">YouTube Clone — Playback-focused UI</h2>
-                <p class="mt-3 text-sm leading-relaxed text-white/85">A video streaming platform clone featuring search, category filters, and a playback-first interface for smooth viewing.</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">{% translate "Project write-up" %}</p>
+                <h2 class="text-2xl font-extrabold leading-tight">{% translate "YouTube Clone — Playback-focused UI" %}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">{% translate "A video streaming platform clone featuring search, category filters, and a playback-first interface for smooth viewing." %}</p>
             </div>
             <div class="p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-2 text-xs text-slate-500">
-                    <span>6 min read</span>
+                    {% blocktranslate trimmed %}<span>6 min read</span>
                     <span>•</span>
-                    <span>Web</span>
+                    <span>Web</span>{% endblocktranslate %}
                 </div>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Built with Django and JavaScript, focusing on responsive video browsing and performance-conscious playback behavior.</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">{% translate "Built with Django and JavaScript, focusing on responsive video browsing and performance-conscious playback behavior." %}</p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Django</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Django</span>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">JavaScript</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">APIs</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">APIs</span>{% endblocktranslate %}
                 </div>
             </div>
         </article>
 
         <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
             <div class="p-6 bg-gradient-to-br from-slate-800 via-teal-900 to-slate-700 text-white">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
-                <h2 class="text-2xl font-extrabold leading-tight">Climate & Crop Advisor — Data-driven farming suggestions</h2>
-                <p class="mt-3 text-sm leading-relaxed text-white/85">An agriculture tool that analyzes soil parameters to recommend optimal crops and improve yields for smallholder farmers.</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">{% translate "Project write-up" %}</p>
+                <h2 class="text-2xl font-extrabold leading-tight">{% translate "Climate & Crop Advisor — Data-driven farming suggestions" %}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">{% translate "An agriculture tool that analyzes soil parameters to recommend optimal crops and improve yields for smallholder farmers." %}</p>
             </div>
             <div class="p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-2 text-xs text-slate-500">
-                    <span>7 min read</span>
+                    {% blocktranslate trimmed %}<span>7 min read</span>
                     <span>•</span>
-                    <span>AgriTech</span>
+                    <span>AgriTech</span>{% endblocktranslate %}
                 </div>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Combines data analysis and machine learning to make soil-based crop recommendations and practical decision support for farmers.</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">{% translate "Combines data analysis and machine learning to make soil-based crop recommendations and practical decision support for farmers." %}</p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Machine Learning</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Machine Learning</span>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Data Analysis</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Data Analysis</span>{% endblocktranslate %}
                 </div>
             </div>
         </article>
 
         <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
             <div class="p-6 bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 text-white">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
-                <h2 class="text-2xl font-extrabold leading-tight">Hospital Management — Records & workflows</h2>
-                <p class="mt-3 text-sm leading-relaxed text-white/85">A backend-focused healthcare system designed to manage patient records and facility workflows for resource-constrained clinics.</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">{% translate "Project write-up" %}</p>
+                <h2 class="text-2xl font-extrabold leading-tight">{% translate "Hospital Management — Records & workflows" %}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">{% translate "A backend-focused healthcare system designed to manage patient records and facility workflows for resource-constrained clinics." %}</p>
             </div>
             <div class="p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-2 text-xs text-slate-500">
-                    <span>6 min read</span>
+                    {% blocktranslate trimmed %}<span>6 min read</span>
                     <span>•</span>
-                    <span>Healthcare</span>
+                    <span>Healthcare</span>{% endblocktranslate %}
                 </div>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Built with Django, the system focuses on reliability and straightforward record management for clinicians.</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">{% translate "Built with Django, the system focuses on reliability and straightforward record management for clinicians." %}</p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Django</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Django</span>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Healthcare</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Records</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Records</span>{% endblocktranslate %}
                 </div>
             </div>
         </article>
 
         <article class="blog-card group overflow-hidden rounded-3xl bg-white dark:bg-surface-dark transition-all duration-300" data-blog-type="project">
             <div class="p-6 bg-gradient-to-br from-slate-800 via-indigo-900 to-slate-700 text-white">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">Project write-up</p>
-                <h2 class="text-2xl font-extrabold leading-tight">Academic Performance Dashboard — Insights from study-time data</h2>
-                <p class="mt-3 text-sm leading-relaxed text-white/85">A dashboard for monitoring student progress and identifying trends that help educators intervene earlier.</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-3">{% translate "Project write-up" %}</p>
+                <h2 class="text-2xl font-extrabold leading-tight">{% translate "Academic Performance Dashboard — Insights from study-time data" %}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-white/85">{% translate "A dashboard for monitoring student progress and identifying trends that help educators intervene earlier." %}</p>
             </div>
             <div class="p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-2 text-xs text-slate-500">
-                    <span>8 min read</span>
+                    {% blocktranslate trimmed %}<span>8 min read</span>
                     <span>•</span>
-                    <span>Education</span>
+                    <span>Education</span>{% endblocktranslate %}
                 </div>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">Combines analytics with clear visualizations to support evidence-based educational decisions.</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-text-muted-dark">{% translate "Combines analytics with clear visualizations to support evidence-based educational decisions." %}</p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Analytics</span>
+                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Analytics</span>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Python</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Dashboard</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600">Dashboard</span>{% endblocktranslate %}
                 </div>
             </div>
         </article>
@@ -245,19 +249,19 @@
 
     <section class="mt-16 md:mt-20">
         <div class="w-[98vw] mx-auto px-6 md:px-10">
-            <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-500 mb-4">Featured case study</p>
-            <h2 class="text-3xl md:text-5xl font-black tracking-tight text-[#111418] dark:text-text-main-dark leading-tight mb-6">Optimizing supply chains for rural clinics</h2>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-500 mb-4">{% translate "Featured case study" %}</p>
+            <h2 class="text-3xl md:text-5xl font-black tracking-tight text-[#111418] dark:text-text-main-dark leading-tight mb-6">{% translate "Optimizing supply chains for rural clinics" %}</h2>
             <p class="text-base md:text-lg leading-relaxed text-slate-600 dark:text-text-muted-dark mb-8 max-w-3xl">
-                A deeper write-up on using geospatial thinking and optimization to improve essential medicine delivery. This is the kind of post that works well when you want to show impact, not just code.
+                {% translate "A deeper write-up on using geospatial thinking and optimization to improve essential medicine delivery. This is the kind of post that works well when you want to show impact, not just code." %}
             </p>
             <div class="flex flex-wrap items-center gap-8 mb-8">
                 <div class="flex flex-wrap items-center gap-4">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Case study</span>
+                    {% blocktranslate trimmed %}<span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Case study</span>
                     <span class="text-xs text-slate-400">Dec 12, 2023</span>
-                    <span class="text-xs text-slate-400">10 min read</span>
+                    <span class="text-xs text-slate-400">10 min read</span>{% endblocktranslate %}
                 </div>
-                <a href="/projects" class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-primary-light">
-                    View Projects
+                <a href="{% url 'projects' %}" class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-primary-light">
+                    {% translate "View Projects" %}
                 </a>
             </div>
         </div>

@@ -1,0 +1,943 @@
+# Translations for the Nariman Osman portfolio.
+# Edit msgstr lines, then run: python scripts/compile_translations.py
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "About - Nariman Osman"
+msgstr "À propos - Nariman Osman"
+
+msgid "About Me"
+msgstr "À propos"
+
+msgid "Data Scientist & Researcher"
+msgstr "Science des données & recherche"
+
+msgid "Passionate about leveraging data science to solve critical challenges in <span class=\"text-teal-700 font-bold\">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking."
+msgstr "Je mets la science des données au service des défis majeurs des <span class=\"text-teal-700 font-bold\">systèmes de santé et d'éducation en Afrique</span>. Mon travail fait le lien entre les données brutes et des informations exploitables, en alliant rigueur académique, compétences techniques et réflexion concrète sur les données."
+
+msgid "Kigali, Rwanda"
+msgstr "Kigali, Rwanda"
+
+msgid "English, Arabic"
+msgstr "Anglais, arabe"
+
+msgid "Download My CV"
+msgstr "Télécharger mon CV"
+
+msgid "Professional headshot of a data scientist in a modern office setting"
+msgstr "Photo professionnelle dans un bureau moderne"
+
+msgid "Education"
+msgstr "Formation"
+
+msgid "School of Science and Technology"
+msgstr "Faculté des sciences et technologies"
+
+msgid "Kigali Independent University (ULK)"
+msgstr "Université Libre de Kigali (ULK)"
+
+msgid "I am a Data Scientist and Web Developer, building practical digital solutions from data insights."
+msgstr "Je travaille en science des données et en développement web, et je crée des solutions numériques concrètes à partir des données."
+
+msgid "Gisozi Campus, Kigali, Rwanda"
+msgstr "Campus de Gisozi, Kigali, Rwanda"
+
+msgid "2023 - 2027 (Bachelor's Degree)"
+msgstr "2023 - 2027 (Licence)"
+
+msgid "ULK Campus"
+msgstr "Campus de l'ULK"
+
+msgid "Technical & Professional Skills"
+msgstr "Compétences techniques et professionnelles"
+
+msgid "Hover over cards to see application context. Click a card for details."
+msgstr "Survolez les cartes pour voir le contexte d'application. Cliquez sur une carte pour plus de détails."
+
+msgid "Communication"
+msgstr "Communication"
+
+msgid "Soft Skill"
+msgstr "Compétence humaine"
+
+msgid "Clear communication of research findings and technical ideas to academic and professional audiences."
+msgstr "Communication claire de résultats de recherche et d'idées techniques à des publics académiques et professionnels."
+
+msgid "Programming & Tools"
+msgstr "Programmation & outils"
+
+msgid "Technical"
+msgstr "Technique"
+
+msgid "Hands-on work with Python, R, SQL, and Git for clean, reproducible development and data pipelines."
+msgstr "Pratique de Python, R, SQL et Git pour un développement propre et reproductible et des pipelines de données."
+
+msgid "ML & Statistics"
+msgstr "ML & statistiques"
+
+msgid "Core Science"
+msgstr "Science fondamentale"
+
+msgid "Building and interpreting models with statistical thinking to support prediction, clustering, and regression work."
+msgstr "Construire et interpréter des modèles avec une approche statistique pour la prédiction, le clustering et la régression."
+
+msgid "Data Visualization"
+msgstr "Visualisation de données"
+
+msgid "Analytics"
+msgstr "Analytique"
+
+msgid "Turning datasets into clear charts and dashboards that communicate insights at a glance."
+msgstr "Transformer des jeux de données en graphiques et tableaux de bord clairs qui communiquent l'essentiel en un coup d'œil."
+
+msgid "Big Data & Cloud"
+msgstr "Big data & cloud"
+
+msgid "Infrastructure"
+msgstr "Infrastructure"
+
+msgid "Working with scalable data systems and cloud tools for storage, hosting, and analysis workflows."
+msgstr "Travail avec des systèmes de données évolutifs et des outils cloud pour le stockage, l'hébergement et l'analyse."
+
+msgid "Web & Deployment"
+msgstr "Web & déploiement"
+
+msgid "DevOps"
+msgstr "DevOps"
+
+msgid "Creating and deploying web apps with Django and Flask for interactive, user-friendly experiences."
+msgstr "Création et déploiement d'applications web avec Django et Flask pour des expériences interactives et conviviales."
+
+msgid "Domain Knowledge"
+msgstr "Connaissance du domaine"
+
+msgid "Context"
+msgstr "Contexte"
+
+msgid "Applying healthcare and education context to produce practical solutions that fit real-world needs."
+msgstr "Appliquer le contexte de la santé et de l'éducation pour produire des solutions pratiques adaptées aux besoins réels."
+
+msgid "Soft & Academic Skills"
+msgstr "Compétences humaines & académiques"
+
+msgid "Academic"
+msgstr "Académique"
+
+msgid "Research discipline, collaboration, and structured academic writing with a strong study workflow."
+msgstr "Rigueur de recherche, collaboration et rédaction académique structurée, avec une méthode de travail solide."
+
+msgid "Professional Experience"
+msgstr "Expérience professionnelle"
+
+msgid "Timeline of roles and key responsibilities"
+msgstr "Parcours des rôles et principales responsabilités"
+
+msgid "Data management and analytics"
+msgstr "Gestion et analyse de données"
+
+msgid "Data Management & Analytics"
+msgstr "Gestion & analyse de données"
+
+msgid "Kigali Independent University"
+msgstr "Université Libre de Kigali"
+
+msgid "Skilled in managing databases, ensuring data quality, and applying ETL processes. Experienced in data cleaning and data governance to support efficient data analysis and decision-making. Working with real-world healthcare and education datasets and applying data science concepts in practical academic work."
+msgstr "Gestion de bases de données, contrôle de la qualité des données et application de processus ETL. Expérience en nettoyage et en gouvernance des données pour une analyse et une prise de décision efficaces. Travail sur des jeux de données réels de santé et d'éducation, en appliquant les concepts de la science des données dans des travaux académiques concrets."
+
+msgid "Web development and full-stack development"
+msgstr "Développement web et full-stack"
+
+msgid "Web Developer & Full-Stack Developer"
+msgstr "Développement web & full-stack"
+
+msgid "Freelance & Academic Projects"
+msgstr "Projets freelance & académiques"
+
+msgid "Proficient in building responsive websites with HTML, CSS, and JavaScript, and experienced in backend development with Python and PHP. Skilled in creating optimized, user-friendly web applications for data visualization and academic use cases."
+msgstr "Création de sites web responsives en HTML, CSS et JavaScript, et expérience du développement back-end avec Python et PHP. Conception d'applications web optimisées et conviviales pour la visualisation de données et des usages académiques."
+
+msgid "Computer science and data science student"
+msgstr "Études en informatique et en science des données"
+
+msgid "Computer Science & Data Science Student"
+msgstr "Études en informatique & science des données"
+
+msgid "Motivated fourth-year Computer Science and Data Science student with strong interest in technology, programming, and data analysis. Eager to apply hands-on project experience and collaborative work to grow in the tech field."
+msgstr "En quatrième année d'informatique et de science des données, avec un vif intérêt pour la technologie, la programmation et l'analyse de données. Envie de mettre à profit l'expérience de projets concrets et le travail collaboratif pour progresser dans le domaine de la tech."
+
+msgid "Tech Stack Proficiency"
+msgstr "Maîtrise des technologies"
+
+msgid "Expertise levels across key technologies"
+msgstr "Niveau d'expertise sur les technologies clés"
+
+msgid "<span class=\"font-bold text-slate-900\">Python</span> <span class=\"text-sm font-semibold text-blue-600\">90%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">Python</span> <span class=\"text-sm font-semibold text-blue-600\">90%%</span>"
+
+msgid "<span class=\"font-bold text-slate-900\">R Programming</span> <span class=\"text-sm font-semibold text-sky-600\">65%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">Programmation R</span> <span class=\"text-sm font-semibold text-sky-600\">65%%</span>"
+
+msgid "<span class=\"font-bold text-slate-900\">SQL</span> <span class=\"text-sm font-semibold text-teal-600\">85%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">SQL</span> <span class=\"text-sm font-semibold text-teal-600\">85%%</span>"
+
+msgid "<span class=\"font-bold text-slate-900\">Django &amp; Flask</span> <span class=\"text-sm font-semibold text-green-600\">80%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">Django &amp; Flask</span> <span class=\"text-sm font-semibold text-green-600\">80%%</span>"
+
+msgid "<span class=\"font-bold text-slate-900\">ML &amp; Statistics</span> <span class=\"text-sm font-semibold text-orange-600\">75%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">ML &amp; statistiques</span> <span class=\"text-sm font-semibold text-orange-600\">75%%</span>"
+
+msgid "<span class=\"font-bold text-slate-900\">MongoDB &amp; Databases</span> <span class=\"text-sm font-semibold text-rose-600\">88%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">MongoDB &amp; bases de données</span> <span class=\"text-sm font-semibold text-rose-600\">88%%</span>"
+
+msgid "<span class=\"font-bold text-slate-900\">AWS &amp; Azure</span> <span class=\"text-sm font-semibold text-purple-600\">60%%</span>"
+msgstr "<span class=\"font-bold text-slate-900\">AWS &amp; Azure</span> <span class=\"text-sm font-semibold text-purple-600\">60%%</span>"
+
+msgid "MongoDB expertise demonstrated through 12 professional certifications"
+msgstr "Expertise MongoDB attestée par 12 certifications professionnelles"
+
+msgid "Certifications & Achievements"
+msgstr "Certifications & réalisations"
+
+msgid "Professional credentials and recognitions"
+msgstr "Diplômes et distinctions professionnels"
+
+msgid "Certificate %(number)s"
+msgstr "Certificat %(number)s"
+
+msgid "MongoDB University"
+msgstr "MongoDB University"
+
+msgid "Click to view certificate"
+msgstr "Cliquez pour voir le certificat"
+
+msgid "No certificates found in the `certificates` folder."
+msgstr "Aucun certificat trouvé dans le dossier `certificates`."
+
+msgid "Show more"
+msgstr "Voir plus"
+
+msgid "Show less"
+msgstr "Voir moins"
+
+msgid "Let's Collaborate"
+msgstr "Travaillons ensemble"
+
+msgid "Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you."
+msgstr "Un projet en tête ? Envie de parler de science des données, de développement web ou de technologies éducatives ? Écrivez-moi, avec plaisir."
+
+msgid "Send Me an Email"
+msgstr "M'envoyer un e-mail"
+
+msgid "View My Projects"
+msgstr "Voir mes projets"
+
+msgid "Explore Projects"
+msgstr "Découvrir les projets"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact."
+msgstr "Nariman communique avec aisance et fait le lien entre la technicité statistique et la prise de décision opérationnelle. Il a présenté avec succès des articles de recherche et des analyses fondées sur les données à des directeurs de santé, des responsables de l'éducation et des ONG internationales, transformant ces analyses en un impact positif pour les communautés."
+
+msgid "Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step."
+msgstr "Maîtrisant Python, R, SQL et Git, Nariman construit des pipelines de données propres et reproductibles. De la collecte de données publiques à l'écriture de routines ETL sur mesure et au nettoyage de jeux de données incomplets, il garantit l'intégrité des données et l'optimisation à chaque étape."
+
+msgid "With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations."
+msgstr "Fort d'une solide formation en inférence statistique et en apprentissage automatique, Nariman conçoit des modèles Scikit-Learn pour prédire des résultats, réaliser du clustering et des analyses de régression, appliqués aux tendances de santé et aux services publics des pays africains."
+
+msgid "Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly."
+msgstr "Convaincu qu'une donnée ne vaut que si elle est comprise, Nariman crée des tableaux de bord avec Tableau, Matplotlib et Seaborn. Ses graphiques montrent clairement les progrès socio-économiques et aident les décideurs à repérer immédiatement les lacunes critiques."
+
+msgid "Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses."
+msgstr "Nariman travaille avec les concepts du big data et les intégrations cloud modernes. Il configure des bases de données robustes et s'appuie sur des solutions cloud sécurisées (AWS/Azure) pour héberger des modèles, gérer le stockage des données et réaliser des analyses à grande échelle."
+
+msgid "To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets."
+msgstr "Pour mettre les modèles entre les mains des utilisateurs, Nariman utilise des frameworks web Python comme Django et Flask. Il développe des applications web conviviales qui fournissent des prédictions en direct, gèrent des enquêtes interactives et présentent des jeux de données de recherche."
+
+msgid "Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions."
+msgstr "Grâce à une connaissance approfondie des systèmes de santé et d'éducation africains, Nariman conçoit des études et des modèles adaptés aux réalités régionales, plutôt que de s'appuyer sur des hypothèses universelles."
+
+msgid "An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing."
+msgstr "Chercheur actif aux protocoles d'étude rigoureux, Nariman applique les standards académiques à ses projets. Ses compétences incluent la rédaction collaborative, l'évaluation par les pairs, la synthèse bibliographique et le test structuré d'hypothèses."
+
+msgid "Nariman - Data Science Portfolio"
+msgstr "Nariman - Portfolio en science des données"
+
+msgid "Nariman Osman, home"
+msgstr "Nariman Osman, page d'accueil"
+
+msgid "Data Analyst"
+msgstr "Analyse de données"
+
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Projects"
+msgstr "Projets"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Contact Me"
+msgstr "Me contacter"
+
+msgid "Change language"
+msgstr "Changer de langue"
+
+msgid "Switch between light and dark mode"
+msgstr "Basculer entre le mode clair et le mode sombre"
+
+msgid "Open menu"
+msgstr "Ouvrir le menu"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Dedicated to transforming complex data into significant socio-economic impact across healthcare and education in Africa."
+msgstr "Je transforme des données complexes en un impact socio-économique concret dans la santé et l'éducation en Afrique."
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Connect"
+msgstr "Réseaux"
+
+msgid "Legal"
+msgstr "Mentions légales"
+
+msgid "Portfolio Blog Page"
+msgstr "Blog du portfolio"
+
+msgid "Blog + case studies"
+msgstr "Blog + études de cas"
+
+msgid "Behind the code, the thinking, and the lessons learned."
+msgstr "Derrière le code : la réflexion et les leçons apprises."
+
+msgid "A space for short case notes: how I solved problems, what I built, and the lessons I learned along the way."
+msgstr "Un espace pour de courtes notes de cas : comment j'ai résolu des problèmes, ce que j'ai construit et les leçons apprises en chemin."
+
+msgid "Explore Posts"
+msgstr "Explorer les articles"
+
+msgid "Ask a Question"
+msgstr "Poser une question"
+
+msgid "Latest theme"
+msgstr "Thème récent"
+
+msgid "Project write-ups"
+msgstr "Comptes rendus de projets"
+
+msgid "Short explanations of what was built and why."
+msgstr "De courtes explications de ce qui a été construit et pourquoi."
+
+msgid "Goal"
+msgstr "Objectif"
+
+msgid "Teach and document"
+msgstr "Transmettre et documenter"
+
+msgid "Useful for visitors, recruiters, and future you."
+msgstr "Utile aux visiteurs, aux recruteurs et à votre futur vous."
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Blog + portfolio"
+msgstr "Blog + portfolio"
+
+msgid "A blend of articles, case studies, and reflections."
+msgstr "Un mélange d'articles, d'études de cas et de réflexions."
+
+msgid "Search posts, projects, or topics"
+msgstr "Rechercher des articles, projets ou sujets"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "How I Solve"
+msgstr "Comment je résous"
+
+msgid "What I Solve"
+msgstr "Ce que je résous"
+
+msgid "What I Learned"
+msgstr "Ce que j'ai appris"
+
+msgid "Project Write-ups"
+msgstr "Comptes rendus de projets"
+
+msgid "Project write-up"
+msgstr "Compte rendu de projet"
+
+msgid "Currency Converter — Fast, simple conversions"
+msgstr "Convertisseur de devises — Des conversions rapides et simples"
+
+msgid "A real-time utility that provides instant conversions using live exchange rates and a clean, minimal UI focused on speed."
+msgstr "Un outil en temps réel qui convertit instantanément grâce aux taux de change en direct, avec une interface épurée axée sur la rapidité."
+
+msgid "<span>5 min read</span> <span>•</span> <span>Utility</span>"
+msgstr "<span>5 min de lecture</span> <span>•</span> <span>Utilitaire</span>"
+
+msgid "Built with Python and external exchange rate APIs to provide reliable conversions and a simple user experience."
+msgstr "Développé avec Python et des API externes de taux de change pour des conversions fiables et une expérience simple."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Python</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">APIs</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">UI</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Python</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">API</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">UI</span>"
+
+msgid "YouTube Clone — Playback-focused UI"
+msgstr "Clone de YouTube — Une interface centrée sur la lecture"
+
+msgid "A video streaming platform clone featuring search, category filters, and a playback-first interface for smooth viewing."
+msgstr "Un clone de plateforme de streaming vidéo avec recherche, filtres par catégorie et une interface pensée pour une lecture fluide."
+
+msgid "<span>6 min read</span> <span>•</span> <span>Web</span>"
+msgstr "<span>6 min de lecture</span> <span>•</span> <span>Web</span>"
+
+msgid "Built with Django and JavaScript, focusing on responsive video browsing and performance-conscious playback behavior."
+msgstr "Développé avec Django et JavaScript, en misant sur une navigation vidéo responsive et une lecture performante."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Django</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">JavaScript</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">APIs</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Django</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">JavaScript</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">API</span>"
+
+msgid "Climate & Crop Advisor — Data-driven farming suggestions"
+msgstr "Conseiller climat & cultures — Des recommandations agricoles fondées sur les données"
+
+msgid "An agriculture tool that analyzes soil parameters to recommend optimal crops and improve yields for smallholder farmers."
+msgstr "Un outil agricole qui analyse les paramètres du sol pour recommander les cultures optimales et améliorer les rendements des petits exploitants."
+
+msgid "<span>7 min read</span> <span>•</span> <span>AgriTech</span>"
+msgstr "<span>7 min de lecture</span> <span>•</span> <span>AgriTech</span>"
+
+msgid "Combines data analysis and machine learning to make soil-based crop recommendations and practical decision support for farmers."
+msgstr "Associe analyse de données et apprentissage automatique pour recommander des cultures selon le sol et aider concrètement les agriculteurs à décider."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Machine Learning</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Python</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Data Analysis</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Apprentissage automatique</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Python</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Analyse de données</span>"
+
+msgid "Hospital Management — Records & workflows"
+msgstr "Gestion hospitalière — Dossiers & processus"
+
+msgid "A backend-focused healthcare system designed to manage patient records and facility workflows for resource-constrained clinics."
+msgstr "Un système de santé axé sur le back-end, conçu pour gérer les dossiers des patients et les processus des cliniques aux ressources limitées."
+
+msgid "<span>6 min read</span> <span>•</span> <span>Healthcare</span>"
+msgstr "<span>6 min de lecture</span> <span>•</span> <span>Santé</span>"
+
+msgid "Built with Django, the system focuses on reliability and straightforward record management for clinicians."
+msgstr "Développé avec Django, le système mise sur la fiabilité et une gestion simple des dossiers pour les soignants."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Django</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Healthcare</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Records</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Django</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Santé</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Dossiers</span>"
+
+msgid "Academic Performance Dashboard — Insights from study-time data"
+msgstr "Tableau de bord des résultats scolaires — Ce que révèlent les données sur le temps d'étude"
+
+msgid "A dashboard for monitoring student progress and identifying trends that help educators intervene earlier."
+msgstr "Un tableau de bord pour suivre la progression des élèves et repérer les tendances qui aident les enseignants à intervenir plus tôt."
+
+msgid "<span>8 min read</span> <span>•</span> <span>Education</span>"
+msgstr "<span>8 min de lecture</span> <span>•</span> <span>Éducation</span>"
+
+msgid "Combines analytics with clear visualizations to support evidence-based educational decisions."
+msgstr "Associe l'analytique à des visualisations claires pour appuyer des décisions éducatives fondées sur des preuves."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Analytics</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Python</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Dashboard</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Analytique</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Python</span> <span class=\"px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600\">Tableau de bord</span>"
+
+msgid "Featured case study"
+msgstr "Étude de cas à la une"
+
+msgid "Optimizing supply chains for rural clinics"
+msgstr "Optimiser les chaînes d'approvisionnement des cliniques rurales"
+
+msgid "A deeper write-up on using geospatial thinking and optimization to improve essential medicine delivery. This is the kind of post that works well when you want to show impact, not just code."
+msgstr "Un compte rendu approfondi sur l'usage de la pensée géospatiale et de l'optimisation pour améliorer la distribution des médicaments essentiels. C'est le type d'article idéal pour montrer un impact, pas seulement du code."
+
+msgid "<span class=\"text-xs font-bold uppercase tracking-[0.2em] text-slate-500\">Case study</span> <span class=\"text-xs text-slate-400\">Dec 12, 2023</span> <span class=\"text-xs text-slate-400\">10 min read</span>"
+msgstr "<span class=\"text-xs font-bold uppercase tracking-[0.2em] text-slate-500\">Étude de cas</span> <span class=\"text-xs text-slate-400\">12 déc. 2023</span> <span class=\"text-xs text-slate-400\">10 min de lecture</span>"
+
+msgid "View Projects"
+msgstr "Voir les projets"
+
+msgid "Contact | Nariman Osman Portfolio"
+msgstr "Contact | Portfolio de Nariman Osman"
+
+msgid "Get in Touch"
+msgstr "Prenons contact"
+
+msgid "Open to collaborations in <span class=\"font-bold text-[#1C6EA4]\">data science</span>, <span class=\"font-bold text-[#1C6EA4]\">healthcare</span>, and <span class=\"font-bold text-[#1C6EA4]\">education</span>. <br class=\"hidden md:block\"/>Let's discuss how data can drive impact in African contexts."
+msgstr "Ouverture aux collaborations en <span class=\"font-bold text-[#1C6EA4]\">science des données</span>, en <span class=\"font-bold text-[#1C6EA4]\">santé</span> et en <span class=\"font-bold text-[#1C6EA4]\">éducation</span>. <br class=\"hidden md:block\"/>Discutons de la manière dont les données peuvent avoir un impact en Afrique."
+
+msgid "Chat on WhatsApp"
+msgstr "Discuter sur WhatsApp"
+
+msgid "Typical response time: Within a few hours"
+msgstr "Délai de réponse habituel : quelques heures"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "narimanrobo8@gmail.com"
+msgstr "narimanrobo8@gmail.com"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+msgid "/in/nariman-osman"
+msgstr "/in/nariman-osman"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "/NarimanOusman"
+msgstr "/NarimanOusman"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "Narimam Robo"
+msgstr "Narimam Robo"
+
+msgid "Projects Delivered"
+msgstr "Projets réalisés"
+
+msgid "Dashboards Built"
+msgstr "Tableaux de bord créés"
+
+msgid "Tools in Daily Use"
+msgstr "Outils utilisés au quotidien"
+
+msgid "Computer Vision Projects"
+msgstr "Projets de vision par ordinateur"
+
+msgid "Hero"
+msgstr "Présentation"
+
+msgid "Aspiring Data Analyst · Year 4"
+msgstr "Analyse de données · 4e année"
+
+msgid "Nariman Osman"
+msgstr "Nariman Osman"
+
+msgid "I turn data into decisions."
+msgstr "Je transforme les données en décisions."
+
+msgid "South Sudanese Year 4 data student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and beyond. I combine data analysis, machine learning, and web development to build practical, data-driven solutions."
+msgstr "Originaire du Soudan du Sud, je suis en 4e année d'études en données à Kigali, au Rwanda, et j'applique l'analyse de données à l'éducation, à l'agriculture et au-delà. J'associe analyse de données, apprentissage automatique et développement web pour créer des solutions concrètes fondées sur les données."
+
+msgid "Focus areas: Data analysis · Machine learning · Computer vision · Geospatial thinking · Optimization"
+msgstr "Domaines : analyse de données · apprentissage automatique · vision par ordinateur · pensée géospatiale · optimisation"
+
+msgid "Available for internships, collaborations, and research projects. Open to remote and local opportunities."
+msgstr "Disponible pour des stages, des collaborations et des projets de recherche. Ouverture aux opportunités à distance et sur place."
+
+msgid "Nariman"
+msgstr "Nariman"
+
+msgid "SKILLS"
+msgstr "COMPÉTENCES"
+
+msgid "What I do"
+msgstr "Ce que je fais"
+
+msgid "Tools and techniques I work with every day"
+msgstr "Les outils et techniques que j'utilise au quotidien"
+
+msgid "I use these tools to turn raw data into clear decisions, build practical web apps, and present results in a way that is easy to understand and act on."
+msgstr "J'utilise ces outils pour transformer des données brutes en décisions claires, créer des applications web utiles et présenter des résultats faciles à comprendre et à exploiter."
+
+msgid "Data Analysis"
+msgstr "Analyse de données"
+
+msgid "EXPLORE · CLEAN · INTERPRET"
+msgstr "EXPLORER · NETTOYER · INTERPRÉTER"
+
+msgid "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25\">Python</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25\">Pandas</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25\">NumPy</span>"
+msgstr "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25\">Python</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25\">Pandas</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-blue-400 border border-[#3B82F6]/25\">NumPy</span>"
+
+msgid "I transform raw datasets into meaningful insights through data cleaning, exploration, and statistical analysis, helping uncover patterns and support informed decisions."
+msgstr "Je transforme des jeux de données bruts en informations utiles grâce au nettoyage, à l'exploration et à l'analyse statistique, pour révéler des tendances et éclairer les décisions."
+
+msgid "Computer Vision"
+msgstr "Vision par ordinateur"
+
+msgid "DETECT · TRACK · RECOGNIZE"
+msgstr "DÉTECTER · SUIVRE · RECONNAÎTRE"
+
+msgid "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25\">OpenCV</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25\">MediaPipe</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25\">Python</span>"
+msgstr "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25\">OpenCV</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25\">MediaPipe</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-cyan-400 border border-[#22D3EE]/25\">Python</span>"
+
+msgid "I develop computer vision applications that analyze images and videos to detect objects, recognize visual patterns, and support real-world automation."
+msgstr "Je développe des applications de vision par ordinateur qui analysent images et vidéos pour détecter des objets, reconnaître des motifs visuels et soutenir l'automatisation."
+
+msgid "VISUALIZE · EXPLORE · COMMUNICATE"
+msgstr "VISUALISER · EXPLORER · COMMUNIQUER"
+
+msgid "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25\">Power BI</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25\">Tableau</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25\">Matplotlib</span>"
+msgstr "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25\">Power BI</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25\">Tableau</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-emerald-400 border border-[#10B981]/25\">Matplotlib</span>"
+
+msgid "I turn complex datasets into clear visualizations and interactive dashboards that reveal trends, highlight patterns, and make information easier to understand."
+msgstr "Je transforme des données complexes en visualisations claires et en tableaux de bord interactifs qui révèlent les tendances et rendent l'information plus facile à comprendre."
+
+msgid "Database & SQL"
+msgstr "Bases de données & SQL"
+
+msgid "QUERY · DESIGN · MANAGE"
+msgstr "INTERROGER · CONCEVOIR · GÉRER"
+
+msgid "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25\">SQL</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25\">MySQL</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25\">PostgreSQL</span>"
+msgstr "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25\">SQL</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25\">MySQL</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-purple-400 border border-[#A855F7]/25\">PostgreSQL</span>"
+
+msgid "I design and manage relational databases, write efficient SQL queries, and organize structured data to support reliable applications and data-driven systems."
+msgstr "Je conçois et gère des bases de données relationnelles, j'écris des requêtes SQL efficaces et j'organise des données structurées pour des applications fiables."
+
+msgid "Reporting & Dashboards"
+msgstr "Rapports & tableaux de bord"
+
+msgid "REPORT · PRESENT · COMMUNICATE"
+msgstr "RAPPORTER · PRÉSENTER · COMMUNIQUER"
+
+msgid "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25\">Excel</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25\">Power BI</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25\">Storytelling</span>"
+msgstr "<span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25\">Excel</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25\">Power BI</span> <span class=\"px-2.5 py-1 text-[12px] font-medium rounded-md bg-[#1E293B] text-amber-400 border border-[#F59E0B]/25\">Storytelling</span>"
+
+msgid "I create structured reports and business dashboards that communicate findings clearly, track performance, and help stakeholders understand important results."
+msgstr "Je crée des rapports structurés et des tableaux de bord qui communiquent clairement les résultats, suivent la performance et aident les parties prenantes à comprendre l'essentiel."
+
+msgid "Skills navigation dots"
+msgstr "Points de navigation des compétences"
+
+msgid "Go to card 1"
+msgstr "Aller à la carte 1"
+
+msgid "Go to card 2"
+msgstr "Aller à la carte 2"
+
+msgid "Go to card 3"
+msgstr "Aller à la carte 3"
+
+msgid "Go to card 4"
+msgstr "Aller à la carte 4"
+
+msgid "Go to card 5"
+msgstr "Aller à la carte 5"
+
+msgid "WORK"
+msgstr "TRAVAUX"
+
+msgid "Featured projects"
+msgstr "Projets à la une"
+
+msgid "A few highlights from my academic and personal work."
+msgstr "Quelques temps forts de mes travaux académiques et personnels."
+
+msgid "Climate & Crop Advisor"
+msgstr "Conseiller climat & cultures"
+
+msgid "Correlates climate patterns with crop suitability to support farming decisions."
+msgstr "Met en relation les tendances climatiques et l'aptitude des cultures pour éclairer les décisions agricoles."
+
+msgid "<span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Python</span> <span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Analysis</span>"
+msgstr "<span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Python</span> <span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Analyse</span>"
+
+msgid "View Project"
+msgstr "Voir le projet"
+
+msgid "Academic Performance Dashboard"
+msgstr "Tableau de bord des résultats scolaires"
+
+msgid "Visualizes student performance trends and flags at-risk students."
+msgstr "Visualise l'évolution des résultats des élèves et signale ceux en difficulté."
+
+msgid "<span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Power BI</span> <span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Dashboard</span>"
+msgstr "<span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Power BI</span> <span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Tableau de bord</span>"
+
+msgid "YouTube Clone Project"
+msgstr "Projet clone de YouTube"
+
+msgid "Content platform focused on database modeling and user interaction data."
+msgstr "Plateforme de contenu axée sur la modélisation de base de données et les données d'interaction des utilisateurs."
+
+msgid "<span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">SQL</span> <span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Full-stack</span>"
+msgstr "<span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">SQL</span> <span class=\"px-2 py-1 text-xs bg-slate-100 rounded-full\">Full-stack</span>"
+
+msgid "Case Study"
+msgstr "Étude de cas"
+
+msgid "Built an interactive dashboard to visualize student results, identify trends, and flag at-risk learners early for timely intervention."
+msgstr "Création d'un tableau de bord interactif pour visualiser les résultats des élèves, repérer les tendances et signaler tôt les élèves en difficulté afin d'intervenir à temps."
+
+msgid "Problem"
+msgstr "Problème"
+
+msgid "Raw records made trend analysis and risk detection slow."
+msgstr "Les données brutes rendaient l'analyse des tendances et la détection des risques lentes."
+
+msgid "Approach"
+msgstr "Approche"
+
+msgid "Cleaned data, created KPIs, and built filterable visuals."
+msgstr "Nettoyage des données, création d'indicateurs clés et de visuels filtrables."
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Faster reporting and clearer insights for decision-making."
+msgstr "Des rapports plus rapides et des informations plus claires pour décider."
+
+msgid "<span class=\"px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700\">Power BI</span> <span class=\"px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700\">Data Cleaning</span> <span class=\"px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700\">SQL</span>"
+msgstr "<span class=\"px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700\">Power BI</span> <span class=\"px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700\">Nettoyage des données</span> <span class=\"px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700\">SQL</span>"
+
+msgid "View Full Case Study"
+msgstr "Voir l'étude de cas complète"
+
+msgid "Featured case study preview"
+msgstr "Aperçu de l'étude de cas à la une"
+
+msgid "Looking for a Data Analyst Intern?"
+msgstr "Vous cherchez un ou une stagiaire en analyse de données ?"
+
+msgid "I am open to internships and collaborative projects where data can drive meaningful decisions."
+msgstr "Les stages et les projets collaboratifs où les données éclairent des décisions importantes m'intéressent."
+
+msgid "View All Projects"
+msgstr "Voir tous les projets"
+
+msgid "Portfolio Projects - Nariman Ousman"
+msgstr "Projets du portfolio - Nariman Ousman"
+
+msgid "Featured projects cover image"
+msgstr "Image de couverture des projets à la une"
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "Featured Projects"
+msgstr "Projets à la une"
+
+msgid "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts."
+msgstr "Mon parcours académique et mes compétences techniques à travers des projets concrets fondés sur les données, avec un accent sur la santé et l'éducation en Afrique."
+
+msgid "Search projects by name, description, or stack"
+msgstr "Rechercher des projets par nom, description ou technologie"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Utility"
+msgstr "Utilitaire"
+
+msgid "AgriTech"
+msgstr "AgriTech"
+
+msgid "Healthcare"
+msgstr "Santé"
+
+msgid "YouTube Clone project screenshot"
+msgstr "Capture d'écran du projet clone de YouTube"
+
+msgid "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30 rounded\">YouTube Clone</span>"
+msgstr "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30 rounded\">Clone de YouTube</span>"
+
+msgid "A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience."
+msgstr "Un clone performant de plateforme de streaming vidéo avec recherche en temps réel, filtres par catégorie et une lecture vidéo fluide."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Django</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">JavaScript</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">APIs</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Django</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">JavaScript</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">API</span>"
+
+msgid "Open YouTube project details"
+msgstr "Ouvrir les détails du projet YouTube"
+
+msgid "Currency Converter project screenshot"
+msgstr "Capture d'écran du projet Convertisseur de devises"
+
+msgid "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-400 border border-emerald-400/30 rounded\">Utility App</span>"
+msgstr "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-400 border border-emerald-400/30 rounded\">Application utilitaire</span>"
+
+msgid "Currency Converter"
+msgstr "Convertisseur de devises"
+
+msgid "A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface."
+msgstr "Un outil financier en temps réel qui convertit instantanément les devises grâce aux taux de change en direct, avec une interface claire et intuitive."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Python</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">APIs</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">UI</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Python</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">API</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">UI</span>"
+
+msgid "Open Currency Converter project details"
+msgstr "Ouvrir les détails du projet Convertisseur de devises"
+
+msgid "Climate and crop advisor project screenshot"
+msgstr "Capture d'écran du projet Conseiller climat et cultures"
+
+msgid "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-sky-400/20 text-sky-400 border border-sky-400/30 rounded\">AgriTech</span>"
+msgstr "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-sky-400/20 text-sky-400 border border-sky-400/30 rounded\">AgriTech</span>"
+
+msgid "An intelligent agricultural tool that analyzes soil contents (pH, Nitrogen, etc.) to recommend the most suitable crops, optimizing yield."
+msgstr "Un outil agricole intelligent qui analyse la composition du sol (pH, azote, etc.) pour recommander les cultures les plus adaptées et optimiser le rendement."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Machine Learning</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Python</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Data Analysis</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Apprentissage automatique</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Python</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Analyse de données</span>"
+
+msgid "Open Climate & Crop Advisor project details"
+msgstr "Ouvrir les détails du projet Conseiller climat & cultures"
+
+msgid "Hospital management project screenshot"
+msgstr "Capture d'écran du projet de gestion hospitalière"
+
+msgid "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-rose-400/20 text-rose-400 border border-rose-400/30 rounded\">Healthcare</span>"
+msgstr "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-rose-400/20 text-rose-400 border border-rose-400/30 rounded\">Santé</span>"
+
+msgid "Hospital Management"
+msgstr "Gestion hospitalière"
+
+msgid "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management. (Backend in progress)"
+msgstr "Une solution de santé spécialisée pour les établissements médicaux du Soudan du Sud, axée sur les dossiers des patients et la gestion des établissements. (Back-end en cours)"
+
+msgid "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Django</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Healthcare</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Records</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Django</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Santé</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Dossiers</span>"
+
+msgid "Open Hospital Management project details"
+msgstr "Ouvrir les détails du projet Gestion hospitalière"
+
+msgid "Academic dashboard project screenshot"
+msgstr "Capture d'écran du projet de tableau de bord scolaire"
+
+msgid "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-purple-400/20 text-purple-400 border border-purple-400/30 rounded\">EdTech</span>"
+msgstr "<span class=\"px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-purple-400/20 text-purple-400 border border-purple-400/30 rounded\">EdTech</span>"
+
+msgid "A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics."
+msgstr "Un tableau de bord fondé sur les données pour le suivi éducatif : progression des élèves et tendances de performance grâce à l'analyse du temps d'étude."
+
+msgid "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Analytics</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Python</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Dashboard</span>"
+msgstr "<span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Analytique</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Python</span> <span class=\"px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10\">Tableau de bord</span>"
+
+msgid "Open Academic Performance Dashboard project details"
+msgstr "Ouvrir les détails du projet Tableau de bord des résultats scolaires"
+
+msgid "Questions & answers"
+msgstr "Questions & réponses"
+
+msgid "A quick FAQ before we build something together."
+msgstr "Une petite FAQ avant de construire quelque chose ensemble."
+
+msgid "Here are a few common questions about the kind of work I do. If your idea is different, contact me and I’ll help shape it."
+msgstr "Voici quelques questions fréquentes sur le type de travail que je réalise. Si votre idée est différente, contactez-moi et je vous aiderai à la concrétiser."
+
+msgid "Search Projects"
+msgstr "Rechercher des projets"
+
+msgid "What kind of projects do you build?"
+msgstr "Quels types de projets réalisez-vous ?"
+
+msgid "I build practical websites, dashboards, data tools, and application prototypes with clean UI and useful functionality."
+msgstr "Je crée des sites web, des tableaux de bord, des outils de données et des prototypes d'applications utiles, avec une interface soignée."
+
+msgid "Can you make a custom design?"
+msgstr "Pouvez-vous créer un design sur mesure ?"
+
+msgid "Yes. I can adapt the layout, colors, and content so the page matches your brand or portfolio style."
+msgstr "Oui. Je peux adapter la mise en page, les couleurs et le contenu pour que la page corresponde à votre marque ou à votre style."
+
+msgid "How do we get started?"
+msgstr "Comment commencer ?"
+
+msgid "Send me your idea, the goal, and any examples you like. From there, I can help shape the structure and next steps."
+msgstr "Envoyez-moi votre idée, l'objectif et des exemples qui vous plaisent. Je vous aiderai ensuite à définir la structure et les prochaines étapes."
+
+msgid "Tech Stack"
+msgstr "Technologies"
+
+msgid "Highlights"
+msgstr "Points forts"
+
+msgid "Django"
+msgstr "Django"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "APIs"
+msgstr "API"
+
+msgid "Real-time search and filtering"
+msgstr "Recherche et filtrage en temps réel"
+
+msgid "Responsive video browsing interface"
+msgstr "Interface de navigation vidéo responsive"
+
+msgid "Clean playback-focused layout"
+msgstr "Mise en page épurée centrée sur la lecture"
+
+msgid "Python"
+msgstr "Python"
+
+msgid "UI"
+msgstr "UI"
+
+msgid "Live exchange rate handling"
+msgstr "Gestion des taux de change en direct"
+
+msgid "Fast conversion workflow"
+msgstr "Conversion rapide"
+
+msgid "Simple and practical user interface"
+msgstr "Interface simple et pratique"
+
+msgid "An intelligent agricultural tool that analyzes soil contents such as pH and nitrogen to recommend the most suitable crops, helping optimize yield."
+msgstr "Un outil agricole intelligent qui analyse la composition du sol, comme le pH et l'azote, pour recommander les cultures les plus adaptées et optimiser le rendement."
+
+msgid "Machine Learning"
+msgstr "Apprentissage automatique"
+
+msgid "Soil-based crop recommendations"
+msgstr "Recommandations de cultures selon le sol"
+
+msgid "Agriculture-focused decision support"
+msgstr "Aide à la décision pour l'agriculture"
+
+msgid "Data-driven yield optimization"
+msgstr "Optimisation du rendement grâce aux données"
+
+msgid "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management."
+msgstr "Une solution de santé spécialisée pour les établissements médicaux du Soudan du Sud, axée sur les dossiers des patients et la gestion des établissements."
+
+msgid "Records"
+msgstr "Dossiers"
+
+msgid "Patient record management"
+msgstr "Gestion des dossiers patients"
+
+msgid "Facility workflow support"
+msgstr "Soutien aux processus des établissements"
+
+msgid "Backend-first healthcare tooling"
+msgstr "Outils de santé centrés sur le back-end"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Student performance tracking"
+msgstr "Suivi des performances des élèves"
+
+msgid "Study-time analytics"
+msgstr "Analyse du temps d'étude"
+
+msgid "Education monitoring insights"
+msgstr "Suivi de l'éducation"

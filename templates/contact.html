@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Contact | Nariman Osman Portfolio{% endblock %}
+{% block title %}{% translate "Contact | Nariman Osman Portfolio" %}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -14,18 +15,18 @@
 {% block content %}
 <div class="w-full max-w-7xl mx-auto px-4 py-12 md:py-20 flex flex-col items-center">
 <div class="text-center max-w-3xl mx-auto mb-12">
-<h1 class="text-4xl md:text-5xl font-extrabold text-[#003366] mb-6 drop-shadow-sm">Get in Touch</h1>
+<h1 class="text-4xl md:text-5xl font-extrabold text-[#003366] mb-6 drop-shadow-sm">{% translate "Get in Touch" %}</h1>
 <p class="text-slate-700 text-lg md:text-xl leading-relaxed">
-                Open to collaborations in <span class="font-bold text-[#1C6EA4]">data science</span>, <span class="font-bold text-[#1C6EA4]">healthcare</span>, and <span class="font-bold text-[#1C6EA4]">education</span>. 
-                <br class="hidden md:block"/>Let's discuss how data can drive impact in African contexts.
+                {% blocktranslate trimmed %}Open to collaborations in <span class="font-bold text-[#1C6EA4]">data science</span>, <span class="font-bold text-[#1C6EA4]">healthcare</span>, and <span class="font-bold text-[#1C6EA4]">education</span>. 
+                <br class="hidden md:block"/>Let's discuss how data can drive impact in African contexts.{% endblocktranslate %}
             </p>
 </div>
 <div class="w-full max-w-md mb-16">
 <a class="group relative flex items-center justify-center w-full bg-[#25D366] hover:bg-[#1ebc51] text-white rounded-xl py-4 px-6 shadow-lg shadow-green-200 transition-all transform hover:-translate-y-1" href="https://wa.me/250793903619" target="_blank">
 <span class="material-symbols-outlined text-3xl mr-3">chat</span>
-<span class="text-xl font-bold">Chat on WhatsApp</span>
+<span class="text-xl font-bold">{% translate "Chat on WhatsApp" %}</span>
 </a>
-<p class="text-center text-slate-500 text-sm mt-3">Typical response time: Within a few hours</p>
+<p class="text-center text-slate-500 text-sm mt-3">{% translate "Typical response time: Within a few hours" %}</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
 <a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="mailto:narimanrobo8@gmail.com">
@@ -33,16 +34,16 @@
 <div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-2xl">mail</span>
 </div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">Email</h3>
+<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "Email" %}</h3>
 </div>
-<p class="text-slate-800 font-bold text-lg break-all group-hover:text-[#1C6EA4] transition-colors">narimanrobo8@gmail.com</p>
+<p class="text-slate-800 font-bold text-lg break-all group-hover:text-[#1C6EA4] transition-colors">{% translate "narimanrobo8@gmail.com" %}</p>
 </a>
 <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300">
 <div class="flex items-center gap-4 mb-3">
 <div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4]">
 <span class="material-symbols-outlined text-2xl">call</span>
 </div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">Phone</h3>
+<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "Phone" %}</h3>
 </div>
 <div class="flex flex-col gap-2">
 <a class="text-slate-800 font-bold text-lg hover:text-[#1C6EA4] transition-colors" href="tel:+250793903619">+250 793 903 619</a>
@@ -54,7 +55,7 @@
 <div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-2xl">chat_bubble</span>
 </div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">WhatsApp</h3>
+<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "WhatsApp" %}</h3>
 </div>
 <p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">+250 793 903 619</p>
 </a>
@@ -63,27 +64,27 @@
 <div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-2xl">contact_page</span>
 </div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">LinkedIn</h3>
+<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "LinkedIn" %}</h3>
 </div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">/in/nariman-osman</p>
+<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">{% translate "/in/nariman-osman" %}</p>
 </a>
 <a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="https://github.com/NarimanOusman/" target="_blank">
 <div class="flex items-center gap-4 mb-3">
 <div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-2xl">terminal</span>
 </div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">GitHub</h3>
+<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "GitHub" %}</h3>
 </div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">/NarimanOusman</p>
+<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">{% translate "/NarimanOusman" %}</p>
 </a>
 <a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="#" target="_blank">
 <div class="flex items-center gap-4 mb-3">
 <div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-2xl">groups</span>
 </div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">Facebook</h3>
+<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "Facebook" %}</h3>
 </div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">Narimam Robo</p>
+<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">{% translate "Narimam Robo" %}</p>
 </a>
 </div>
 </div>
