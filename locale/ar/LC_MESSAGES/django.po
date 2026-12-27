@@ -1109,3 +1109,90 @@ msgstr "ذهبي مشرق"
 
 msgid "Royal violet"
 msgstr "بنفسجي ملكي"
+
+msgid "Two live AI apps and two interactive Power BI dashboards."
+msgstr "تطبيقان للذكاء الاصطناعي متاحان على الإنترنت ولوحتا بيانات تفاعليتان على Power BI."
+
+msgid "JaniScan home screen on a phone"
+msgstr "الشاشة الرئيسية لتطبيق JaniScan على الهاتف"
+
+msgid "JaniScan leaf scan screen on a phone"
+msgstr "شاشة فحص الأوراق في تطبيق JaniScan على الهاتف"
+
+msgid "AI app"
+msgstr "تطبيق ذكاء اصطناعي"
+
+msgid "Checks a leaf photo for crop diseases and pests. It runs on the phone itself, so it works in the field without internet. Covers 12 problems in cassava and maize."
+msgstr "يكشف أمراض المحاصيل وآفاتها من صورة ورقة النبات. يعمل على الهاتف نفسه، لذلك يمكن استخدامه في الحقل دون إنترنت. يغطي 12 مشكلة في الكسافا والذرة."
+
+msgid "On-device AI"
+msgstr "ذكاء اصطناعي على الجهاز"
+
+msgid "Works offline"
+msgstr "يعمل دون إنترنت"
+
+msgid "Open live app"
+msgstr "افتح التطبيق"
+
+msgid "Customer Feedback Analyzer home screen"
+msgstr "الشاشة الرئيسية لتطبيق Customer Feedback Analyzer"
+
+msgid "Sorts customer reviews into positive, neutral or negative, one by one or from a whole file. It was right on 87.7%% of 78,716 reviews it had never seen."
+msgstr "يصنّف آراء العملاء إلى إيجابية أو محايدة أو سلبية، واحدًا تلو الآخر أو من ملف كامل. أصاب في 87.7%% من 78,716 رأيًا لم يرها من قبل."
+
+msgid "First page of the Uber trip analysis dashboard"
+msgstr "الصفحة الأولى من لوحة تحليل رحلات أوبر"
+
+msgid "Power BI dashboard"
+msgstr "لوحة بيانات Power BI"
+
+msgid "Uber Trip Analysis"
+msgstr "تحليل رحلات أوبر"
+
+msgid "Looks at 150,000 rides to show where revenue comes from, why trips get cancelled and when demand is highest. Six linked pages."
+msgstr "يدرس 150,000 رحلة ليوضح مصادر الإيرادات وأسباب إلغاء الرحلات وأوقات ذروة الطلب. ست صفحات مترابطة."
+
+msgid "Maps"
+msgstr "خرائط"
+
+msgid "Files"
+msgstr "الملفات"
+
+msgid "Gym Performance"
+msgstr "أداء نادٍ رياضي"
+
+msgid "Puts a gym’s revenue, expenses, profit and memberships on one page, and shows who is active and who has expired in each membership level."
+msgstr "يجمع إيرادات النادي ومصروفاته وأرباحه واشتراكاته في صفحة واحدة، ويوضح الاشتراكات النشطة والمنتهية في كل مستوى."
+
+msgid "View files"
+msgstr "عرض الملفات"
+
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgid "Revenue and performance"
+msgstr "الإيرادات والأداء"
+
+msgid "Cancellations and services"
+msgstr "الإلغاءات والخدمات"
+
+msgid "Customers and drivers"
+msgstr "العملاء والسائقون"
+
+msgid "Demand and operations"
+msgstr "الطلب والعمليات"
+
+msgid "Map"
+msgstr "الخريطة"
+
+msgid "Watch demo"
+msgstr "شاهد العرض"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Gym dashboard with finance, membership and monthly clients"
+msgstr "لوحة بيانات النادي: المالية والاشتراكات والعملاء شهريًا"

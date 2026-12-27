@@ -1109,3 +1109,90 @@ msgstr "Or soleil"
 
 msgid "Royal violet"
 msgstr "Violet royal"
+
+msgid "Two live AI apps and two interactive Power BI dashboards."
+msgstr "Deux applications d’IA en ligne et deux tableaux de bord Power BI interactifs."
+
+msgid "JaniScan home screen on a phone"
+msgstr "Écran d’accueil de JaniScan sur un téléphone"
+
+msgid "JaniScan leaf scan screen on a phone"
+msgstr "Écran d’analyse de feuille de JaniScan sur un téléphone"
+
+msgid "AI app"
+msgstr "Application d’IA"
+
+msgid "Checks a leaf photo for crop diseases and pests. It runs on the phone itself, so it works in the field without internet. Covers 12 problems in cassava and maize."
+msgstr "Détecte les maladies et les ravageurs des cultures à partir d’une photo de feuille. L’analyse se fait sur le téléphone, donc elle marche au champ sans internet. Couvre 12 problèmes du manioc et du maïs."
+
+msgid "On-device AI"
+msgstr "IA sur l’appareil"
+
+msgid "Works offline"
+msgstr "Fonctionne hors ligne"
+
+msgid "Open live app"
+msgstr "Ouvrir l’application"
+
+msgid "Customer Feedback Analyzer home screen"
+msgstr "Écran d’accueil de Customer Feedback Analyzer"
+
+msgid "Sorts customer reviews into positive, neutral or negative, one by one or from a whole file. It was right on 87.7%% of 78,716 reviews it had never seen."
+msgstr "Classe les avis clients en positifs, neutres ou négatifs, un par un ou à partir d’un fichier entier. Il a vu juste pour 87,7 %% de 78 716 avis qu’il n’avait jamais vus."
+
+msgid "First page of the Uber trip analysis dashboard"
+msgstr "Première page du tableau de bord d’analyse des trajets Uber"
+
+msgid "Power BI dashboard"
+msgstr "Tableau de bord Power BI"
+
+msgid "Uber Trip Analysis"
+msgstr "Analyse des trajets Uber"
+
+msgid "Looks at 150,000 rides to show where revenue comes from, why trips get cancelled and when demand is highest. Six linked pages."
+msgstr "Étudie 150 000 trajets pour montrer d’où viennent les revenus, pourquoi des courses sont annulées et quand la demande est la plus forte. Six pages reliées."
+
+msgid "Maps"
+msgstr "Cartes"
+
+msgid "Files"
+msgstr "Fichiers"
+
+msgid "Gym Performance"
+msgstr "Performance d’une salle de sport"
+
+msgid "Puts a gym’s revenue, expenses, profit and memberships on one page, and shows who is active and who has expired in each membership level."
+msgstr "Réunit sur une page les revenus, les dépenses, le bénéfice et les abonnements d’une salle de sport, et montre qui est actif ou expiré à chaque niveau d’abonnement."
+
+msgid "View files"
+msgstr "Voir les fichiers"
+
+msgid "Previous page"
+msgstr "Page précédente"
+
+msgid "Next page"
+msgstr "Page suivante"
+
+msgid "Revenue and performance"
+msgstr "Revenus et performance"
+
+msgid "Cancellations and services"
+msgstr "Annulations et services"
+
+msgid "Customers and drivers"
+msgstr "Clients et chauffeurs"
+
+msgid "Demand and operations"
+msgstr "Demande et opérations"
+
+msgid "Map"
+msgstr "Carte"
+
+msgid "Watch demo"
+msgstr "Voir la démo"
+
+msgid "Video"
+msgstr "Vidéo"
+
+msgid "Gym dashboard with finance, membership and monthly clients"
+msgstr "Tableau de bord de la salle de sport : finances, abonnements et clients par mois"

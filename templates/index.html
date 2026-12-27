@@ -862,56 +862,6 @@ window.PORTFOLIO_METRICS = [
         .sk-more { display: none !important; }
     }
 
-    /* Mobile: 98% width cards */
-    @media (max-width: 767px) {
-
-        /* Reduce wrapper side padding around card sections on mobile */
-        .projects-wrap {
-            padding-left: 0.25rem !important;
-            padding-right: 0.25rem !important;
-        }
-
-        /* Project Cards: 98% width on mobile */
-        .projects-grid>div {
-            width: 98% !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-        }
-    }
-
-    /* Desktop: tighter Featured Projects cards (keep image height intact) */
-    @media (min-width: 1024px) {
-        .project-card .p-6 {
-            padding: 1rem;
-        }
-
-        .project-card h4 {
-            font-size: 1rem;
-            line-height: 1.3;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-card p {
-            font-size: 0.8rem;
-            line-height: 1.4;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-card .flex.gap-2 {
-            margin-bottom: 0.75rem;
-        }
-
-        .project-card .flex.gap-2 span {
-            font-size: 0.7rem;
-            padding: 0.2rem 0.5rem;
-        }
-
-        .project-card a {
-            font-size: 0.875rem;
-            padding: 0.5rem 0.875rem;
-        }
-    }
-
     /* ========================================================
        Section 4 — Statistics / Metrics Cards
        ======================================================== */
@@ -923,6 +873,72 @@ window.PORTFOLIO_METRICS = [
         transform: translateY(-4px) !important;
         box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04) !important;
     }
+
+    /* ---------- Featured projects ---------- */
+    .fp { padding: clamp(4rem, 8vw, 6.5rem) 0; color: var(--p-text); }
+    .fp-wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
+    .fp-head { max-width: 640px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .fp-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; color: rgb(var(--t-acc)); }
+    [dir="rtl"] .fp-eyebrow { letter-spacing: 0; }
+    .fp-head h2 { margin: .8rem 0; font-size: clamp(2.2rem, 4.5vw, 3.25rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .fp-head p { font-size: 1.05rem; line-height: 1.7; color: var(--p-muted); }
+
+    .fp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
+    .fp-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: var(--p-card); border: 1px solid var(--p-line); }
+
+    .fp-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: rgb(var(--t-navy)); }
+    .fp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+    .fp-media.is-phones { display: flex; justify-content: center; gap: 7%; padding: 7% 8% 0; }
+    .fp-media.is-phones img { width: 34%; height: auto; align-self: flex-start; border-radius: 16px 16px 0 0; border: 4px solid #0b0f14; border-bottom: 0; }
+    .fp-media.is-phones img + img { margin-top: 9%; }
+
+    @media (hover: hover) {
+        .fp-card:hover .fp-media img { transform: scale(1.04); }
+        .fp-card:hover .is-phones img { transform: translateY(-10px); }
+        .fp-card:hover .is-phones img + img { transform: translateY(-22px); }
+    }
+
+    .fp-body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.5rem, 2.6vw, 2.1rem); }
+    .fp-type { font-size: .85rem; font-weight: 700; color: rgb(var(--t-acc)); }
+    .fp-body h3 { margin-top: .45rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+    .fp-body p { margin-top: .8rem; line-height: 1.7; color: var(--p-muted); }
+    .fp-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 1.7rem; }
+    .fp-chips span { padding: .3rem .7rem; border-radius: 8px; font-size: .8rem; font-weight: 600; background: rgb(var(--b-ink) / .06); }
+
+    .fp-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; }
+    .fp-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; padding: .6rem 1.2rem; border-radius: 12px;
+        font-weight: 700; font-size: .95rem; color: var(--p-text); border: 1px solid rgb(var(--b-ink) / .2); transition: background .25s, border-color .25s; }
+    .fp-btn[hidden] { display: none; }
+    .fp-btn:hover { border-color: rgb(var(--t-acc)); }
+    .fp-btn.is-main { color: rgb(var(--t-on)); background: rgb(var(--t-acc)); border-color: transparent; }
+    .fp-btn.is-main:hover { background: rgb(var(--t-acc-2)); }
+    .fp-btn .material-symbols-outlined { font-size: 19px; }
+    .fp-btn:focus-visible, .fp-round:focus-visible, .fp-tabs button:focus-visible { outline: 3px solid rgb(var(--t-acc)); outline-offset: 3px; }
+
+    /* dashboard viewer */
+    .fp-view { width: min(1240px, 94vw); max-width: none; max-height: 94vh; margin: auto; padding: clamp(.9rem, 2vw, 1.5rem); border: 0; border-radius: 22px;
+        color: var(--p-text); background: var(--p-card); }
+    html:has(.fp-view[open]) { overflow: hidden; }
+    .fp-view[open] { animation: fp-in .4s cubic-bezier(.22, 1, .36, 1); }
+    .fp-view::backdrop { background: rgba(5, 8, 12, .78); }
+    @keyframes fp-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+    .fp-view-top, .fp-view-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .fp-view-top h3 { font-size: 1.2rem; font-weight: 800; }
+    .fp-round { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--p-text); background: rgb(var(--b-ink) / .08); }
+    .fp-round:hover { background: rgb(var(--b-ink) / .16); }
+    [dir="rtl"] .fp-view-nav .fp-round .material-symbols-outlined { transform: scaleX(-1); }
+    .fp-stage { width: min(100%, calc((94vh - 175px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 1rem auto; overflow: hidden; border-radius: 12px; background: #14171c; }
+    .fp-stage img, .fp-stage video { width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .fp-stage [hidden], .fp-view-nav[hidden] { display: none; }
+    .fp-stage img.is-new { animation: fp-page .35s ease-out; }
+    @keyframes fp-page { from { opacity: 0; } }
+    .fp-tabs { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+    .fp-tabs::-webkit-scrollbar { display: none; }
+    .fp-tabs button { flex: none; min-height: 40px; padding: .4rem .95rem; border-radius: 999px; font-size: .88rem; font-weight: 600; color: var(--p-muted); }
+    .fp-tabs button[aria-current="true"] { color: rgb(var(--t-on)); background: rgb(var(--t-acc)); }
+
+    @media (max-width: 767px) { .fp-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .fp-media img { transition: none; } .fp-view[open], .fp-stage img.is-new { animation: none; } }
 </style>
 <!-- Section 1 — Hero -->
 <section class="hd" aria-label="{% translate 'Hero' %}">
@@ -1083,82 +1099,92 @@ window.PORTFOLIO_METRICS = [
 </section>
 
 <!-- Section 3 — Featured Projects -->
-<section class="pt-6 pb-16 lg:pt-12 lg:pb-24">
-    <div class="projects-wrap px-6 md:px-12 lg:px-24 w-[98%] max-w-none mx-auto">
-        <div class="mb-8 text-center">
-            <div
-                class="inline-flex items-center px-4 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-[0.16em] shadow mb-3">
-                {% translate "WORK" %}</div>
-            <h3 class="text-3xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 leading-tight">{% translate "Featured projects" %}</h3>
-            <div class="w-20 h-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-amber-400 rounded-full mx-auto mt-3">
-            </div>
-            <p class="text-slate-600 max-w-2xl mx-auto mt-3 text-[15px] lg:text-base">{% translate "A few highlights from my academic and personal work." %}</p>
+<section class="fp" id="featured-projects" aria-labelledby="fp-title">
+    <div class="fp-wrap">
+        <div class="fp-head scroll-hidden from-bottom">
+            <div class="fp-eyebrow">{% translate "WORK" %}</div>
+            <h2 id="fp-title">{% translate "Featured projects" %}</h2>
+            <p>{% translate "Two live AI apps and two interactive Power BI dashboards." %}</p>
         </div>
 
-        <div class="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Project 1 -->
-            <div
-                class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
-                <div class="h-48 bg-slate-200 overflow-hidden">
-                    <img src="{% static 'images/climate.avif' %}" alt="{% translate 'Climate & Crop Advisor' %}"
-                        class="w-full h-full object-cover">
-                </div>
-                <div class="h-1 bg-emerald-500"></div>
-                <div class="p-6">
-                    <h4 class="font-semibold text-lg mb-2">{% translate "Climate & Crop Advisor" %}</h4>
-                    <p class="text-sm text-slate-600 mb-4">{% translate "Correlates climate patterns with crop suitability to support farming decisions." %}</p>
-                    <div class="flex gap-2 mb-4">
-                        {% blocktranslate trimmed %}<span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Python</span>
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Analysis</span>{% endblocktranslate %}
+        <div class="fp-grid">
+            <article class="fp-card scroll-hidden from-bottom ">
+                <div class="fp-media is-phones"><img src="{% static 'images/work/janiscan-home.webp' %}" width="417" height="900" alt="{% translate 'JaniScan home screen on a phone' %}" loading="lazy"><img src="{% static 'images/work/janiscan-scan.webp' %}" width="417" height="900" alt="{% translate 'JaniScan leaf scan screen on a phone' %}" loading="lazy"></div>
+                <div class="fp-body">
+                    <div class="fp-type">{% translate "AI app" %}</div>
+                    <h3>JaniScan</h3>
+                    <p>{% translate "Checks a leaf photo for crop diseases and pests. It runs on the phone itself, so it works in the field without internet. Covers 12 problems in cassava and maize." %}</p>
+                    <div class="fp-chips"><span>{% translate "Computer Vision" %}</span><span>{% translate "On-device AI" %}</span><span>{% translate "Works offline" %}</span></div>
+                    <div class="fp-actions">
+                        <a class="fp-btn is-main" href="https://janiscan.pages.dev/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
                     </div>
-                    <a href="https://climate-forecast.onrender.com/" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium hover:bg-emerald-600 transition-colors">{% translate "View Project" %}</a>
                 </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div
-                class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
-                <div class="h-48 bg-slate-200 overflow-hidden">
-                    <img src="{% static 'images/academic.jpg' %}" alt="{% translate 'Academic Performance Dashboard' %}"
-                        class="w-full h-full object-cover">
-                </div>
-                <div class="h-1 bg-blue-500"></div>
-                <div class="p-6">
-                    <h4 class="font-semibold text-lg mb-2">{% translate "Academic Performance Dashboard" %}</h4>
-                    <p class="text-sm text-slate-600 mb-4">{% translate "Visualizes student performance trends and flags at-risk students." %}</p>
-                    <div class="flex gap-2 mb-4">
-                        {% blocktranslate trimmed %}<span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Power BI</span>
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Dashboard</span>{% endblocktranslate %}
+            </article>
+            <article class="fp-card scroll-hidden from-bottom delay-1">
+                <div class="fp-media is-start"><img src="{% static 'images/work/feedback.webp' %}" width="1200" height="675" alt="{% translate 'Customer Feedback Analyzer home screen' %}" loading="lazy"></div>
+                <div class="fp-body">
+                    <div class="fp-type">{% translate "AI app" %}</div>
+                    <h3>Customer Feedback Analyzer</h3>
+                    <p>{% translate "Sorts customer reviews into positive, neutral or negative, one by one or from a whole file. It was right on 87.7% of 78,716 reviews it had never seen." %}</p>
+                    <div class="fp-chips"><span>Python</span><span>NLP</span><span>scikit-learn</span><span>Streamlit</span></div>
+                    <div class="fp-actions">
+                        <a class="fp-btn is-main" href="https://reveiwpulse.streamlit.app/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
                     </div>
-                    <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">{% translate "View Project" %}</a>
                 </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div
-                class="project-card scroll-hidden from-bottom bg-white border border-black/5 rounded-xl overflow-hidden">
-                <div class="h-48 bg-slate-200 overflow-hidden">
-                    <img src="{% static 'images/youtube.jpg' %}" alt="{% translate 'YouTube Clone Project' %}"
-                        class="w-full h-full object-cover">
-                </div>
-                <div class="h-1 bg-amber-400"></div>
-                <div class="p-6">
-                    <h4 class="font-semibold text-lg mb-2">{% translate "YouTube Clone Project" %}</h4>
-                    <p class="text-sm text-slate-600 mb-4">{% translate "Content platform focused on database modeling and user interaction data." %}</p>
-                    <div class="flex gap-2 mb-4">
-                        {% blocktranslate trimmed %}<span class="px-2 py-1 text-xs bg-slate-100 rounded-full">SQL</span>
-                        <span class="px-2 py-1 text-xs bg-slate-100 rounded-full">Full-stack</span>{% endblocktranslate %}
+            </article>
+            <article class="fp-card scroll-hidden from-bottom " data-dash="uber" data-video="{% static 'images/work/uber.mp4' %}">
+                <div class="fp-media "><img src="{% static 'images/work/uber-1.webp' %}" width="1438" height="804" alt="{% translate 'First page of the Uber trip analysis dashboard' %}" loading="lazy"></div>
+                <div class="fp-body">
+                    <div class="fp-type">{% translate "Power BI dashboard" %}</div>
+                    <h3>{% translate "Uber Trip Analysis" %}</h3>
+                    <p>{% translate "Looks at 150,000 rides to show where revenue comes from, why trips get cancelled and when demand is highest. Six linked pages." %}</p>
+                    <div class="fp-chips"><span>Power BI</span><span>DAX</span><span>{% translate "Maps" %}</span></div>
+                    <div class="fp-actions">
+                        <button type="button" class="fp-btn is-main" data-open-dash>{% translate "Watch demo" %}<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button>
+                        <a class="fp-btn " href="https://github.com/NarimanOsman/Power-BI-Dashboards-Portfolio/tree/main/Ubber%20Dasboard" target="_blank" rel="noopener noreferrer">{% translate "Files" %}<span class="material-symbols-outlined" aria-hidden="true">code</span></a>
                     </div>
-                    <a href="https://nariman-movie-recommendation.onrender.com/" target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center px-4 py-2 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-colors">{% translate "View Project" %}</a>
                 </div>
-            </div>
+            </article>
+            <article class="fp-card scroll-hidden from-bottom delay-1" data-dash="gym" data-video="{% static 'images/work/gym.mp4' %}">
+                <div class="fp-media"><img src="{% static 'images/work/gym.webp' %}" width="1272" height="714" alt="{% translate 'Gym dashboard with finance, membership and monthly clients' %}" loading="lazy"></div>
+                <div class="fp-body">
+                    <div class="fp-type">{% translate "Power BI dashboard" %}</div>
+                    <h3>{% translate "Gym Performance" %}</h3>
+                    <p>{% translate "Puts a gym’s revenue, expenses, profit and memberships on one page, and shows who is active and who has expired in each membership level." %}</p>
+                    <div class="fp-chips"><span>Power BI</span><span>DAX</span><span>Excel</span></div>
+                    <div class="fp-actions">
+                        <button type="button" class="fp-btn is-main" data-open-dash>{% translate "Watch demo" %}<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button>
+                        <a class="fp-btn " href="https://github.com/NarimanOsman/Power-BI-Dashboards-Portfolio/tree/main/Gym%20Dashbord" target="_blank" rel="noopener noreferrer">{% translate "View files" %}<span class="material-symbols-outlined" aria-hidden="true">code</span></a>
+                    </div>
+                </div>
+            </article>
         </div>
     </div>
+
+    <dialog class="fp-view" id="fp-view" aria-labelledby="fp-view-title">
+        <div class="fp-view-top">
+            <h3 id="fp-view-title"></h3>
+            <button type="button" class="fp-round" data-view-close aria-label="{% translate 'Close' %}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </div>
+        <div class="fp-stage">
+            <img alt="" hidden>
+            <video controls muted playsinline preload="none"></video>
+        </div>
+        <div class="fp-view-nav">
+            <button type="button" class="fp-round" data-view-step="-1" aria-label="{% translate 'Previous page' %}"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <div class="fp-tabs"></div>
+            <button type="button" class="fp-round" data-view-step="1" aria-label="{% translate 'Next page' %}"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        </div>
+    </dialog>
+
+    <template id="fp-pages-uber" data-video-label="{% translate 'Video' %}">
+        <a href="{% static 'images/work/uber-1.webp' %}">{% translate "Home" %}</a>
+        <a href="{% static 'images/work/uber-2.webp' %}">{% translate "Revenue and performance" %}</a>
+        <a href="{% static 'images/work/uber-3.webp' %}">{% translate "Cancellations and services" %}</a>
+        <a href="{% static 'images/work/uber-4.webp' %}">{% translate "Customers and drivers" %}</a>
+        <a href="{% static 'images/work/uber-5.webp' %}">{% translate "Demand and operations" %}</a>
+        <a href="{% static 'images/work/uber-6.webp' %}">{% translate "Map" %}</a>
+    </template>
 </section>
 
 <!-- Section 4 — Metrics -->
@@ -1280,6 +1306,80 @@ window.PORTFOLIO_METRICS = [
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // ========================================================
+        // Section 3 — Featured projects: dashboard viewer
+        // ========================================================
+        (function initDashboards() {
+            const view = document.getElementById('fp-view');
+            if (!view) return;
+            const img = view.querySelector('.fp-stage img');
+            const video = view.querySelector('.fp-stage video');
+            const nav = view.querySelector('.fp-view-nav');
+            const tabs = view.querySelector('.fp-tabs');
+            const title = document.getElementById('fp-view-title');
+            let pages = [], at = 0;
+
+            // the first page is the demo video, the others are pictures of the dashboard
+            function show(i) {
+                at = (i + pages.length) % pages.length;
+                const page = pages[at];
+                video.hidden = !page.video;
+                img.hidden = !!page.video;
+                if (page.video) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                    img.src = page.src;
+                    img.alt = title.textContent + ': ' + page.name;
+                    img.classList.remove('is-new');
+                    void img.offsetWidth;
+                    img.classList.add('is-new');
+                }
+                const tab = tabs.children[at];
+                if (!tab) return;
+                Array.from(tabs.children).forEach((b, j) => b.setAttribute('aria-current', j === at));
+                tabs.scrollTo({ left: tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('[data-dash]').forEach(card => {
+                const list = document.getElementById('fp-pages-' + card.dataset.dash);
+                card.querySelector('[data-open-dash]').addEventListener('click', () => {
+                    title.textContent = card.querySelector('h3').textContent;
+                    video.poster = card.querySelector('.fp-media img').src;
+                    video.src = card.dataset.video;
+                    video.setAttribute('aria-label', title.textContent);
+                    pages = [{ video: true, name: list ? list.dataset.videoLabel : '' }];
+                    if (list) list.content.querySelectorAll('a').forEach(a => pages.push({ src: a.getAttribute('href'), name: a.textContent }));
+                    nav.hidden = !list;
+                    tabs.replaceChildren(...(list ? pages : []).map((p, i) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.textContent = p.name;
+                        b.addEventListener('click', () => show(i));
+                        return b;
+                    }));
+                    view.showModal();
+                    show(0);
+                });
+            });
+
+            view.querySelectorAll('[data-view-step]').forEach(b => b.addEventListener('click', () => show(at + Number(b.dataset.viewStep))));
+            function stopVideo() {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
+            function closeView() { stopVideo(); view.close(); }
+            view.querySelector('[data-view-close]').addEventListener('click', closeView);
+            view.addEventListener('click', e => { if (e.target === view) closeView(); });
+            view.addEventListener('close', () => { if (!view.open) stopVideo(); });   // closed with the Escape key
+            view.addEventListener('keydown', e => {
+                if (nav.hidden || e.target === video || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+                const forward = (e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl');
+                show(at + (forward ? 1 : -1));
+            });
+        })();
+
         // ========================================================
         // Section 2 — Skills: reveal, count-up, live chart, mouse glow, phone dots
         // ========================================================
