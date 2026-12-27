@@ -1002,3 +1002,35 @@ msgstr "Afficher moins de compétences"
 msgid "Go to card"
 msgstr "Aller à la carte"
 
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search pages and projects"
+msgstr "Rechercher des pages et des projets"
+
+msgid "Search the menu"
+msgstr "Rechercher dans le menu"
+
+msgid "No results"
+msgstr "Aucun résultat"
+
+msgid "My CV"
+msgstr "Mon CV"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Close menu"
+msgstr "Fermer le menu"
+
+msgid "Expand menu"
+msgstr "Agrandir le menu"
+
+msgid "Shrink menu to icons"
+msgstr "Réduire le menu aux icônes"
+
+msgid "Phone menu"
+msgstr "Menu mobile"
+
+msgid "Phone navigation"
+msgstr "Navigation mobile"

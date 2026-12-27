@@ -1002,3 +1002,35 @@ msgstr "عرض مهارات أقل"
 msgid "Go to card"
 msgstr "الانتقال إلى البطاقة"
 
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search pages and projects"
+msgstr "ابحث في الصفحات والمشاريع"
+
+msgid "Search the menu"
+msgstr "ابحث في القائمة"
+
+msgid "No results"
+msgstr "لا توجد نتائج"
+
+msgid "My CV"
+msgstr "سيرتي الذاتية"
+
+msgid "Download"
+msgstr "تحميل"
+
+msgid "Close menu"
+msgstr "إغلاق القائمة"
+
+msgid "Expand menu"
+msgstr "توسيع القائمة"
+
+msgid "Shrink menu to icons"
+msgstr "تصغير القائمة إلى أيقونات"
+
+msgid "Phone menu"
+msgstr "قائمة الهاتف"
+
+msgid "Phone navigation"
+msgstr "التنقل على الهاتف"
