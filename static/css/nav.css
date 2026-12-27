@@ -92,21 +92,35 @@
     font-variation-settings: 'opsz' 32;
 }
 
-/* ---------- Desktop links ---------- */
+/* ---------- Desktop links: glass pills ---------- */
 #site-header .nav-links {
     display: none;
     position: relative;
     z-index: 1;
-    gap: 4px;
+    gap: 8px;
     padding: 5px;
+
+    --glass: rgb(255 255 255 / .42);
+    --shine: linear-gradient(180deg, rgb(255 255 255 / .85), rgb(255 255 255 / .1) 48%, rgb(255 255 255 / .55));
+    --rim: rgb(255 255 255 / .95);
+    --edge: rgb(var(--b-ink) / .13);
+    --tint: rgb(var(--t-bright) / .22);
+    --glow: rgb(var(--t-bright) / .45);
 }
 
+html.dark #site-header .nav-links {
+    --glass: rgb(68 70 78 / .6);
+    --shine: linear-gradient(180deg, rgb(255 255 255 / .17), rgb(255 255 255 / .02) 48%, rgb(255 255 255 / .07));
+    --rim: rgb(255 255 255 / .24);
+    --edge: rgb(0 0 0 / .35);
+    --glow: rgb(var(--t-bright) / .35);
+}
+
+/* Only a guide for the opening animation: each pill has its own glass */
 #site-header .nav-track {
     position: absolute;
     inset: 0;
     border-radius: 99px;
-    background: rgb(var(--b-bg) / .7);
-    box-shadow: inset 0 0 0 1px rgb(var(--b-ink) / .1), inset 0 0 0 99px rgb(var(--b-ink) / .05);
 }
 
 #site-header .nav-links a {
@@ -118,17 +132,49 @@
     font-weight: 600;
     white-space: nowrap;
     color: var(--p-text);
-    transition: background .25s, color .25s;
+    background: var(--shine) var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 0 1px var(--edge),
+        inset 0 0 0 1.5px var(--rim),
+        inset 0 -9px 12px -7px var(--tint),
+        0 9px 16px -9px var(--glow);
+    transition: background-color .25s, color .25s, box-shadow .25s, translate .25s cubic-bezier(.22, 1, .36, 1);
 }
 
 #site-header .nav-links a:hover {
-    color: var(--p-text);
-    background: rgb(var(--b-ink) / .08);
+    translate: 0 -2px;
+    box-shadow:
+        0 0 0 1px var(--edge),
+        inset 0 0 0 1.5px var(--rim),
+        inset 0 -12px 14px -7px rgb(var(--t-bright) / .4),
+        0 14px 20px -9px rgb(var(--t-bright) / .7);
 }
 
+#site-header .nav-links a:active {
+    translate: 0 0;
+}
+
+/* Current page: the same glass, filled with the chosen colour */
 #site-header .nav-links a[aria-current] {
+    --shine: linear-gradient(180deg, rgb(255 255 255 / .3), transparent 45%);
+    --glass: rgb(var(--t-bright));
+    --rim: rgb(255 255 255 / .4);
+    --edge: rgb(var(--t-bright) / .6);
+    --glow: rgb(var(--t-bright) / .8);
     color: rgb(var(--t-bright-on));
-    background: rgb(var(--t-bright));
+}
+
+html[data-palette="violet"] #site-header .nav-links a[aria-current] {
+    /* white text needs a calmer shine */
+    --shine: linear-gradient(180deg, rgb(255 255 255 / .12), transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #site-header .nav-links a:hover {
+        translate: none;
+    }
 }
 
 /* ---------- Round buttons ---------- */

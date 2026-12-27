@@ -40,392 +40,260 @@ window.PORTFOLIO_METRICS = [
 ];
 </script>
 <style>
-    /* ===================== Hero (design D) ===================== */
+    /* ===================== Hero: portrait in the middle, texts around it, flowing data on both sides ===================== */
     .hd {
+        --side: clamp(2rem, 3.6vw, 5rem);
+        --size: clamp(4.6rem, 7.7vw, 10rem);
+        --top: calc(var(--site-header-height) + 5svh + 1.75rem);
+        --ease: cubic-bezier(.16, 1, .3, 1);
+        --d: 1;                     /* -1 mirrors sideways movement in Arabic */
         position: relative;
-        min-height: 100vh;
-        min-height: 100svh;
-        background: rgb(var(--b-bg));
-        overflow: hidden;
         isolation: isolate;
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* photo layer: right side on desktop, left side in Arabic */
-    .hd-photo {
-        position: absolute;
-        inset-block: 0;
-        inset-inline-end: 0;
-        width: 60%;
-        z-index: -2;
         overflow: hidden;
-        /* soft inner edge, so no hairline shows where the photo starts */
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-image: linear-gradient(to right, transparent 1%, #000 9%);
-        mask-image: linear-gradient(to right, transparent 1%, #000 9%);
+        height: 100svh;
+        min-height: 660px;
+        max-height: 1150px;
+        background: rgb(var(--b-bg));
+        color: var(--p-text);
     }
 
-    [dir="rtl"] .hd-photo {
-        -webkit-mask-image: linear-gradient(to left, transparent 1%, #000 9%);
-        mask-image: linear-gradient(to left, transparent 1%, #000 9%);
-    }
+    [dir="rtl"] .hd { --d: -1; }
 
-    .hd-photo img {
+    .hd-stage,
+    .hd-canvas,
+    .hd-glow {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: 60% 22%;
-        display: block;
-        opacity: 0;
-        transform: translateY(18%) scale(1.04);
-        transition: transform 1.3s cubic-bezier(.22, 1, .36, 1), opacity 1s ease;
     }
 
-    /* reset instantly while off screen, so the slide always plays in full */
-    .hd:not(.photo-in) .hd-photo img { transition: none; }
+    .hd-canvas { pointer-events: none; }
 
-    .hd.photo-in .hd-photo img {
-        opacity: 1;
-        transform: none;
+    .hd-glow {
+        background: radial-gradient(34% 52% at 50% 52%, rgb(var(--t-bright) / .18), rgb(var(--t-bright) / .06) 62%, transparent);
+        animation: hd-fade 1.4s ease-out .15s both;
     }
 
-    /* fade the photo into the page colour behind the text, and into the next section */
-    .hd-photo::after {
-        content: "";
-        position: absolute;
-        inset: -1px;
-        background:
-            linear-gradient(to right, rgb(var(--b-bg)) 0%, rgb(var(--b-bg) / .92) 14%, rgb(var(--b-bg) / .45) 42%, rgb(var(--b-bg) / .08) 75%, rgb(var(--b-bg) / .15) 100%),
-            linear-gradient(to top, rgb(var(--b-bg)) 0%, rgb(var(--b-bg) / .6) 14%, transparent 38%),
-            linear-gradient(to bottom, rgb(var(--b-bg) / .55) 0%, transparent 18%);
-    }
-
-    [dir="rtl"] .hd-photo::after {
-        background:
-            linear-gradient(to left, rgb(var(--b-bg)) 0%, rgb(var(--b-bg) / .92) 14%, rgb(var(--b-bg) / .45) 42%, rgb(var(--b-bg) / .08) 75%, rgb(var(--b-bg) / .15) 100%),
-            linear-gradient(to top, rgb(var(--b-bg)) 0%, rgb(var(--b-bg) / .6) 14%, transparent 38%),
-            linear-gradient(to bottom, rgb(var(--b-bg) / .55) 0%, transparent 18%);
-    }
-
-    /* soft green glow + dot texture behind the text */
-    .hd::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset-block-start: 10%;
-        inset-inline-start: -10%;
-        width: 60%;
-        height: 80%;
-        background: radial-gradient(closest-side, rgb(var(--t-bright) / .1), transparent);
-        pointer-events: none;
-    }
-
-    .hd::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background-image: radial-gradient(rgb(var(--b-ink) / .07) 1px, transparent 1px);
-        background-size: 22px 22px;
-        -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 45%);
-        mask-image: linear-gradient(to right, #000 0%, transparent 45%);
-        pointer-events: none;
-    }
-
-    [dir="rtl"] .hd::after {
-        -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 45%);
-        mask-image: linear-gradient(to left, #000 0%, transparent 45%);
-    }
-
-    .hd-inner {
-        flex: 1;
-        width: 100%;
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: calc(var(--site-header-height) + var(--nav-gap) + 3.5rem) clamp(1.25rem, 5vw, 4rem) 6rem;
-        display: flex;
-        align-items: center;
-    }
-
-    .hd-copy {
-        max-width: 620px;
-    }
-
-    .hd-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: .75rem;
-        font-size: .8rem;
-        font-weight: 700;
-        letter-spacing: .16em;
-        text-transform: uppercase;
-        color: rgb(var(--t-acc));
-    }
-
-    .hd-eyebrow::before {
-        content: "";
-        width: 32px;
-        height: 2px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-glow)));
-    }
-
-    [dir="rtl"] .hd-eyebrow {
-        letter-spacing: 0;
-        font-size: .95rem;
-    }
-
+    /* ---- name: one word on each side of the head ---- */
     .hd-name {
-        margin: 1rem 0 .9rem;
-        font-size: clamp(3rem, 7.2vw, 6rem);
-        font-weight: 800;
-        line-height: .98;
-        letter-spacing: -.03em;
-        color: var(--p-text);
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        direction: ltr;
+        font-family: 'Inter Display', Inter, sans-serif;
+        font-size: var(--size);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -.045em;
     }
 
-    .hd-name span {
+    .hd-word { position: absolute; top: var(--top); display: flex; }
+    .hd-word.w1 { right: calc(50% + 8.2vw); }
+    .hd-word.w2 { left: calc(50% + 8.2vw); }
+
+    /* each letter rises from behind the line under the name */
+    .hd-word i {
         display: block;
-        background: linear-gradient(100deg, var(--p-text) 10%, rgb(var(--t-acc)) 85%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        overflow: hidden;
+        margin: -.05em -.05em 0;
+        padding: .05em .05em 0;
+        font-style: normal;
     }
+
+    .hd-word b {
+        display: block;
+        font-weight: inherit;
+        animation: hd-letter .85s var(--ease) both;
+        animation-delay: calc(var(--n) * 48ms + 60ms);
+    }
+
+    /* Arabic: first name on the right, room for the dots and tails */
+    [dir="rtl"] .hd-name { direction: rtl; font-family: Cairo, sans-serif; font-weight: 700; letter-spacing: 0; }
+    [dir="rtl"] .hd-word.w1 { right: auto; left: calc(50% + 8.2vw); }
+    [dir="rtl"] .hd-word.w2 { left: auto; right: calc(50% + 8.2vw); }
+    [dir="rtl"] .hd-word i { margin: -.3em -.08em; padding: .3em .08em; }
+
+    /* ---- portrait: starts small, tilted and grey ---- */
+    .hd-person {
+        position: absolute;
+        left: 50%;
+        bottom: 8.5svh;
+        height: calc(91.5% - var(--top) - var(--size) * .1);
+        aspect-ratio: 586 / 855;
+        transform: translateX(-57%);
+        filter: drop-shadow(0 20px 30px rgb(0 0 0 / .2));
+    }
+
+    .hd-person img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: contain;
+        -webkit-mask-image: linear-gradient(#000 64%, transparent 97%);
+        mask-image: linear-gradient(#000 64%, transparent 97%);
+        transform-origin: 55% 62%;
+        animation: hd-person 1.35s var(--ease) both;
+    }
+
+    /* ---- texts around the portrait ---- */
+    .hd-from-start,
+    .hd-from-end {
+        animation: hd-side 1.2s var(--ease) both;
+        animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+    }
+
+    .hd-from-start { --x: calc(-90px * var(--d)); }
+    .hd-from-end { --x: calc(90px * var(--d)); }
+
+    .hd-label {
+        position: absolute;
+        top: calc(var(--top) + var(--size) * 1.02 + .9rem);
+        font-size: .92rem;
+        font-weight: 700;
+        color: rgb(var(--t-acc));
+        white-space: nowrap;
+    }
+
+    [dir="rtl"] .hd-label { top: calc(var(--top) + var(--size) * 1.16 + .9rem); }
+    .hd-label.start { inset-inline-end: calc(50% + 8.6vw); }
+    .hd-label.end { inset-inline-start: calc(50% + 8.6vw); display: flex; align-items: center; gap: .35rem; }
+    .hd-label .material-symbols-outlined { font-size: 18px; }
+
+    .hd-main,
+    .hd-card,
+    .hd-lead { position: absolute; }
+
+    .hd-main { inset-inline-start: var(--side); bottom: 7svh; width: 23vw; }
 
     .hd-tagline {
-        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+        width: fit-content;
+        font-size: clamp(1.4rem, 2vw, 2.2rem);
         font-weight: 700;
-        color: rgb(var(--t-acc));
-        margin-bottom: 1.25rem;
-    }
-
-    .hd-lead {
-        font-size: 1.06rem;
-        line-height: 1.7;
-        color: var(--p-muted);
-        margin-bottom: 1.5rem;
-    }
-
-    .hd-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .5rem;
-        margin-bottom: 2rem;
-    }
-
-    .hd-chip {
-        font-size: .82rem;
-        font-weight: 600;
-        padding: .4rem .85rem;
-        border-radius: 999px;
-        color: var(--p-text);
-        background: rgb(var(--b-ink) / .06);
-        border: 1px solid rgb(var(--b-ink) / .14);
-        transition: border-color .2s, background .2s, color .2s;
-    }
-
-    .hd-chip:hover {
-        border-color: rgb(var(--t-acc) / .6);
-        background: rgb(var(--t-acc) / .14);
-        color: var(--p-text);
+        line-height: 1.2;
+        letter-spacing: -.015em;
+        margin-bottom: 1.4rem;
     }
 
     .hd-cta {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: .75rem 1rem;
+        gap: .7rem;
+        width: fit-content;
     }
 
     .hd-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: .5rem;
-        padding: .8rem 1.4rem;
+        padding: .76rem 1.15rem;
         border-radius: 12px;
+        border: 1px solid transparent;
         font-weight: 700;
-        font-size: 1rem;
+        white-space: nowrap;
         transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
     }
 
-    .hd-btn .material-symbols-outlined {
-        font-size: 20px;
-        transition: transform .2s;
-    }
+    .hd-btn:hover { transform: translateY(-2px); }
+    .hd-btn .material-symbols-outlined { font-size: 19px; transition: transform .2s; }
 
     .hd-btn-primary {
         background: rgb(var(--t-bright));
         color: rgb(var(--t-bright-on));
-        box-shadow: 0 10px 28px -10px rgb(var(--t-bright) / .7);
+        box-shadow: 0 10px 28px -12px rgb(var(--t-bright) / .7);
     }
 
-    .hd-btn-primary:hover {
-        background: rgb(var(--t-bright-2));
-        transform: translateY(-2px);
-        box-shadow: 0 16px 32px -10px rgb(var(--t-bright) / .8);
-    }
+    .hd-btn-primary:hover { background: rgb(var(--t-bright-2)); }
+    .hd-btn-primary:hover .material-symbols-outlined { transform: translateX(3px); }
+    [dir="rtl"] .hd-btn-primary .material-symbols-outlined { transform: scaleX(-1); }
+    [dir="rtl"] .hd-btn-primary:hover .material-symbols-outlined { transform: scaleX(-1) translateX(3px); }
 
-    .hd-btn-primary:hover .material-symbols-outlined {
-        transform: translateX(3px);
-    }
-
-    [dir="rtl"] .hd-btn-primary .material-symbols-outlined {
-        transform: scaleX(-1);
-    }
-
-    [dir="rtl"] .hd-btn-primary:hover .material-symbols-outlined {
-        transform: scaleX(-1) translateX(3px);
-    }
-
-    .hd-btn-ghost {
-        color: var(--p-text);
-        border: 1px solid rgb(var(--b-ink) / .45);
-        background: rgb(var(--b-ink) / .03);
-        backdrop-filter: blur(6px);
-    }
-
-    .hd-btn-ghost:hover {
-        border-color: rgb(var(--t-acc));
-        background: rgb(var(--b-ink) / .1);
-        transform: translateY(-2px);
-    }
+    .hd-btn-ghost { border-color: rgb(var(--b-ink) / .3); background: var(--p-card); }
+    .hd-btn-ghost:hover { border-color: rgb(var(--t-acc)); }
 
     .hd-link {
         display: inline-flex;
         align-items: center;
         gap: .4rem;
+        padding: .4rem .3rem;
         font-weight: 600;
-        font-size: .95rem;
+        font-size: .94rem;
         color: var(--p-muted);
-        padding: .5rem .25rem;
-        border-bottom: 1px solid transparent;
-        transition: color .2s, border-color .2s;
+        transition: color .2s;
     }
 
-    .hd-link:hover {
-        color: rgb(var(--t-acc));
-        border-color: rgb(var(--t-acc));
-    }
+    .hd-link:hover { color: rgb(var(--t-acc)); }
+    .hd-link .material-symbols-outlined { font-size: 19px; }
 
-    .hd-link .material-symbols-outlined {
-        font-size: 19px;
-    }
-
-    /* glass "availability" card */
     .hd-card {
-        position: absolute;
-        inset-inline-end: clamp(1.25rem, 5vw, 4rem);
-        bottom: 2.5rem;
-        max-width: 320px;
-        padding: 1rem 1.15rem;
-        border-radius: 16px;
-        background: rgb(var(--b-bg) / .86);
-        border: 1px solid rgb(var(--b-ink) / .14);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6);
+        inset-inline-end: var(--side);
+        top: 36%;
+        width: 18.5vw;
     }
 
     .hd-card-title {
         display: flex;
         align-items: center;
-        gap: .55rem;
+        gap: .6rem;
+        margin-bottom: .45rem;
+        font-size: clamp(.95rem, 1.1vw, 1.15rem);
         font-weight: 700;
-        color: var(--p-text);
-        font-size: .95rem;
-        margin-bottom: .35rem;
     }
 
-    .hd-card p {
-        font-size: .82rem;
-        line-height: 1.5;
+    .hd-card p,
+    .hd-lead {
+        font-size: clamp(.84rem, .95vw, 1.05rem);
+        line-height: 1.6;
         color: var(--p-muted);
     }
 
-    .hd-card-loc {
-        display: flex;
-        align-items: center;
-        gap: .3rem;
-        margin-top: .6rem;
-        font-size: .8rem;
-        font-weight: 600;
-        color: rgb(var(--t-acc));
-    }
-
-    .hd-card-loc .material-symbols-outlined {
-        font-size: 17px;
-    }
+    .hd-lead { inset-inline-end: var(--side); bottom: 7svh; width: 22.5vw; }
 
     .hd-dot {
         width: 9px;
         height: 9px;
+        flex-shrink: 0;
         border-radius: 50%;
         background: rgb(var(--t-dot));
         animation: hd-pulse 2s infinite;
-        flex-shrink: 0;
     }
 
-    /* scroll cue */
-    .hd-scroll {
+    .hd-areas {
         position: absolute;
-        bottom: 2rem;
-        inset-inline-start: 50%;
-        transform: translateX(-50%);
+        inset-inline: 30vw;
+        bottom: 3svh;
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: .4rem;
-        font-size: .7rem;
-        font-weight: 700;
-        letter-spacing: .2em;
-        text-transform: uppercase;
-        color: var(--p-muted);
-        transition: color .2s;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .3rem 1.4rem;
+        font-size: .88rem;
+        font-weight: 600;
+        animation: hd-up 1.1s var(--ease) .5s both;
     }
 
-    [dir="rtl"] .hd-scroll {
-        transform: translateX(50%);
-        letter-spacing: 0;
-    }
+    .hd-areas li { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
 
-    .hd-scroll:hover {
-        color: var(--p-text);
-    }
-
-    .hd-scroll i {
-        width: 22px;
-        height: 34px;
-        border: 2px solid currentColor;
-        border-radius: 12px;
-        position: relative;
-    }
-
-    .hd-scroll i::after {
+    .hd-areas li::before {
         content: "";
-        position: absolute;
-        left: 50%;
-        top: 6px;
-        width: 3px;
-        height: 7px;
-        margin-left: -1.5px;
-        border-radius: 2px;
-        background: currentColor;
-        animation: hd-wheel 1.8s infinite;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgb(var(--t-acc));
     }
 
-    /* entrance animation, staggered */
-    .hd-rise {
-        animation: hd-rise .9s cubic-bezier(.22, 1, .36, 1) both;
-        animation-delay: calc(var(--i, 0) * 90ms + 150ms);
-    }
+    @keyframes hd-fade { from { opacity: 0; } }
+    @keyframes hd-letter { from { transform: translateY(105%); } }
+    @keyframes hd-side { from { opacity: 0; transform: translateX(var(--x)); } }
+    @keyframes hd-up { from { opacity: 0; transform: translateY(26px); } }
 
-    @keyframes hd-rise {
-        from { opacity: 0; transform: translateY(26px); }
-        to { opacity: 1; transform: none; }
+    @keyframes hd-person {
+        from { opacity: 0; transform: translateY(-5%) rotate(9deg) scale(.5); filter: grayscale(1) contrast(1.1); }
+        12% { opacity: 1; }
+        55% { filter: grayscale(.15); }
+        to { opacity: 1; transform: none; filter: grayscale(0); }
     }
-
 
     @keyframes hd-pulse {
         0% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / .55); }
@@ -433,60 +301,70 @@ window.PORTFOLIO_METRICS = [
         100% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / 0); }
     }
 
-    @keyframes hd-wheel {
-        0% { opacity: 1; transform: translateY(0); }
-        80% { opacity: 0; transform: translateY(10px); }
-        100% { opacity: 0; transform: translateY(0); }
-    }
+    /* off screen: back to the start, so it plays again on return */
+    .hd.is-off :is(.hd-glow, .hd-word b, .hd-person img, .hd-from-start, .hd-from-end, .hd-areas) { animation-name: none; opacity: 0; }
 
-    @media (prefers-reduced-motion: reduce) {
-        .hd-rise, .hd-dot, .hd-scroll i::after { animation: none; }
-        .hd-photo img { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* tablets & phones: photo on top, text below */
-    @media (max-width: 1023px) {
-        .hd-photo,
-        [dir="rtl"] .hd-photo {
-            -webkit-mask-image: none;
-            mask-image: none;
-            width: 100%;
-            height: 62svh;
-            inset-block-end: auto;
+    /* ---------- tablets and phones: same scene on top, texts centred below ---------- */
+    @media (max-width: 1199px) {
+        .hd {
+            --side: 1.5rem;
+            --size: clamp(2.7rem, 12.4vw, 6.6rem);
+            --top: calc(var(--site-header-height) + 1.75rem);
+            --person: min(104vw, 60svh);
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            padding-bottom: 3.75rem;
+            text-align: center;
         }
 
-        .hd-photo img {
-            object-position: 62% 18%;
+        .hd-stage {
+            position: relative;
+            height: calc(var(--top) + var(--size) * .98 + max(var(--person), 300px));
         }
 
-        .hd-photo::after,
-        [dir="rtl"] .hd-photo::after {
-            background:
-                linear-gradient(to top, rgb(var(--b-bg)) 0%, rgb(var(--b-bg) / .93) 24%, rgb(var(--b-bg) / .72) 36%, transparent 62%),
-                linear-gradient(to bottom, rgb(var(--b-bg) / .7) 0%, transparent 22%);
+        [dir="rtl"] .hd-stage { height: calc(var(--top) + var(--size) * 1.2 + max(var(--person), 300px)); }
+
+        .hd-canvas {
+            -webkit-mask-image: linear-gradient(transparent 40px, #000 130px, #000 72%, transparent);
+            mask-image: linear-gradient(transparent 40px, #000 130px, #000 72%, transparent);
         }
 
-        .hd::after { display: none; }
+        .hd-glow { background: radial-gradient(60% 46% at 50% 56%, rgb(var(--t-bright) / .26), rgb(var(--t-bright) / .08) 62%, transparent); }
 
-        .hd-inner {
-            align-items: flex-end;
-            padding-top: 44svh;
-            padding-bottom: 2.5rem;
-        }
+        .hd-name { inset: var(--top) 0 auto; display: flex; justify-content: center; gap: .24em; }
+        .hd-word { position: static; }
 
-        .hd-card {
-            position: static;
-            max-width: none;
-            margin: 0 clamp(1.25rem, 5vw, 4rem) 2.5rem;
-        }
+        .hd-person { bottom: 0; height: max(var(--person), 300px); transform: translateX(-54%); }
 
-        .hd-scroll { display: none; }
+        .hd-body { display: flex; flex-direction: column; align-items: center; padding-inline: var(--side); }
+
+        .hd-label,
+        .hd-main,
+        .hd-card,
+        .hd-lead,
+        .hd-areas { position: static; width: auto; max-width: 600px; }
+
+        .hd-label.end { margin-top: .3rem; font-weight: 600; color: var(--p-muted); }
+        .hd-main { display: contents; }
+        .hd-tagline { order: 1; font-size: clamp(1.6rem, 5vw, 2.3rem); margin: 1.1rem 0 .9rem; }
+        .hd-lead { order: 2; font-size: 1rem; line-height: 1.7; }
+        .hd-areas { order: 3; margin-top: 1.5rem; }
+        .hd-cta { order: 4; justify-content: center; margin-top: 1.9rem; }
+        .hd-card { order: 5; margin-top: 2.25rem; }
+        .hd-card-title { justify-content: center; font-size: 1rem; }
+        .hd-card p { font-size: .92rem; }
+        .hd-btn { padding: .85rem 1.4rem; }
     }
 
     @media (max-width: 640px) {
-        .hd-lead { font-size: 1rem; }
-        .hd-btn { flex: 1 1 auto; justify-content: center; }
+        .hd-cta { width: 100%; }
+        .hd-btn { flex: 1 1 auto; }
         .hd-link { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hd * { animation: none !important; }
     }
 
     /* ===================== Skills (design A: bento) ===================== */
@@ -1011,25 +889,26 @@ window.PORTFOLIO_METRICS = [
 </style>
 <!-- Section 1 — Hero -->
 <section class="hd" aria-label="{% translate 'Hero' %}">
-    <div class="hd-photo">
-        <img src="{% static 'images/profile.jpeg' %}" alt="{% translate 'Nariman Osman presenting a project' %}"
-            fetchpriority="high" decoding="async">
+    <div class="hd-stage">
+        <canvas class="hd-canvas" aria-hidden="true"></canvas>
+        <div class="hd-glow"></div>
+        {% get_current_language as LANGUAGE_CODE %}
+        <h1 class="hd-name" aria-label="{% translate 'Nariman Osman' %}">
+            {# Arabic letters join together, so there the name rises word by word #}
+            {% if LANGUAGE_CODE == 'ar' %}<span class="hd-word w1" aria-hidden="true"><i><b style="--n:1">ناريمان</b></i></span><span class="hd-word w2" aria-hidden="true"><i><b style="--n:5">عثمان</b></i></span>{% else %}<span class="hd-word w1" aria-hidden="true"><i><b style="--n:0">N</b></i><i><b style="--n:1">a</b></i><i><b style="--n:2">r</b></i><i><b style="--n:3">i</b></i><i><b style="--n:4">m</b></i><i><b style="--n:5">a</b></i><i><b style="--n:6">n</b></i></span><span class="hd-word w2" aria-hidden="true"><i><b style="--n:7">O</b></i><i><b style="--n:8">s</b></i><i><b style="--n:9">m</b></i><i><b style="--n:10">a</b></i><i><b style="--n:11">n</b></i></span>{% endif %}</h1>
+        <div class="hd-person">
+            <img src="{% static 'images/hero-portrait.webp' %}" width="586" height="855" alt="{% translate 'Nariman Osman presenting a project' %}"
+                fetchpriority="high" decoding="async">
+        </div>
     </div>
 
-    <div class="hd-inner">
-        <div class="hd-copy">
-            <div class="hd-eyebrow hd-rise" style="--i:0">{% translate "Aspiring Data Analyst · Year 4" %}</div>
-            <h1 class="hd-name hd-rise" style="--i:1">Nariman <span>Osman</span></h1>
-            <p class="hd-tagline hd-rise" style="--i:2">{% translate "I turn data into decisions." %}</p>
-            <p class="hd-lead hd-rise" style="--i:3">{% translate "South Sudanese Year 4 data student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and beyond. I combine data analysis, machine learning, and web development to build practical, data-driven solutions." %}</p>
-            <ul class="hd-chips hd-rise" style="--i:4" aria-label="{% translate 'Focus areas' %}">
-                <li class="hd-chip">{% translate "Data Analysis" %}</li>
-                <li class="hd-chip">{% translate "Machine Learning" %}</li>
-                <li class="hd-chip">{% translate "Computer Vision" %}</li>
-                <li class="hd-chip">{% translate "Geospatial Thinking" %}</li>
-                <li class="hd-chip">{% translate "Optimization" %}</li>
-            </ul>
-            <div class="hd-cta hd-rise" style="--i:5">
+    <div class="hd-body">
+        <div class="hd-label start hd-from-start">{% translate "Aspiring Data Analyst · Year 4" %}</div>
+        <div class="hd-label end hd-from-end"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Kigali, Rwanda" %}</div>
+
+        <div class="hd-main">
+            <p class="hd-tagline hd-from-start" style="--i:1">{% translate "I turn data into decisions." %}</p>
+            <div class="hd-cta hd-from-start" style="--i:2">
                 <a href="{% url 'projects' %}" class="hd-btn hd-btn-primary">{% translate "View Projects" %}
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                 <a href="{% url 'contact' %}" class="hd-btn hd-btn-ghost">{% translate "Contact Me" %}</a>
@@ -1037,18 +916,24 @@ window.PORTFOLIO_METRICS = [
                     <span class="material-symbols-outlined" aria-hidden="true">download</span>{% translate "Download My CV" %}</a>
             </div>
         </div>
-    </div>
 
-    <div class="hd-card hd-rise" style="--i:6">
-        <div class="hd-card-title"><span class="hd-dot" aria-hidden="true"></span>{% translate "Open to opportunities" %}</div>
-        <p>{% translate "Available for internships, collaborations, and research projects. Open to remote and local opportunities." %}</p>
-        <div class="hd-card-loc"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Kigali, Rwanda" %}</div>
-    </div>
+        <div class="hd-card hd-from-end" style="--i:1">
+            <div class="hd-card-title"><span class="hd-dot" aria-hidden="true"></span>{% translate "Open to opportunities" %}</div>
+            <p>{% translate "Available for internships, collaborations, and research projects. Open to remote and local opportunities." %}</p>
+        </div>
 
-    <a href="#what-i-do" class="hd-scroll" aria-label="{% translate 'Scroll to the next section' %}">
-        <i aria-hidden="true"></i>{% translate "Scroll" %}
-    </a>
+        <p class="hd-lead hd-from-end" style="--i:2">{% translate "South Sudanese Year 4 data student based in Kigali, Rwanda, focused on applying data analysis to education, agriculture, and beyond. I combine data analysis, machine learning, and web development to build practical, data-driven solutions." %}</p>
+
+        <ul class="hd-areas" aria-label="{% translate 'Focus areas' %}">
+            <li>{% translate "Data Analysis" %}</li>
+            <li>{% translate "Machine Learning" %}</li>
+            <li>{% translate "Computer Vision" %}</li>
+            <li>{% translate "Geospatial Thinking" %}</li>
+            <li>{% translate "Optimization" %}</li>
+        </ul>
+    </div>
 </section>
+<script src="{% static 'js/hero.js' %}" defer></script>
 
 <!-- Section 2 — What I Do -->
 <section id="what-i-do" class="sk" aria-labelledby="sk-title">
@@ -1355,27 +1240,6 @@ window.PORTFOLIO_METRICS = [
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // ========================================================
-        // Section 1 — Hero: photo slides up every time the hero scrolls into view
-        // ========================================================
-        (function initHeroPhoto() {
-            const hero = document.querySelector('.hd');
-            if (!hero) return;
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-                hero.classList.add('photo-in');
-                return;
-            }
-            new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.intersectionRatio >= 0.25) {
-                        hero.classList.add('photo-in');
-                    } else if (!entry.isIntersecting) {
-                        hero.classList.remove('photo-in');   // reset once fully off screen
-                    }
-                });
-            }, { threshold: [0, 0.25] }).observe(hero);
-        })();
-
         // ========================================================
         // Section 2 — Skills: reveal, count-up, live chart, mouse glow, phone dots
         // ========================================================

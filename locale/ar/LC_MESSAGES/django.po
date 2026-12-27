@@ -7,7 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 msgid "About - Nariman Osman"
-msgstr "نبذة عني - Nariman Osman"
+msgstr "نبذة عني - ناريمان عثمان"
 
 msgid "About Me"
 msgstr "نبذة عني"
@@ -241,34 +241,34 @@ msgid "Close"
 msgstr "إغلاق"
 
 msgid "Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact."
-msgstr "يتميّز Nariman بمهارة عالية في التواصل، ويربط بين الجوانب الإحصائية التقنية واتخاذ القرار العملي. وقد قدّم بنجاح أوراقًا بحثية ورؤى قائمة على البيانات لمديري مؤسسات صحية وقادة في التعليم ومنظمات دولية غير حكومية، محوّلًا هذه الرؤى إلى أثر إيجابي في المجتمع."
+msgstr "يتميّز ناريمان بمهارة عالية في التواصل، ويربط بين الجوانب الإحصائية التقنية واتخاذ القرار العملي. وقد قدّم بنجاح أوراقًا بحثية ورؤى قائمة على البيانات لمديري مؤسسات صحية وقادة في التعليم ومنظمات دولية غير حكومية، محوّلًا هذه الرؤى إلى أثر إيجابي في المجتمع."
 
 msgid "Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step."
-msgstr "يتقن Nariman لغات Python وR وSQL وأداة Git، ويبني مسارات بيانات نظيفة وقابلة لإعادة الإنتاج. ومن جمع البيانات العامة إلى كتابة إجراءات ETL مخصّصة وتنظيف البيانات الناقصة، يضمن سلامة البيانات وتحسينها في كل خطوة."
+msgstr "يتقن ناريمان لغات Python وR وSQL وأداة Git، ويبني مسارات بيانات نظيفة وقابلة لإعادة الإنتاج. ومن جمع البيانات العامة إلى كتابة إجراءات ETL مخصّصة وتنظيف البيانات الناقصة، يضمن سلامة البيانات وتحسينها في كل خطوة."
 
 msgid "With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations."
-msgstr "بفضل تدريب متين في الاستدلال الإحصائي وخوارزميات تعلّم الآلة، يصمّم Nariman نماذج Scikit-Learn للتنبؤ بالنتائج وإجراء التجميع وتحليلات الانحدار، ويطبّقها على اتجاهات الصحة والخدمات العامة في الدول الأفريقية."
+msgstr "بفضل تدريب متين في الاستدلال الإحصائي وخوارزميات تعلّم الآلة، يصمّم ناريمان نماذج Scikit-Learn للتنبؤ بالنتائج وإجراء التجميع وتحليلات الانحدار، ويطبّقها على اتجاهات الصحة والخدمات العامة في الدول الأفريقية."
 
 msgid "Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly."
-msgstr "انطلاقًا من أن قيمة البيانات تكمن في فهمها، يصمّم Nariman لوحات بيانات باستخدام Tableau وMatplotlib وSeaborn. وتُظهر رسومه البيانية التقدّم الاجتماعي والاقتصادي بوضوح، مما يساعد القادة على تحديد الفجوات الحرجة فورًا."
+msgstr "انطلاقًا من أن قيمة البيانات تكمن في فهمها، يصمّم ناريمان لوحات بيانات باستخدام Tableau وMatplotlib وSeaborn. وتُظهر رسومه البيانية التقدّم الاجتماعي والاقتصادي بوضوح، مما يساعد القادة على تحديد الفجوات الحرجة فورًا."
 
 msgid "Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses."
-msgstr "يعمل Nariman بمفاهيم البيانات الضخمة وتكاملات السحابة الحديثة، فيهيّئ قواعد بيانات متينة ويستعين بحلول سحابية آمنة (AWS/Azure) لاستضافة النماذج وإدارة تخزين البيانات وإجراء التحليلات واسعة النطاق."
+msgstr "يعمل ناريمان بمفاهيم البيانات الضخمة وتكاملات السحابة الحديثة، فيهيّئ قواعد بيانات متينة ويستعين بحلول سحابية آمنة (AWS/Azure) لاستضافة النماذج وإدارة تخزين البيانات وإجراء التحليلات واسعة النطاق."
 
 msgid "To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets."
-msgstr "ولإيصال النماذج إلى المستخدمين، يستخدم Nariman أطر عمل الويب في Python مثل Django وFlask، ويبني تطبيقات ويب سهلة الاستخدام تقدّم تنبؤات مباشرة وتدير استبيانات تفاعلية وتعرض بيانات البحث."
+msgstr "ولإيصال النماذج إلى المستخدمين، يستخدم ناريمان أطر عمل الويب في Python مثل Django وFlask، ويبني تطبيقات ويب سهلة الاستخدام تقدّم تنبؤات مباشرة وتدير استبيانات تفاعلية وتعرض بيانات البحث."
 
 msgid "Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions."
-msgstr "بفضل معرفة عميقة بأنظمة الصحة والتعليم في أفريقيا، يصمّم Nariman دراسات ونماذج مصمَّمة خصيصًا للواقع الإقليمي بدلًا من الافتراضات العامة التي تُطبَّق على الجميع."
+msgstr "بفضل معرفة عميقة بأنظمة الصحة والتعليم في أفريقيا، يصمّم ناريمان دراسات ونماذج مصمَّمة خصيصًا للواقع الإقليمي بدلًا من الافتراضات العامة التي تُطبَّق على الجميع."
 
 msgid "An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing."
-msgstr "بصفته باحثًا أكاديميًا نشطًا يعتمد تصاميم دراسية صارمة، يطبّق Nariman المعايير الأكاديمية على سير عمل المشاريع. وتشمل مهاراته الكتابة التعاونية ومراجعة الأقران وتوليف الأدبيات واختبار الفرضيات بشكل منظّم."
+msgstr "بصفته باحثًا أكاديميًا نشطًا يعتمد تصاميم دراسية صارمة، يطبّق ناريمان المعايير الأكاديمية على سير عمل المشاريع. وتشمل مهاراته الكتابة التعاونية ومراجعة الأقران وتوليف الأدبيات واختبار الفرضيات بشكل منظّم."
 
 msgid "Nariman - Data Science Portfolio"
-msgstr "Nariman - ملف أعمال علم البيانات"
+msgstr "ناريمان - ملف أعمال علم البيانات"
 
 msgid "Nariman Osman, home"
-msgstr "Nariman Osman، الصفحة الرئيسية"
+msgstr "ناريمان عثمان، الصفحة الرئيسية"
 
 msgid "Data Analyst"
 msgstr "تحليل البيانات"
@@ -472,7 +472,7 @@ msgid "View Projects"
 msgstr "عرض المشاريع"
 
 msgid "Contact | Nariman Osman Portfolio"
-msgstr "تواصل | ملف أعمال Nariman Osman"
+msgstr "تواصل | ملف أعمال ناريمان عثمان"
 
 msgid "Get in Touch"
 msgstr "لنبقَ على تواصل"
@@ -535,7 +535,7 @@ msgid "Aspiring Data Analyst · Year 4"
 msgstr "تحليل البيانات · السنة الرابعة"
 
 msgid "Nariman Osman"
-msgstr "Nariman Osman"
+msgstr "ناريمان عثمان"
 
 msgid "I turn data into decisions."
 msgstr "أحوّل البيانات إلى قرارات."
@@ -550,7 +550,7 @@ msgid "Available for internships, collaborations, and research projects. Open to
 msgstr "أبحث عن فرص التدريب والتعاون ومشاريع البحث، عن بُعد أو محليًا."
 
 msgid "Nariman"
-msgstr "Nariman"
+msgstr "ناريمان"
 
 msgid "SKILLS"
 msgstr "المهارات"
@@ -721,7 +721,7 @@ msgid "View All Projects"
 msgstr "عرض جميع المشاريع"
 
 msgid "Portfolio Projects - Nariman Osman"
-msgstr "مشاريع ملف الأعمال - Nariman Osman"
+msgstr "مشاريع ملف الأعمال - ناريمان عثمان"
 
 msgid "Featured projects cover image"
 msgstr "صورة غلاف المشاريع المميزة"
@@ -943,7 +943,7 @@ msgid "Education monitoring insights"
 msgstr "رؤى لمتابعة التعليم"
 
 msgid "Nariman Osman presenting a project"
-msgstr "Nariman Osman أثناء عرض مشروع"
+msgstr "ناريمان عثمان أثناء عرض مشروع"
 
 msgid "Focus areas"
 msgstr "مجالات التركيز"
