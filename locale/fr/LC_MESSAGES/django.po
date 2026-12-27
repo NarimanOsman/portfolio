@@ -1002,6 +1002,66 @@ msgstr "Afficher moins de compétences"
 msgid "Go to card"
 msgstr "Aller à la carte"
 
+msgid "Certificates"
+msgstr "Certificats"
+
+msgid "Languages spoken"
+msgstr "Langues parlées"
+
+msgid "Select any card to see how I apply the skill."
+msgstr "Sélectionnez une carte pour voir comment j'applique cette compétence."
+
+msgid "Read more"
+msgstr "En savoir plus"
+
+msgid "Experience"
+msgstr "Expérience"
+
+msgid "Toolbox"
+msgstr "Boîte à outils"
+
+msgid "Tools I work with"
+msgstr "Les outils que j'utilise"
+
+msgid "Languages"
+msgstr "Langages"
+
+msgid "Data & Machine Learning"
+msgstr "Données et apprentissage automatique"
+
+msgid "Statistics"
+msgstr "Statistiques"
+
+msgid "Web Development"
+msgstr "Développement web"
+
+msgid "Databases & Cloud"
+msgstr "Bases de données et cloud"
+
+msgid "Credentials"
+msgstr "Certifications"
+
+msgid "Dec 12, 2023"
+msgstr "12 déc. 2023"
+
+msgid "%(n)s min read"
+msgstr "%(n)s min de lecture"
+
+msgid "No posts match your search."
+msgstr "Aucun article ne correspond à votre recherche."
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Choose how you'd like to reach me"
+msgstr "Choisissez comment me joindre"
+
+msgid "No projects match your search."
+msgstr "Aucun projet ne correspond à votre recherche."
+
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
 msgid "Search"
 msgstr "Rechercher"
 
@@ -1034,3 +1094,18 @@ msgstr "Menu mobile"
 
 msgid "Phone navigation"
 msgstr "Navigation mobile"
+
+msgid "Choose a colour theme"
+msgstr "Choisir un thème de couleur"
+
+msgid "Bright emerald"
+msgstr "Émeraude vif"
+
+msgid "Ocean blue"
+msgstr "Bleu océan"
+
+msgid "Sunshine gold"
+msgstr "Or soleil"
+
+msgid "Royal violet"
+msgstr "Violet royal"

@@ -1,0 +1,253 @@
+/* Colour themes.
+   Every page reads its brand colours from the --t-* values below ("r g b", so they can be faded).
+   <html data-palette="emerald|ocean|gold|violet"> swaps them. Dark mode ignores them and uses the :root values. */
+:root {
+    --t-navy: 15 28 46;         /* dark bands */
+    --t-navy-2: 27 44 68;       /* raised surfaces on dark bands */
+    --t-acc: 29 158 117;        /* buttons and highlights */
+    --t-acc-2: 24 181 131;      /* the same, hovered */
+    --t-on: 255 255 255;        /* text on --t-acc */
+    --t-soft: 95 211 168;       /* accent text on dark bands */
+    --t-pale: 143 240 201;
+    --t-glow: 53 184 255;       /* second colour in gradients */
+    --t-dot: 52 211 153;        /* "available" dot */
+    --t-fly: rgb(60, 82, 108);  /* navbar links while they are thrown */
+
+    --t-menu: linear-gradient(180deg, #4b87d3 0, #3a69b4 17%, #22407f 38%, #15203f 56%, #11151f 74%, #0f1219 100%);
+    --t-menu-btn: linear-gradient(180deg, #3d7be0, #1d4fa8);
+    --t-menu-ink: #2a62bd;
+    --t-cv: linear-gradient(180deg, #ffd98a, #f0b03f);
+    --t-cv-ink: #2e1d00;
+    --t-cv-line: #f5c264;
+}
+
+/* ---------- Bright emerald, the default: #06231c #00d68f ---------- */
+html[data-palette="emerald"]:not(.dark) {
+    --t-navy: 6 35 28;
+    --t-navy-2: 12 58 46;
+    --t-acc: 0 122 82;
+    --t-acc-2: 0 94 64;
+    --t-soft: 92 240 190;
+    --t-pale: 160 248 218;
+    --t-glow: 0 214 143;
+    --t-dot: 0 214 143;
+    --t-bright: 0 214 143;
+    --t-bright-2: 60 230 172;
+    --t-bright-on: 6 35 28;
+    --t-fly: #0c5a45;
+    --t-menu: linear-gradient(180deg, #00805a 0, #0a5a43 24%, #06382b 58%, #06231c 100%);
+    --t-menu-btn: linear-gradient(180deg, #009c6a, #007a52);
+    --t-menu-ink: #007a52;
+    --t-cv: linear-gradient(180deg, #3be8ac, #00d68f);
+    --t-cv-ink: #06231c;
+    --t-cv-line: #00d68f;
+
+    --p-page: #ffffff;
+    --p-alt: #ecfaf4;
+    --p-line: #cdeadd;
+    --p-text: #06231c;
+    --p-muted: #40594f;
+}
+
+/* ---------- Ocean blue: #031225 #051b40 #94bcf0 #10528c #228ff4 ---------- */
+html[data-palette="ocean"]:not(.dark) {
+    --t-navy: 3 18 37;
+    --t-navy-2: 5 27 64;
+    --t-acc: 16 82 140;
+    --t-acc-2: 5 27 64;
+    --t-soft: 148 188 240;
+    --t-pale: 148 188 240;
+    --t-glow: 34 143 244;
+    --t-dot: 34 143 244;
+    --t-fly: #10528c;
+    --t-menu: linear-gradient(180deg, #1b73c6 0, #10528c 24%, #051b40 58%, #031225 100%);
+    --t-menu-btn: linear-gradient(180deg, #1b73c6, #10528c);
+    --t-menu-ink: #10528c;
+    --t-cv: linear-gradient(180deg, #b4d1f6, #94bcf0);
+    --t-cv-ink: #031225;
+    --t-cv-line: #94bcf0;
+
+    --p-page: #ffffff;
+    --p-alt: #f0f5fc;
+    --p-line: #d7e3f3;
+    --p-text: #051b40;
+    --p-muted: #42546e;
+}
+
+/* ---------- Sunshine gold: #2b1d02 #ffbe0b ---------- */
+html[data-palette="gold"]:not(.dark) {
+    --t-navy: 43 29 2;
+    --t-navy-2: 71 49 6;
+    --t-acc: 143 93 0;
+    --t-acc-2: 111 72 0;
+    --t-soft: 255 215 94;
+    --t-pale: 255 236 170;
+    --t-glow: 255 190 11;
+    --t-dot: 255 190 11;
+    --t-bright: 255 190 11;
+    --t-bright-2: 255 207 74;
+    --t-bright-on: 43 29 2;
+    --t-fly: #6b4600;
+    --t-menu: linear-gradient(180deg, #966200 0, #6b4600 24%, #3f2a03 58%, #2b1d02 100%);
+    --t-menu-btn: linear-gradient(180deg, #a86e00, #855600);
+    --t-menu-ink: #8f5d00;
+    --t-cv: linear-gradient(180deg, #ffd75e, #ffbe0b);
+    --t-cv-ink: #2b1d02;
+    --t-cv-line: #ffbe0b;
+
+    --p-page: #fffdf7;
+    --p-alt: #fff5d9;
+    --p-line: #f0e0b4;
+    --p-text: #2b1d02;
+    --p-muted: #5f5134;
+}
+
+/* ---------- Royal violet: #1a0b38 #8b3dff ---------- */
+html[data-palette="violet"]:not(.dark) {
+    --t-navy: 26 11 56;
+    --t-navy-2: 46 22 92;
+    --t-acc: 109 40 217;
+    --t-acc-2: 91 33 182;
+    --t-soft: 205 176 255;
+    --t-pale: 228 212 255;
+    --t-glow: 139 61 255;
+    --t-dot: 167 110 255;
+    --t-bright: 139 61 255;
+    --t-bright-2: 124 46 240;
+    --t-bright-on: 255 255 255;
+    --t-fly: #5b21b6;
+    --t-menu: linear-gradient(180deg, #7c3aed 0, #5b21b6 24%, #2e165c 58%, #1a0b38 100%);
+    --t-menu-btn: linear-gradient(180deg, #8b3dff, #6d28d9);
+    --t-menu-ink: #6d28d9;
+    --t-cv: linear-gradient(180deg, #dcc8ff, #cdb0ff);
+    --t-cv-ink: #1a0b38;
+    --t-cv-line: #cdb0ff;
+
+    --p-page: #ffffff;
+    --p-alt: #f5efff;
+    --p-line: #e0d2f7;
+    --p-text: #1a0b38;
+    --p-muted: #564a70;
+}
+
+/* ---------- Shared by all palettes ---------- */
+html[data-palette]:not(.dark) {
+    --ui-bg: var(--p-page);
+    --ui-bg-alt: var(--p-alt);
+    --ui-border: var(--p-line);
+    --ui-text: var(--p-text);
+    --ui-muted: var(--p-muted);
+    --ui-subtle: var(--p-muted);
+}
+
+/* Dark bands need a brighter button than white areas do */
+html[data-palette]:not(.dark) :is(.hd, .sk, .ui-hero, .ui-cta) {
+    --ui-green: rgb(var(--t-acc));
+    --ui-green-2: rgb(var(--t-acc-2));
+}
+
+html[data-palette="ocean"]:not(.dark) :is(.hd, .sk, .ui-hero, .ui-cta) {
+    --t-acc: 34 143 244;
+    --t-acc-2: 148 188 240;
+    --t-on: 3 18 37;
+}
+
+html:is([data-palette="emerald"], [data-palette="gold"], [data-palette="violet"]):not(.dark) :is(.hd, .sk, .ui-hero, .ui-cta) {
+    --t-acc: var(--t-bright);
+    --t-acc-2: var(--t-bright-2);
+    --t-on: var(--t-bright-on);
+}
+
+/* Filled buttons on white areas use the bright shade too (text keeps the deeper, readable one) */
+html[data-palette]:not(.dark) :is(.ui-btn-primary, .ui-pill.is-active) {
+    background: rgb(var(--t-bright, var(--t-acc)));
+    border-color: transparent;
+    color: rgb(var(--t-bright-on, var(--t-on)));
+}
+
+html[data-palette]:not(.dark) .ui-btn-primary:hover {
+    background: rgb(var(--t-bright-2, var(--t-acc-2)));
+}
+
+html[data-palette]:not(.dark) body {
+    background: var(--p-page);
+    color: var(--p-text);
+}
+
+html[data-palette]:not(.dark) .sk-tile {
+    --a: rgb(var(--t-soft));
+}
+
+html[data-palette]:not(.dark) .footer-brand :is(svg, small) {
+    color: rgb(var(--t-acc));
+}
+
+/* Tailwind utilities used in the footer and the lower half of the home page */
+html[data-palette]:not(.dark) :is(main, footer) :is(.text-slate-900, .text-slate-700) { color: var(--p-text); }
+html[data-palette]:not(.dark) :is(main, footer) :is(.text-slate-600, .text-slate-500) { color: var(--p-muted); }
+html[data-palette]:not(.dark) :is(main, footer) :is(.text-blue-600, .text-emerald-600, .text-teal-700, .text-\[\#1C6EA4\]) { color: rgb(var(--t-acc)); }
+html[data-palette]:not(.dark) main .ui-hero :is(.text-teal-700, .text-\[\#1C6EA4\]) { color: #fff; }
+html[data-palette]:not(.dark) footer a:hover { color: var(--p-text); }
+html[data-palette]:not(.dark) :is(footer.bg-slate-50, main .bg-slate-50, main .bg-slate-100, main .bg-slate-200) { background-color: var(--p-alt); }
+html[data-palette]:not(.dark) :is(footer, main *):is(.border-slate-200, .border-slate-200\/90, .border-slate-300) { border-color: var(--p-line); }
+html[data-palette]:not(.dark) main .hover\:bg-slate-50:hover { background-color: var(--p-alt); }
+html[data-palette]:not(.dark) main .bg-slate-900 { background-color: rgb(var(--t-navy)); }
+html[data-palette]:not(.dark) main .from-emerald-500 { background-image: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-soft))); }
+html[data-palette]:not(.dark) main :is(.bg-blue-100, .bg-emerald-100, .bg-purple-100) { background-color: var(--p-alt); color: rgb(var(--t-acc)); }
+html[data-palette]:not(.dark) main :is(.bg-\[\#1a2b42\], .bg-\[\#1D9E75\], .bg-emerald-500, .bg-blue-500, .bg-amber-500) { background-color: rgb(var(--t-bright, var(--t-acc))); color: rgb(var(--t-bright-on, var(--t-on))); }
+html[data-palette]:not(.dark) main :is(.bg-\[\#1a2b42\], .bg-\[\#1D9E75\], .bg-emerald-500, .bg-blue-500, .bg-amber-500):hover { background-color: rgb(var(--t-bright-2, var(--t-acc-2))); }
+html[data-palette]:not(.dark) main .metric-card { border-top-color: rgb(var(--t-bright, var(--t-acc))); }
+html[data-palette]:not(.dark) main .metric-card > div:first-child {
+    color: rgb(var(--t-acc));
+    background-color: var(--p-alt);
+    border-color: var(--p-line);
+}
+
+/* ---------- The picker ---------- */
+/* Palettes only apply to light mode, so the picker is hidden in dark mode */
+html.dark .palette-switch,
+html.dark #phone-menu .pm-colors {
+    display: none;
+}
+
+.swatch {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--s1) 50%, var(--s2) 50%);
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55);
+}
+
+[data-set-palette="emerald"] .swatch { --s1: #06231c; --s2: #00d68f; }
+[data-set-palette="ocean"] .swatch { --s1: #051b40; --s2: #228ff4; }
+[data-set-palette="gold"] .swatch { --s1: #2b1d02; --s2: #ffbe0b; }
+[data-set-palette="violet"] .swatch { --s1: #1a0b38; --s2: #8b3dff; }
+
+#phone-menu .pm-colors {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 20px 0;
+    visibility: hidden;
+}
+
+#phone-menu[data-m="2"] .pm-colors {
+    visibility: visible;
+}
+
+#phone-menu .pm-colors button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: none;
+    transition: background .25s;
+}
+
+#phone-menu .pm-colors button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, .2);
+    box-shadow: inset 0 0 0 2px #fff;
+}

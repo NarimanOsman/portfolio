@@ -1,544 +1,564 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% translate "Portfolio Projects - Nariman Osman" %}{% endblock %}
-
 {% block nav_tone %}dark{% endblock %}
 {% block main_offset %}0{% endblock %}
-{% block content %}
+
+{% block extra_css %}
 <style>
-/* Project card — improved color, sizing and responsive behavior */
-.project-card {
-    width: 300px;
-    min-width: 260px;
-    height: 420px;
-    min-height: 380px;
-    border-radius: 30px;
-    background: linear-gradient(180deg, #ffffff 0%, #f3f6f8 100%);
-    box-shadow: 0 12px 30px rgba(2,6,23,0.08), 0 6px 12px rgba(2,6,23,0.04);
-    border: 1px solid rgba(2,6,23,0.04);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Larger card on wide screens for improved presence */
-@media (min-width: 1200px) {
-    .project-card {
-        width: 340px;
-        height: 460px;
-        min-width: 300px;
-        min-height: 400px;
+    .pj-hero-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
     }
-}
 
-/* Medium screens */
-@media (min-width: 768px) and (max-width: 1199px) {
-    .project-card {
-        width: 320px;
-        height: 430px;
+    .pj-count {
+        display: flex;
+        align-items: baseline;
+        gap: .6rem;
+        padding: 1rem 1.4rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .05);
+        border: 1px solid rgba(255, 255, 255, .1);
     }
-}
 
-/* Mobile: full-width, shorter cards and slightly reduced radius */
-@media (max-width: 767px) {
-    .project-card {
-        width: 100%;
-        min-width: auto;
-        height: auto;
-        min-height: 260px;
-        border-radius: 20px;
-        background: linear-gradient(180deg, #ffffff 0%, #f7fbfc 100%);
+    .pj-count b {
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1;
+        direction: ltr;
+        unicode-bidi: isolate;
     }
-    .project-card .aspect-video { height: 160px !important; }
-}
 
-/* Media area baseline — tuned to the card sizes above */
-.project-card .aspect-video { height: 180px; object-fit: cover; position: relative; }
-.project-card-media {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-.project-card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-.project-card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(2, 6, 23, 0.06) 0%, rgba(2, 6, 23, 0.36) 100%);
-}
-
-/* Improve contrast for the card inner content when background is light */
-.project-card h3 { color: #0b2336; }
-.project-card p, .project-card .px-3 { color: #374151; }
-.project-card .card-body {
-    padding: 1.15rem 1.15rem 1.2rem;
-}
-.project-card .card-stack {
-    gap: 0.45rem;
-    margin-bottom: 1rem;
-}
-.project-card .card-actions {
-    display: flex;
-    gap: 0.75rem;
-    align-items: stretch;
-}
-.project-card .primary-action {
-    flex: 1;
-    min-height: 52px;
-    border-radius: 16px;
-}
-.project-card .secondary-action {
-    width: 52px;
-    min-width: 52px;
-    min-height: 52px;
-    border-radius: 16px;
-    padding: 0;
-}
-
-/* Filter controls */
-.project-filter-btn {
-    border-radius: 9999px;
-    padding: 0.65rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: #dbe7f0;
-    background: linear-gradient(180deg, rgba(15, 76, 122, 0.22) 0%, rgba(11, 31, 77, 0.18) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
-    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
-}
-.project-filter-btn:hover {
-    transform: translateY(-1px);
-    border-color: rgba(94, 234, 212, 0.38);
-    color: #ffffff;
-}
-.project-filter-btn.is-active {
-    color: #ffffff;
-    background: linear-gradient(90deg, #0b1f4d 0%, #0f4c7a 52%, #0f766e 100%);
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
-}
-.project-search-shell {
-    position: relative;
-    width: 100%;
-    max-width: 720px;
-}
-.project-search-input {
-    width: 100%;
-    border-radius: 9999px;
-    padding: 0.95rem 1.2rem 0.95rem 3rem;
-    background: rgba(8, 15, 34, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    color: #e2e8f0;
-    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.14);
-    outline: none;
-    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-}
-.project-search-input::placeholder {
-    color: rgba(226, 232, 240, 0.55);
-}
-.project-search-input:focus {
-    border-color: rgba(56, 189, 248, 0.45);
-    box-shadow: 0 12px 28px rgba(14, 116, 144, 0.18);
-    background: rgba(8, 15, 34, 0.92);
-}
-.project-search-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: rgba(148, 163, 184, 0.8);
-    pointer-events: none;
-}
-
-/* Full-screen cover hero */
-.projects-hero {
-    min-height: 100vh;
-    height: 100vh;
-    padding-top: calc(var(--site-header-height) + var(--nav-gap));
-    position: relative;
-    overflow: hidden;
-    background: #0b1220;
-}
-.projects-hero-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.projects-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(90deg, rgba(2, 6, 23, 0.76) 0%, rgba(2, 6, 23, 0.56) 42%, rgba(2, 6, 23, 0.30) 72%, rgba(2, 6, 23, 0.16) 100%),
-        linear-gradient(180deg, rgba(2, 6, 23, 0.10) 0%, rgba(2, 6, 23, 0.22) 100%);
-}
-.projects-hero-content {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    align-items: center;
-}
-@media (max-width: 767px) {
-    .projects-hero {
-        min-height: 100svh;
-        height: 100svh;
-        padding-top: calc(var(--site-header-height) + var(--nav-gap));
+    .pj-count small {
+        font-weight: 600;
+        color: rgba(255, 255, 255, .6);
     }
-    .projects-hero-image {
-        object-fit: cover;
-        object-position: center center;
-        background: #0b1220;
-    }
-    .projects-hero-overlay {
-        background:
-            linear-gradient(180deg, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0.50) 46%, rgba(2, 6, 23, 0.26) 100%),
-            linear-gradient(90deg, rgba(2, 6, 23, 0.26) 0%, rgba(2, 6, 23, 0.38) 100%);
-    }
-    .projects-hero-content {
+
+    /* toolbar */
+    .pj-toolbar {
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
-        padding-bottom: 0;
+        justify-content: space-between;
+        gap: 1rem 1.5rem;
+        margin-bottom: 2.75rem;
     }
-    .projects-hero-content .max-w-3xl {
-        padding-top: 0;
-        padding-bottom: 0;
-        margin-inline: auto;
+
+    /* grid & cards */
+    .pj-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
+    }
+
+    .pj-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .pj-card[hidden] {
+        display: none;
+    }
+
+    .pj-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--ui-navy);
+    }
+
+    .pj-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .8s var(--ui-ease);
+    }
+
+    .pj-card:hover .pj-media img {
+        transform: scale(1.06);
+    }
+
+    .pj-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 45%, rgb(var(--t-navy) / .55));
+    }
+
+    .pj-cat {
+        position: absolute;
+        z-index: 1;
+        top: 1rem;
+        inset-inline-start: 1rem;
+        padding: .32rem .75rem;
+        border-radius: 999px;
+        font-size: .75rem;
+        font-weight: 700;
+        color: #0f172a;
+        background: rgba(255, 255, 255, .92);
+    }
+
+    .pj-num {
+        position: absolute;
+        z-index: 1;
+        bottom: .9rem;
+        inset-inline-end: 1.1rem;
+        font-size: .85rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, .85);
+    }
+
+    .pj-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1.6rem;
+    }
+
+    .pj-body h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -.01em;
+    }
+
+    .pj-body p {
+        margin-top: .7rem;
+        font-size: .93rem;
+        line-height: 1.7;
+        color: var(--ui-muted);
+    }
+
+    .pj-body .ui-chips {
+        margin-top: 1.2rem;
+    }
+
+    .pj-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto;
+        padding-top: 1.4rem;
+    }
+
+    .pj-body .ui-chips + .pj-foot {
+        margin-top: 1.4rem;
+        border-top: 1px solid var(--ui-border);
+    }
+
+    .pj-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-weight: 700;
+        font-size: .95rem;
+        color: var(--ui-green);
+        transition: gap .25s;
+    }
+
+    html.dark .pj-link {
+        color: var(--ui-green-soft);
+    }
+
+    .pj-link:hover {
+        gap: .7rem;
+    }
+
+    .pj-link .material-symbols-outlined {
+        font-size: 19px;
+    }
+
+    [dir="rtl"] .pj-link .material-symbols-outlined {
+        transform: scaleX(-1);
+    }
+
+    .pj-info {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: var(--ui-muted);
+        background: var(--ui-bg-alt);
+        border: 1px solid var(--ui-border);
+        cursor: pointer;
+        transition: color .25s, border-color .25s, background .25s;
+    }
+
+    .pj-info:hover {
+        color: rgb(var(--t-on));
+        background: var(--ui-green);
+        border-color: var(--ui-green);
+    }
+
+    .pj-empty {
+        display: none;
         text-align: center;
+        padding: 4rem 1rem;
+        color: var(--ui-muted);
     }
-}
+
+    .pj-empty.is-shown {
+        display: block;
+    }
+
+    .pj-empty .material-symbols-outlined {
+        font-size: 44px;
+        color: var(--ui-subtle);
+    }
+
+    .pj-empty p {
+        margin: .75rem 0 1.25rem;
+        font-weight: 600;
+    }
+
+    /* FAQ */
+    .pj-faq {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: start;
+    }
+
+    .pj-faq .ui-hero-actions {
+        margin-top: 2rem;
+    }
+
+    .pj-q+.pj-q {
+        margin-top: 1rem;
+    }
+
+    .pj-q {
+        overflow: hidden;
+    }
+
+    .pj-q button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: 100%;
+        padding: 1.3rem 1.5rem;
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.02rem;
+        text-align: start;
+        color: var(--ui-text);
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .pj-q button .material-symbols-outlined {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: var(--ui-green);
+        background: var(--ui-tint);
+        transition: transform .4s var(--ui-ease), background .3s, color .3s;
+    }
+
+    .pj-q.is-open button .material-symbols-outlined {
+        transform: rotate(45deg);
+        background: var(--ui-green);
+        color: rgb(var(--t-on));
+    }
+
+    .pj-a {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .45s var(--ui-ease);
+    }
+
+    .pj-q.is-open .pj-a {
+        grid-template-rows: 1fr;
+    }
+
+    .pj-a > div {
+        overflow: hidden;
+    }
+
+    .pj-a p {
+        padding: 0 1.5rem 1.4rem;
+        line-height: 1.75;
+        color: var(--ui-muted);
+    }
+
+    .pj-q.is-open {
+        border-color: color-mix(in srgb, var(--ui-green) 35%, var(--ui-border));
+    }
+
+    /* modal */
+    .pj-modal-cat {
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ui-green);
+    }
+
+    html.dark .pj-modal-cat {
+        color: var(--ui-green-soft);
+    }
+
+    #project-modal-title {
+        margin-top: .4rem;
+        padding-inline-end: 2.5rem;
+        font-size: 1.6rem;
+        font-weight: 800;
+        letter-spacing: -.01em;
+    }
+
+    #project-modal-description {
+        margin-top: 1rem;
+        line-height: 1.75;
+        color: var(--ui-muted);
+    }
+
+    .pj-modal-h {
+        margin: 1.6rem 0 .75rem;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ui-subtle);
+    }
+
+    [dir="rtl"] .pj-modal-h,
+    [dir="rtl"] .pj-modal-cat {
+        letter-spacing: 0;
+        font-size: .9rem;
+    }
+
+    #project-modal-highlights li {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .35rem 0;
+        color: var(--ui-text);
+        font-weight: 600;
+    }
+
+    #project-modal-highlights .material-symbols-outlined {
+        font-size: 20px;
+        color: var(--ui-green);
+    }
+
+    .pj-modal-actions {
+        margin-top: 1.9rem;
+    }
+
+    @media (max-width: 1023px) {
+        .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pj-faq { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+        .pj-grid { grid-template-columns: 1fr; }
+        .pj-toolbar .ui-search { max-width: none; }
+        .pj-toolbar .ui-pill-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .25rem; width: 100%; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+        [dir="rtl"] .pj-toolbar .ui-pill-group { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
+        .pj-toolbar .ui-pill { flex-shrink: 0; }
+    }
 </style>
-<section class="projects-hero w-full">
-    <img class="projects-hero-image" src="/static/images/2.png" alt="{% translate 'Featured projects cover image' %}">
-    <div class="projects-hero-overlay"></div>
-    <div class="projects-hero-content w-full max-w-[1280px] mx-auto px-3 md:px-6">
-        <div class="max-w-3xl pt-14 md:pt-0 pb-10 md:pb-0">
-            <p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-sky-100 backdrop-blur-md mb-5">
-                {% translate "Portfolio" %}
-            </p>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.98] mb-4 max-w-2xl text-balance text-sky-300">
-                {% translate "Featured Projects" %}
-            </h1>
-            <p class="max-w-2xl text-lg md:text-2xl leading-relaxed text-sky-200">
-                {% translate "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts." %}
-            </p>
+{% endblock %}
+
+{% block content %}
+<div class="ui-page">
+
+    <!-- Hero -->
+    <section class="ui-hero">
+        <div class="ui-container pj-hero-row">
+            <div>
+                <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "Portfolio" %}</div>
+                <h1 class="ui-rise" style="--i:1">{% translate "Featured Projects" %}</h1>
+                <p class="ui-lead ui-rise" style="--i:2">{% translate "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts." %}</p>
+            </div>
+            <div class="pj-count ui-rise" style="--i:3">
+                <b data-count="5">5</b><small>{% translate "Projects" %}</small>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="flex-grow w-full max-w-[1280px] mx-auto px-3 md:px-6 py-10 md:py-12">
-    <div class="mb-5 md:mb-6 flex justify-center">
-        <label class="project-search-shell" for="project-search">
-            <span class="project-search-icon material-symbols-outlined text-[20px]">search</span>
-            <input id="project-search" class="project-search-input text-sm md:text-base" type="search" placeholder="{% translate 'Search projects by name, description, or stack' %}" autocomplete="off">
-        </label>
-    </div>
-    <div class="flex flex-wrap gap-3 mb-8 justify-start md:justify-center">
-        <button type="button" class="project-filter-btn is-active" data-project-filter="all" aria-pressed="true">{% translate "All" %}</button>
-        <button type="button" class="project-filter-btn" data-project-filter="web" aria-pressed="false">{% translate "Web" %}</button>
-        <button type="button" class="project-filter-btn" data-project-filter="utility" aria-pressed="false">{% translate "Utility" %}</button>
-        <button type="button" class="project-filter-btn" data-project-filter="agritech" aria-pressed="false">{% translate "AgriTech" %}</button>
-        <button type="button" class="project-filter-btn" data-project-filter="healthcare" aria-pressed="false">{% translate "Healthcare" %}</button>
-        <button type="button" class="project-filter-btn" data-project-filter="education" aria-pressed="false">{% translate "Education" %}</button>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-24 xl:gap-60 justify-items-center">
-        <!-- YouTube Clone Card -->
-        <article
-            class="project-card group flex flex-col rounded-2xl bg-surface-dark/40 backdrop-blur-md border border-white/5 overflow-hidden transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] hover:-translate-y-2"
-            data-project="youtube" data-category="web">
-            <div class="aspect-video w-full overflow-hidden relative">
-                <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/youtube.jpg" alt="{% translate 'YouTube Clone project screenshot' %}">
-                    <div class="project-card-overlay"></div>
-                </div>
-                <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">01</div>
-                <div class="absolute bottom-4 left-4 z-10">
-                    {% blocktranslate trimmed %}<span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30 rounded">YouTube
-                        Clone</span>{% endblocktranslate %}
+    <!-- Projects -->
+    <section class="ui-section">
+        <div class="ui-container">
+            <div class="pj-toolbar" data-reveal>
+                <label class="ui-search" for="project-search">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    <input id="project-search" type="search" placeholder="{% translate 'Search projects by name, description, or stack' %}" autocomplete="off">
+                </label>
+                <div class="ui-pill-group" role="group">
+                    <button type="button" class="ui-pill is-active" data-project-filter="all" aria-pressed="true">{% translate "All" %}</button>
+                    <button type="button" class="ui-pill" data-project-filter="web" aria-pressed="false">{% translate "Web" %}</button>
+                    <button type="button" class="ui-pill" data-project-filter="utility" aria-pressed="false">{% translate "Utility" %}</button>
+                    <button type="button" class="ui-pill" data-project-filter="agritech" aria-pressed="false">{% translate "AgriTech" %}</button>
+                    <button type="button" class="ui-pill" data-project-filter="healthcare" aria-pressed="false">{% translate "Healthcare" %}</button>
+                    <button type="button" class="ui-pill" data-project-filter="education" aria-pressed="false">{% translate "Education" %}</button>
                 </div>
             </div>
-            <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">{% translate "YouTube Clone Project" %}</h3>
-                <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    {% translate "A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience." %}
-                </p>
-                <div class="card-stack flex flex-wrap">
-                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Django</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">JavaScript</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">APIs</span>{% endblocktranslate %}
-                </div>
-                <div class="mt-auto">
-                    <div class="card-actions">
-                        <a class="primary-action w-full flex items-center justify-center gap-2 bg-primary text-white text-sm font-bold hover:bg-primary-hover transition-all shadow-lg shadow-primary/20 group-hover:shadow-primary/40"
-                            href="https://nariman-movie-recommendation.onrender.com" target="_blank">
-                            <span>{% translate "View Project" %}</span>
-                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                        </a>
-                        <button type="button" data-project-open="youtube" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-primary/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open YouTube project details' %}">
-                            <span class="material-symbols-outlined text-[18px]">share</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </article>
 
-        <!-- Currency Converter Card -->
-        <article
-            class="project-card group flex flex-col rounded-2xl bg-surface-dark/40 backdrop-blur-md border border-white/5 overflow-hidden transition-all duration-500 hover:border-emerald-400/40 hover:shadow-[0_0_30px_rgba(52,211,153,0.15)] hover:-translate-y-2"
-            data-project="currency" data-category="utility">
-            <div class="aspect-video w-full overflow-hidden relative">
-                <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/currency.jpg" alt="{% translate 'Currency Converter project screenshot' %}">
-                    <div class="project-card-overlay"></div>
-                </div>
-                <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">02</div>
-                <div class="absolute bottom-4 left-4 z-10">
-                    {% blocktranslate trimmed %}<span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-400 border border-emerald-400/30 rounded">Utility
-                        App</span>{% endblocktranslate %}
-                </div>
-            </div>
-            <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">{% translate "Currency Converter" %}</h3>
-                <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    {% translate "A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface." %}
-                </p>
-                <div class="card-stack flex flex-wrap">
-                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">APIs</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">UI</span>{% endblocktranslate %}
-                </div>
-                <div class="mt-auto">
-                    <div class="card-actions">
-                        <a class="primary-action w-full flex items-center justify-center gap-2 bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20 group-hover:shadow-emerald-500/40"
-                            href="https://narimanosman-currency-convertor.onrender.com" target="_blank">
-                            <span>{% translate "View Project" %}</span>
-                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                        </a>
-                        <button type="button" data-project-open="currency" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-emerald-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Currency Converter project details' %}">
-                            <span class="material-symbols-outlined text-[18px]">share</span>
-                        </button>
+            <div class="pj-grid" id="pj-grid">
+                <article class="ui-card is-hover pj-card" data-project="youtube" data-category="web" data-reveal style="--d:0">
+                    <div class="pj-media">
+                        <img src="{% static 'images/youtube.jpg' %}" alt="{% translate 'YouTube Clone project screenshot' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "Web" %}</span>
+                        <span class="pj-num">01</span>
                     </div>
-                </div>
-            </div>
-        </article>
+                    <div class="pj-body">
+                        <h3>{% translate "YouTube Clone Project" %}</h3>
+                        <p>{% translate "A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">Django</span><span class="ui-chip">JavaScript</span><span class="ui-chip">{% translate "APIs" %}</span></div>
+                        <div class="pj-foot">
+                            <a class="pj-link" href="https://nariman-movie-recommendation.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <button type="button" class="pj-info" data-project-open="youtube" aria-label="{% translate 'Open YouTube project details' %}"><span class="material-symbols-outlined" aria-hidden="true">info</span></button>
+                        </div>
+                    </div>
+                </article>
 
-        <!-- Climate Forecast Card -->
-        <article
-            class="project-card group flex flex-col rounded-2xl bg-surface-dark/40 backdrop-blur-md border border-white/5 overflow-hidden transition-all duration-500 hover:border-sky-400/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.15)] hover:-translate-y-2"
-            data-project="climate" data-category="agritech">
-            <div class="aspect-video w-full overflow-hidden relative">
-                <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/climate.avif" alt="{% translate 'Climate and crop advisor project screenshot' %}">
-                    <div class="project-card-overlay"></div>
-                </div>
-                <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">03</div>
-                <div class="absolute bottom-4 left-4 z-10">
-                    {% blocktranslate trimmed %}<span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-sky-400/20 text-sky-400 border border-sky-400/30 rounded">AgriTech</span>{% endblocktranslate %}
-                </div>
-            </div>
-            <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-sky-400 transition-colors">{% translate "Climate & Crop Advisor" %}</h3>
-                <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    {% translate "An intelligent agricultural tool that analyzes soil contents (pH, Nitrogen, etc.) to recommend the most suitable crops, optimizing yield." %}
-                </p>
-                <div class="card-stack flex flex-wrap">
-                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Machine Learning</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Data Analysis</span>{% endblocktranslate %}
-                </div>
-                <div class="mt-auto">
-                    <div class="card-actions">
-                        <a class="primary-action w-full flex items-center justify-center gap-2 bg-sky-500 text-white text-sm font-bold hover:bg-sky-600 transition-all shadow-lg shadow-sky-500/20 group-hover:shadow-sky-500/40"
-                            href="https://climate-forecast.onrender.com" target="_blank">
-                            <span>{% translate "View Project" %}</span>
-                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                        </a>
-                        <button type="button" data-project-open="climate" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-sky-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Climate & Crop Advisor project details' %}">
-                            <span class="material-symbols-outlined text-[18px]">share</span>
-                        </button>
+                <article class="ui-card is-hover pj-card" data-project="currency" data-category="utility" data-reveal style="--d:1">
+                    <div class="pj-media">
+                        <img src="{% static 'images/currency.jpg' %}" alt="{% translate 'Currency Converter project screenshot' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "Utility" %}</span>
+                        <span class="pj-num">02</span>
                     </div>
-                </div>
-            </div>
-        </article>
+                    <div class="pj-body">
+                        <h3>{% translate "Currency Converter" %}</h3>
+                        <p>{% translate "A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">Python</span><span class="ui-chip">{% translate "APIs" %}</span><span class="ui-chip">{% translate "UI" %}</span></div>
+                        <div class="pj-foot">
+                            <a class="pj-link" href="https://narimanosman-currency-convertor.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <button type="button" class="pj-info" data-project-open="currency" aria-label="{% translate 'Open Currency Converter project details' %}"><span class="material-symbols-outlined" aria-hidden="true">info</span></button>
+                        </div>
+                    </div>
+                </article>
 
-        <!-- South Sudan Hospital Card -->
-        <article
-            class="project-card group flex flex-col rounded-2xl bg-surface-dark/40 backdrop-blur-md border border-white/5 overflow-hidden transition-all duration-500 hover:border-rose-400/40 hover:shadow-[0_0_30px_rgba(251,113,133,0.15)] hover:-translate-y-2"
-            data-project="hospital" data-category="healthcare">
-            <div class="aspect-video w-full overflow-hidden relative">
-                <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/hospital.jpg" alt="{% translate 'Hospital management project screenshot' %}">
-                    <div class="project-card-overlay"></div>
-                </div>
-                <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">04</div>
-                <div class="absolute bottom-4 left-4 z-10">
-                    {% blocktranslate trimmed %}<span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-rose-400/20 text-rose-400 border border-rose-400/30 rounded">Healthcare</span>{% endblocktranslate %}
-                </div>
-            </div>
-            <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">{% translate "Hospital Management" %}</h3>
-                <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    {% translate "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management. (Backend in progress)" %}
-                </p>
-                <div class="card-stack flex flex-wrap">
-                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Django</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Healthcare</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Records</span>{% endblocktranslate %}
-                </div>
-                <div class="mt-auto">
-                    <div class="card-actions">
-                        <a class="primary-action w-full flex items-center justify-center gap-2 bg-rose-500 text-white text-sm font-bold hover:bg-rose-600 transition-all shadow-lg shadow-rose-500/20 group-hover:shadow-rose-500/40"
-                           href="https://wau-teaching-hospital.onrender.com" target="_blank">
-                            <span>{% translate "View Project" %}</span>
-                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                        </a>
-                        <button type="button" data-project-open="hospital" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-rose-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Hospital Management project details' %}">
-                            <span class="material-symbols-outlined text-[18px]">share</span>
-                        </button>
+                <article class="ui-card is-hover pj-card" data-project="climate" data-category="agritech" data-reveal style="--d:2">
+                    <div class="pj-media">
+                        <img src="{% static 'images/climate.avif' %}" alt="{% translate 'Climate and crop advisor project screenshot' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "AgriTech" %}</span>
+                        <span class="pj-num">03</span>
                     </div>
-                </div>
-            </div>
-        </article>
+                    <div class="pj-body">
+                        <h3>{% translate "Climate & Crop Advisor" %}</h3>
+                        <p>{% translate "An intelligent agricultural tool that analyzes soil contents (pH, Nitrogen, etc.) to recommend the most suitable crops, optimizing yield." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">{% translate "Machine Learning" %}</span><span class="ui-chip">Python</span><span class="ui-chip">{% translate "Data Analysis" %}</span></div>
+                        <div class="pj-foot">
+                            <a class="pj-link" href="https://climate-forecast.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <button type="button" class="pj-info" data-project-open="climate" aria-label="{% translate 'Open Climate & Crop Advisor project details' %}"><span class="material-symbols-outlined" aria-hidden="true">info</span></button>
+                        </div>
+                    </div>
+                </article>
 
-        <!-- Academic Dashboard Card -->
-        <article
-            class="project-card group flex flex-col rounded-2xl bg-surface-dark/40 backdrop-blur-md border border-white/5 overflow-hidden transition-all duration-500 hover:border-purple-400/40 hover:shadow-[0_0_30px_rgba(192,132,252,0.15)] hover:-translate-y-2"
-            data-project="dashboard" data-category="education">
-            <div class="aspect-video w-full overflow-hidden relative">
-                <div class="project-card-media">
-                    <img class="project-card-image" src="/static/images/study.avif" alt="{% translate 'Academic dashboard project screenshot' %}">
-                    <div class="project-card-overlay"></div>
-                </div>
-                <div class="absolute top-4 right-4 z-10 text-[1.7rem] font-black text-white/15 tracking-tight">05</div>
-                <div class="absolute bottom-4 left-4 z-10">
-                    {% blocktranslate trimmed %}<span
-                        class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-purple-400/20 text-purple-400 border border-purple-400/30 rounded">EdTech</span>{% endblocktranslate %}
-                </div>
-            </div>
-            <div class="card-body flex flex-1 flex-col">
-                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">{% translate "Academic Performance Dashboard" %}</h3>
-                <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                    {% translate "A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics." %}
-                </p>
-                <div class="card-stack flex flex-wrap">
-                    {% blocktranslate trimmed %}<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Analytics</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Python</span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">Dashboard</span>{% endblocktranslate %}
-                </div>
-                <div class="mt-auto">
-                    <div class="card-actions">
-                        <a class="primary-action w-full flex items-center justify-center gap-2 bg-purple-500 text-white text-sm font-bold hover:bg-purple-600 transition-all shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40"
-                            href="https://nariman-academic-performance-dashboard.onrender.com" target="_blank">
-                            <span>{% translate "View Project" %}</span>
-                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                        </a>
-                        <button type="button" data-project-open="dashboard" class="secondary-action flex items-center justify-center gap-2 bg-white/5 text-white text-sm font-bold border border-white/10 hover:border-purple-400/40 hover:bg-white/10 transition-all" aria-label="{% translate 'Open Academic Performance Dashboard project details' %}">
-                            <span class="material-symbols-outlined text-[18px]">share</span>
-                        </button>
+                <article class="ui-card is-hover pj-card" data-project="hospital" data-category="healthcare" data-reveal style="--d:0">
+                    <div class="pj-media">
+                        <img src="{% static 'images/hospital.jpg' %}" alt="{% translate 'Hospital management project screenshot' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "Healthcare" %}</span>
+                        <span class="pj-num">04</span>
                     </div>
-                </div>
-            </div>
-        </article>
-    </div>
+                    <div class="pj-body">
+                        <h3>{% translate "Hospital Management" %}</h3>
+                        <p>{% translate "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management. (Backend in progress)" %}</p>
+                        <div class="ui-chips"><span class="ui-chip">Django</span><span class="ui-chip">{% translate "Healthcare" %}</span><span class="ui-chip">{% translate "Records" %}</span></div>
+                        <div class="pj-foot">
+                            <a class="pj-link" href="https://wau-teaching-hospital.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <button type="button" class="pj-info" data-project-open="hospital" aria-label="{% translate 'Open Hospital Management project details' %}"><span class="material-symbols-outlined" aria-hidden="true">info</span></button>
+                        </div>
+                    </div>
+                </article>
 
-    <section class="mt-16 md:mt-20">
-        <div class="rounded-3xl border border-white/10 bg-gradient-to-r from-[#081427] via-[#0b1f4d] to-[#0f766e] px-6 py-8 md:px-10 md:py-10 shadow-2xl shadow-black/20">
-            <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-sky-200/80 mb-3">{% translate "Questions & answers" %}</p>
-                    <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight text-white mb-4">{% translate "A quick FAQ before we build something together." %}</h2>
-                    <p class="max-w-2xl text-sm md:text-base leading-relaxed text-sky-100/80 mb-6">
-                        {% translate "Here are a few common questions about the kind of work I do. If your idea is different, contact me and I’ll help shape it." %}
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <a href="{% url 'contact' %}" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-sky-100">
-                            {% translate "Contact Me" %}
-                        </a>
-                        <a href="#project-search" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
-                            {% translate "Search Projects" %}
-                        </a>
+                <article class="ui-card is-hover pj-card" data-project="dashboard" data-category="education" data-reveal style="--d:1">
+                    <div class="pj-media">
+                        <img src="{% static 'images/study.avif' %}" alt="{% translate 'Academic dashboard project screenshot' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "Education" %}</span>
+                        <span class="pj-num">05</span>
                     </div>
+                    <div class="pj-body">
+                        <h3>{% translate "Academic Performance Dashboard" %}</h3>
+                        <p>{% translate "A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">{% translate "Analytics" %}</span><span class="ui-chip">Python</span><span class="ui-chip">{% translate "Dashboard" %}</span></div>
+                        <div class="pj-foot">
+                            <a class="pj-link" href="https://nariman-academic-performance-dashboard.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <button type="button" class="pj-info" data-project-open="dashboard" aria-label="{% translate 'Open Academic Performance Dashboard project details' %}"><span class="material-symbols-outlined" aria-hidden="true">info</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="pj-empty" id="pj-empty" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">search_off</span>
+                <p>{% translate "No projects match your search." %}</p>
+                <button type="button" class="ui-btn ui-btn-outline" id="pj-reset">{% translate "Clear filters" %}</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="ui-section alt">
+        <div class="ui-container pj-faq">
+            <div data-reveal>
+                <div class="ui-eyebrow">{% translate "Questions & answers" %}</div>
+                <h2 class="ui-h2">{% translate "A quick FAQ before we build something together." %}</h2>
+                <p class="ui-lead">{% translate "Here are a few common questions about the kind of work I do. If your idea is different, contact me and I’ll help shape it." %}</p>
+                <div class="ui-hero-actions">
+                    <a href="{% url 'contact' %}" class="ui-btn ui-btn-primary">{% translate "Contact Me" %}
+                        <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
+                    <a href="#project-search" class="ui-btn ui-btn-outline">{% translate "Search Projects" %}</a>
                 </div>
-                <div class="space-y-4">
-                    <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
-                        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
-                            <span>{% translate "What kind of projects do you build?" %}</span>
-                            <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
-                        </summary>
-                        <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
-                            {% translate "I build practical websites, dashboards, data tools, and application prototypes with clean UI and useful functionality." %}
-                        </p>
-                    </details>
-                    <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
-                        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
-                            <span>{% translate "Can you make a custom design?" %}</span>
-                            <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
-                        </summary>
-                        <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
-                            {% translate "Yes. I can adapt the layout, colors, and content so the page matches your brand or portfolio style." %}
-                        </p>
-                    </details>
-                    <details class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 group">
-                        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-semibold">
-                            <span>{% translate "How do we get started?" %}</span>
-                            <span class="material-symbols-outlined text-[20px] text-sky-200 transition-transform group-open:rotate-180">expand_more</span>
-                        </summary>
-                        <p class="mt-3 text-sm leading-relaxed text-sky-100/80">
-                            {% translate "Send me your idea, the goal, and any examples you like. From there, I can help shape the structure and next steps." %}
-                        </p>
-                    </details>
+            </div>
+            <div>
+                <div class="ui-card pj-q is-open" data-reveal style="--d:1">
+                    <button type="button" aria-expanded="true"><span>{% translate "What kind of projects do you build?" %}</span><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+                    <div class="pj-a"><div><p>{% translate "I build practical websites, dashboards, data tools, and application prototypes with clean UI and useful functionality." %}</p></div></div>
+                </div>
+                <div class="ui-card pj-q" data-reveal style="--d:2">
+                    <button type="button" aria-expanded="false"><span>{% translate "Can you make a custom design?" %}</span><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+                    <div class="pj-a"><div><p>{% translate "Yes. I can adapt the layout, colors, and content so the page matches your brand or portfolio style." %}</p></div></div>
+                </div>
+                <div class="ui-card pj-q" data-reveal style="--d:3">
+                    <button type="button" aria-expanded="false"><span>{% translate "How do we get started?" %}</span><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+                    <div class="pj-a"><div><p>{% translate "Send me your idea, the goal, and any examples you like. From there, I can help shape the structure and next steps." %}</p></div></div>
                 </div>
             </div>
         </div>
     </section>
 </div>
-<div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-4 py-8 bg-slate-950/80 backdrop-blur-sm">
-    <div class="w-full max-w-2xl rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 overflow-hidden">
-        <div class="flex items-start justify-between gap-4 p-6 md:p-8 border-b border-white/10">
-            <div>
-                <p id="project-modal-category" class="text-xs font-bold uppercase tracking-[0.2em] text-text-secondary mb-2"></p>
-                <h2 id="project-modal-title" class="text-2xl md:text-3xl font-extrabold text-white leading-tight"></h2>
-            </div>
-            <button type="button" id="project-modal-close" class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10">{% translate "Close" %}</button>
-        </div>
-        <div class="p-6 md:p-8 space-y-6">
-            <p id="project-modal-description" class="text-text-secondary leading-relaxed"></p>
-            <div>
-                <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70 mb-3">{% translate "Tech Stack" %}</h3>
-                <div id="project-modal-stack" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div>
-                <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70 mb-3">{% translate "Highlights" %}</h3>
-                <ul id="project-modal-highlights" class="space-y-3 text-sm text-text-secondary"></ul>
-            </div>
+
+<!-- Project details -->
+<div class="ui-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true">
+    <div class="ui-modal-box">
+        <button type="button" class="ui-modal-close" data-modal-close aria-label="{% translate 'Close' %}">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+        <p class="pj-modal-cat" id="project-modal-category"></p>
+        <h2 id="project-modal-title"></h2>
+        <p id="project-modal-description"></p>
+        <h3 class="pj-modal-h">{% translate "Tech Stack" %}</h3>
+        <div class="ui-chips" id="project-modal-stack"></div>
+        <h3 class="pj-modal-h">{% translate "Highlights" %}</h3>
+        <ul id="project-modal-highlights"></ul>
+        <div class="pj-modal-actions">
+            <a class="ui-btn ui-btn-primary" id="project-modal-link" href="#" target="_blank" rel="noopener">{% translate "View Project" %}
+                <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
         </div>
     </div>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const cards = Array.from(document.querySelectorAll('.pj-card'));
     const filterButtons = Array.from(document.querySelectorAll('[data-project-filter]'));
     const searchInput = document.getElementById('project-search');
+    const empty = document.getElementById('pj-empty');
     const modal = document.getElementById('project-modal');
-    const modalTitle = document.getElementById('project-modal-title');
-    const modalCategory = document.getElementById('project-modal-category');
-    const modalDescription = document.getElementById('project-modal-description');
-    const modalStack = document.getElementById('project-modal-stack');
-    const modalHighlights = document.getElementById('project-modal-highlights');
-    const modalClose = document.getElementById('project-modal-close');
     let activeFilter = 'all';
     let searchQuery = '';
 
@@ -546,6 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         youtube: {
             title: "{% translate "YouTube Clone Project" as tr %}{{ tr|escapejs }}",
             category: "{% translate "Web" as tr %}{{ tr|escapejs }}",
+            url: 'https://nariman-movie-recommendation.onrender.com',
             description: "{% translate "A high-performance video streaming platform clone featuring real-time search, category filtering, and a seamless video playback experience." as tr %}{{ tr|escapejs }}",
             stack: ["{% translate "Django" as tr %}{{ tr|escapejs }}", "{% translate "JavaScript" as tr %}{{ tr|escapejs }}", "{% translate "APIs" as tr %}{{ tr|escapejs }}"],
             highlights: ["{% translate "Real-time search and filtering" as tr %}{{ tr|escapejs }}", "{% translate "Responsive video browsing interface" as tr %}{{ tr|escapejs }}", "{% translate "Clean playback-focused layout" as tr %}{{ tr|escapejs }}"]
@@ -553,6 +574,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currency: {
             title: "{% translate "Currency Converter" as tr %}{{ tr|escapejs }}",
             category: "{% translate "Utility" as tr %}{{ tr|escapejs }}",
+            url: 'https://narimanosman-currency-convertor.onrender.com',
             description: "{% translate "A real-time financial utility providing instant currency conversions with live exchange rate data and a clean, intuitive user interface." as tr %}{{ tr|escapejs }}",
             stack: ["{% translate "Python" as tr %}{{ tr|escapejs }}", "{% translate "APIs" as tr %}{{ tr|escapejs }}", "{% translate "UI" as tr %}{{ tr|escapejs }}"],
             highlights: ["{% translate "Live exchange rate handling" as tr %}{{ tr|escapejs }}", "{% translate "Fast conversion workflow" as tr %}{{ tr|escapejs }}", "{% translate "Simple and practical user interface" as tr %}{{ tr|escapejs }}"]
@@ -560,6 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
         climate: {
             title: "{% translate "Climate & Crop Advisor" as tr %}{{ tr|escapejs }}",
             category: "{% translate "AgriTech" as tr %}{{ tr|escapejs }}",
+            url: 'https://climate-forecast.onrender.com',
             description: "{% translate "An intelligent agricultural tool that analyzes soil contents such as pH and nitrogen to recommend the most suitable crops, helping optimize yield." as tr %}{{ tr|escapejs }}",
             stack: ["{% translate "Machine Learning" as tr %}{{ tr|escapejs }}", "{% translate "Python" as tr %}{{ tr|escapejs }}", "{% translate "Data Analysis" as tr %}{{ tr|escapejs }}"],
             highlights: ["{% translate "Soil-based crop recommendations" as tr %}{{ tr|escapejs }}", "{% translate "Agriculture-focused decision support" as tr %}{{ tr|escapejs }}", "{% translate "Data-driven yield optimization" as tr %}{{ tr|escapejs }}"]
@@ -567,6 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hospital: {
             title: "{% translate "Hospital Management" as tr %}{{ tr|escapejs }}",
             category: "{% translate "Healthcare" as tr %}{{ tr|escapejs }}",
+            url: 'https://wau-teaching-hospital.onrender.com',
             description: "{% translate "A specialized healthcare solution for medical facilities in South Sudan, focusing on patient records and facility management." as tr %}{{ tr|escapejs }}",
             stack: ["{% translate "Django" as tr %}{{ tr|escapejs }}", "{% translate "Healthcare" as tr %}{{ tr|escapejs }}", "{% translate "Records" as tr %}{{ tr|escapejs }}"],
             highlights: ["{% translate "Patient record management" as tr %}{{ tr|escapejs }}", "{% translate "Facility workflow support" as tr %}{{ tr|escapejs }}", "{% translate "Backend-first healthcare tooling" as tr %}{{ tr|escapejs }}"]
@@ -574,72 +598,75 @@ document.addEventListener('DOMContentLoaded', () => {
         dashboard: {
             title: "{% translate "Academic Performance Dashboard" as tr %}{{ tr|escapejs }}",
             category: "{% translate "Education" as tr %}{{ tr|escapejs }}",
+            url: 'https://nariman-academic-performance-dashboard.onrender.com',
             description: "{% translate "A data-driven dashboard for educational monitoring, tracking student progress and identifying performance trends through study-time analytics." as tr %}{{ tr|escapejs }}",
             stack: ["{% translate "Analytics" as tr %}{{ tr|escapejs }}", "{% translate "Python" as tr %}{{ tr|escapejs }}", "{% translate "Dashboard" as tr %}{{ tr|escapejs }}"],
             highlights: ["{% translate "Student performance tracking" as tr %}{{ tr|escapejs }}", "{% translate "Study-time analytics" as tr %}{{ tr|escapejs }}", "{% translate "Education monitoring insights" as tr %}{{ tr|escapejs }}"]
         }
     };
 
-    function applyProjectFilters() {
+    function applyFilters() {
+        let shown = 0;
         cards.forEach(card => {
-            const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
-            const matchesSearch = !searchQuery || card.textContent.toLowerCase().includes(searchQuery);
-            card.style.display = matchesFilter && matchesSearch ? 'flex' : 'none';
+            const ok = (activeFilter === 'all' || card.dataset.category === activeFilter)
+                && (!searchQuery || card.textContent.toLowerCase().includes(searchQuery));
+            const wasHidden = card.hidden;
+            card.hidden = !ok;
+            if (ok) {
+                if (wasHidden) {
+                    card.animate([{ opacity: 0, transform: 'translateY(16px) scale(.98)' }, { opacity: 1, transform: 'none' }],
+                        { duration: 500, delay: shown * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+                }
+                shown++;
+            }
         });
+        empty.classList.toggle('is-shown', shown === 0);
     }
 
-    function setActiveFilter(filter) {
+    function setFilter(filter) {
         activeFilter = filter;
-        filterButtons.forEach(button => {
-            const isActive = button.dataset.projectFilter === filter;
-            button.setAttribute('aria-pressed', String(isActive));
-            button.classList.toggle('is-active', isActive);
+        filterButtons.forEach(b => {
+            const on = b.dataset.projectFilter === filter;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
         });
-        applyProjectFilters();
+        applyFilters();
     }
 
-    function openProjectModal(projectKey) {
-        const project = projects[projectKey];
-        if (!project || !modal) return;
+    filterButtons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.projectFilter)));
+    searchInput.addEventListener('input', e => { searchQuery = e.target.value.trim().toLowerCase(); applyFilters(); });
+    document.getElementById('pj-reset').addEventListener('click', () => { searchInput.value = ''; searchQuery = ''; setFilter('all'); });
 
-        modalTitle.textContent = project.title;
-        modalCategory.textContent = project.category;
-        modalDescription.textContent = project.description;
-        modalStack.innerHTML = project.stack.map(item => `<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-white/80 border border-white/10">${item}</span>`).join('');
-        modalHighlights.innerHTML = project.highlights.map(item => `<li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-primary shrink-0"></span><span>${item}</span></li>`).join('');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    }
-
-    function closeProjectModal() {
-        if (!modal) return;
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-    }
-
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => setActiveFilter(button.dataset.projectFilter || 'all'));
+    document.querySelectorAll('[data-project-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const p = projects[btn.dataset.projectOpen];
+            if (!p) return;
+            document.getElementById('project-modal-title').textContent = p.title;
+            document.getElementById('project-modal-category').textContent = p.category;
+            document.getElementById('project-modal-description').textContent = p.description;
+            document.getElementById('project-modal-link').href = p.url;
+            const stack = document.getElementById('project-modal-stack');
+            stack.innerHTML = '';
+            p.stack.forEach(s => { const c = document.createElement('span'); c.className = 'ui-chip'; c.textContent = s; stack.appendChild(c); });
+            const list = document.getElementById('project-modal-highlights');
+            list.innerHTML = '';
+            p.highlights.forEach(h => {
+                const li = document.createElement('li');
+                li.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>';
+                li.appendChild(document.createTextNode(h));
+                list.appendChild(li);
+            });
+            window.UI.openModal(modal);
+        });
     });
 
-    searchInput?.addEventListener('input', event => {
-        searchQuery = event.target.value.trim().toLowerCase();
-        applyProjectFilters();
-    });
-
-    document.querySelectorAll('[data-project-open]').forEach(button => {
-        button.addEventListener('click', () => openProjectModal(button.dataset.projectOpen));
-    });
-
-    modalClose?.addEventListener('click', closeProjectModal);
-    modal?.addEventListener('click', event => {
-        if (event.target === modal) closeProjectModal();
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') closeProjectModal();
-    });
-
-    setActiveFilter('all');
+    // FAQ accordion (one open at a time)
+    const qs = Array.from(document.querySelectorAll('.pj-q'));
+    qs.forEach(q => q.querySelector('button').addEventListener('click', () => {
+        const open = !q.classList.contains('is-open');
+        qs.forEach(o => { o.classList.remove('is-open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+        if (open) { q.classList.add('is-open'); q.querySelector('button').setAttribute('aria-expanded', 'true'); }
+    }));
 });
 </script>
 {% endblock %}

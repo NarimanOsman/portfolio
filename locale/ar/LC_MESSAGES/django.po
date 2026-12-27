@@ -1002,6 +1002,66 @@ msgstr "عرض مهارات أقل"
 msgid "Go to card"
 msgstr "الانتقال إلى البطاقة"
 
+msgid "Certificates"
+msgstr "شهادات"
+
+msgid "Languages spoken"
+msgstr "لغات أتحدثها"
+
+msgid "Select any card to see how I apply the skill."
+msgstr "اختر أي بطاقة لترى كيف أطبّق هذه المهارة."
+
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+msgid "Experience"
+msgstr "الخبرة"
+
+msgid "Toolbox"
+msgstr "الأدوات"
+
+msgid "Tools I work with"
+msgstr "الأدوات التي أعمل بها"
+
+msgid "Languages"
+msgstr "لغات البرمجة"
+
+msgid "Data & Machine Learning"
+msgstr "البيانات وتعلّم الآلة"
+
+msgid "Statistics"
+msgstr "الإحصاء"
+
+msgid "Web Development"
+msgstr "تطوير الويب"
+
+msgid "Databases & Cloud"
+msgstr "قواعد البيانات والسحابة"
+
+msgid "Credentials"
+msgstr "الاعتمادات"
+
+msgid "Dec 12, 2023"
+msgstr "12 ديسمبر 2023"
+
+msgid "%(n)s min read"
+msgstr "%(n)s دقائق للقراءة"
+
+msgid "No posts match your search."
+msgstr "لا توجد مقالات تطابق بحثك."
+
+msgid "Contact"
+msgstr "التواصل"
+
+msgid "Choose how you'd like to reach me"
+msgstr "اختر الطريقة التي تناسبك للتواصل معي"
+
+msgid "No projects match your search."
+msgstr "لا توجد مشاريع تطابق بحثك."
+
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
 msgid "Search"
 msgstr "بحث"
 
@@ -1034,3 +1094,18 @@ msgstr "قائمة الهاتف"
 
 msgid "Phone navigation"
 msgstr "التنقل على الهاتف"
+
+msgid "Choose a colour theme"
+msgstr "اختر لون الموقع"
+
+msgid "Bright emerald"
+msgstr "زمردي زاهٍ"
+
+msgid "Ocean blue"
+msgstr "أزرق المحيط"
+
+msgid "Sunshine gold"
+msgstr "ذهبي مشرق"
+
+msgid "Royal violet"
+msgstr "بنفسجي ملكي"

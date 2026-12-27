@@ -45,7 +45,7 @@ window.PORTFOLIO_METRICS = [
         position: relative;
         min-height: 100vh;
         min-height: 100svh;
-        background: #0f1c2e;
+        background: rgb(var(--t-navy));
         overflow: hidden;
         isolation: isolate;
         display: flex;
@@ -68,7 +68,17 @@ window.PORTFOLIO_METRICS = [
         object-fit: cover;
         object-position: 60% 22%;
         display: block;
-        animation: hd-zoom 1.8s cubic-bezier(.22, 1, .36, 1) both;
+        opacity: 0;
+        transform: translateY(18%) scale(1.04);
+        transition: transform 1.3s cubic-bezier(.22, 1, .36, 1), opacity 1s ease;
+    }
+
+    /* reset instantly while off screen, so the slide always plays in full */
+    .hd:not(.photo-in) .hd-photo img { transition: none; }
+
+    .hd.photo-in .hd-photo img {
+        opacity: 1;
+        transform: none;
     }
 
     /* fade the photo into the navy behind the text, and into the next section */
@@ -77,16 +87,16 @@ window.PORTFOLIO_METRICS = [
         position: absolute;
         inset: -1px;
         background:
-            linear-gradient(to right, #0f1c2e 0%, rgba(15, 28, 46, .92) 14%, rgba(15, 28, 46, .45) 42%, rgba(15, 28, 46, .08) 75%, rgba(15, 28, 46, .15) 100%),
-            linear-gradient(to top, #0f1c2e 0%, rgba(15, 28, 46, .6) 14%, transparent 38%),
-            linear-gradient(to bottom, rgba(15, 28, 46, .55) 0%, transparent 18%);
+            linear-gradient(to right, rgb(var(--t-navy)) 0%, rgb(var(--t-navy) / .92) 14%, rgb(var(--t-navy) / .45) 42%, rgb(var(--t-navy) / .08) 75%, rgb(var(--t-navy) / .15) 100%),
+            linear-gradient(to top, rgb(var(--t-navy)) 0%, rgb(var(--t-navy) / .6) 14%, transparent 38%),
+            linear-gradient(to bottom, rgb(var(--t-navy) / .55) 0%, transparent 18%);
     }
 
     [dir="rtl"] .hd-photo::after {
         background:
-            linear-gradient(to left, #0f1c2e 0%, rgba(15, 28, 46, .92) 14%, rgba(15, 28, 46, .45) 42%, rgba(15, 28, 46, .08) 75%, rgba(15, 28, 46, .15) 100%),
-            linear-gradient(to top, #0f1c2e 0%, rgba(15, 28, 46, .6) 14%, transparent 38%),
-            linear-gradient(to bottom, rgba(15, 28, 46, .55) 0%, transparent 18%);
+            linear-gradient(to left, rgb(var(--t-navy)) 0%, rgb(var(--t-navy) / .92) 14%, rgb(var(--t-navy) / .45) 42%, rgb(var(--t-navy) / .08) 75%, rgb(var(--t-navy) / .15) 100%),
+            linear-gradient(to top, rgb(var(--t-navy)) 0%, rgb(var(--t-navy) / .6) 14%, transparent 38%),
+            linear-gradient(to bottom, rgb(var(--t-navy) / .55) 0%, transparent 18%);
     }
 
     /* soft green glow + dot texture behind the text */
@@ -98,7 +108,7 @@ window.PORTFOLIO_METRICS = [
         inset-inline-start: -10%;
         width: 60%;
         height: 80%;
-        background: radial-gradient(closest-side, rgba(29, 158, 117, .16), transparent);
+        background: radial-gradient(closest-side, rgb(var(--t-acc) / .16), transparent);
         pointer-events: none;
     }
 
@@ -124,7 +134,7 @@ window.PORTFOLIO_METRICS = [
         width: 100%;
         max-width: 1280px;
         margin: 0 auto;
-        padding: calc(var(--site-header-height) + var(--nav-gap)) clamp(1.25rem, 5vw, 4rem) 6rem;
+        padding: calc(var(--site-header-height) + var(--nav-gap) + 3.5rem) clamp(1.25rem, 5vw, 4rem) 6rem;
         display: flex;
         align-items: center;
     }
@@ -141,7 +151,7 @@ window.PORTFOLIO_METRICS = [
         font-weight: 700;
         letter-spacing: .16em;
         text-transform: uppercase;
-        color: #5fd3a8;
+        color: rgb(var(--t-soft));
     }
 
     .hd-eyebrow::before {
@@ -149,7 +159,7 @@ window.PORTFOLIO_METRICS = [
         width: 32px;
         height: 2px;
         border-radius: 2px;
-        background: linear-gradient(90deg, #1D9E75, #35b8ff);
+        background: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-glow)));
     }
 
     [dir="rtl"] .hd-eyebrow {
@@ -168,7 +178,7 @@ window.PORTFOLIO_METRICS = [
 
     .hd-name span {
         display: block;
-        background: linear-gradient(100deg, #ffffff 10%, #8ff0c9 60%, #35b8ff 110%);
+        background: linear-gradient(100deg, #ffffff 10%, rgb(var(--t-pale)) 60%, rgb(var(--t-glow)) 110%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -177,7 +187,7 @@ window.PORTFOLIO_METRICS = [
     .hd-tagline {
         font-size: clamp(1.35rem, 2.4vw, 1.9rem);
         font-weight: 700;
-        color: #5fd3a8;
+        color: rgb(var(--t-soft));
         margin-bottom: 1.25rem;
     }
 
@@ -207,8 +217,8 @@ window.PORTFOLIO_METRICS = [
     }
 
     .hd-chip:hover {
-        border-color: rgba(95, 211, 168, .6);
-        background: rgba(29, 158, 117, .14);
+        border-color: rgb(var(--t-soft) / .6);
+        background: rgb(var(--t-acc) / .14);
         color: #fff;
     }
 
@@ -236,15 +246,15 @@ window.PORTFOLIO_METRICS = [
     }
 
     .hd-btn-primary {
-        background: #1D9E75;
-        color: #fff;
-        box-shadow: 0 10px 28px -10px rgba(29, 158, 117, .8);
+        background: rgb(var(--t-acc));
+        color: rgb(var(--t-on));
+        box-shadow: 0 10px 28px -10px rgb(var(--t-acc) / .8);
     }
 
     .hd-btn-primary:hover {
-        background: #18b583;
+        background: rgb(var(--t-acc-2));
         transform: translateY(-2px);
-        box-shadow: 0 16px 32px -10px rgba(29, 158, 117, .9);
+        box-shadow: 0 16px 32px -10px rgb(var(--t-acc) / .9);
     }
 
     .hd-btn-primary:hover .material-symbols-outlined {
@@ -285,8 +295,8 @@ window.PORTFOLIO_METRICS = [
     }
 
     .hd-link:hover {
-        color: #5fd3a8;
-        border-color: #5fd3a8;
+        color: rgb(var(--t-soft));
+        border-color: rgb(var(--t-soft));
     }
 
     .hd-link .material-symbols-outlined {
@@ -301,7 +311,7 @@ window.PORTFOLIO_METRICS = [
         max-width: 320px;
         padding: 1rem 1.15rem;
         border-radius: 16px;
-        background: rgba(15, 28, 46, .72);
+        background: rgb(var(--t-navy) / .72);
         border: 1px solid rgba(255, 255, 255, .14);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
@@ -331,7 +341,7 @@ window.PORTFOLIO_METRICS = [
         margin-top: .6rem;
         font-size: .8rem;
         font-weight: 600;
-        color: #5fd3a8;
+        color: rgb(var(--t-soft));
     }
 
     .hd-card-loc .material-symbols-outlined {
@@ -342,7 +352,7 @@ window.PORTFOLIO_METRICS = [
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: #34d399;
+        background: rgb(var(--t-dot));
         animation: hd-pulse 2s infinite;
         flex-shrink: 0;
     }
@@ -406,15 +416,11 @@ window.PORTFOLIO_METRICS = [
         to { opacity: 1; transform: none; }
     }
 
-    @keyframes hd-zoom {
-        from { transform: scale(1.08); opacity: .4; }
-        to { transform: scale(1); opacity: 1; }
-    }
 
     @keyframes hd-pulse {
-        0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
-        70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        0% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / .55); }
+        70% { box-shadow: 0 0 0 10px rgb(var(--t-dot) / 0); }
+        100% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / 0); }
     }
 
     @keyframes hd-wheel {
@@ -424,7 +430,8 @@ window.PORTFOLIO_METRICS = [
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .hd-rise, .hd-photo img, .hd-dot, .hd-scroll i::after { animation: none; }
+        .hd-rise, .hd-dot, .hd-scroll i::after { animation: none; }
+        .hd-photo img { opacity: 1; transform: none; transition: none; }
     }
 
     /* tablets & phones: photo on top, text below */
@@ -442,8 +449,8 @@ window.PORTFOLIO_METRICS = [
         .hd-photo::after,
         [dir="rtl"] .hd-photo::after {
             background:
-                linear-gradient(to top, #0f1c2e 0%, rgba(15, 28, 46, .85) 18%, rgba(15, 28, 46, .2) 48%, transparent 70%),
-                linear-gradient(to bottom, rgba(15, 28, 46, .7) 0%, transparent 22%);
+                linear-gradient(to top, rgb(var(--t-navy)) 0%, rgb(var(--t-navy) / .85) 18%, rgb(var(--t-navy) / .2) 48%, transparent 70%),
+                linear-gradient(to bottom, rgb(var(--t-navy) / .7) 0%, transparent 22%);
         }
 
         .hd::after { display: none; }
@@ -472,7 +479,7 @@ window.PORTFOLIO_METRICS = [
     /* ===================== Skills (design A: bento) ===================== */
     .sk {
         position: relative;
-        background: #0f1c2e;
+        background: rgb(var(--t-navy));
         color: #fff;
         padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(4.5rem, 8vw, 6.5rem);
         overflow: hidden;
@@ -485,8 +492,8 @@ window.PORTFOLIO_METRICS = [
         inset: 0;
         z-index: -1;
         background:
-            radial-gradient(600px 420px at 12% 0%, rgba(29, 158, 117, .15), transparent 70%),
-            radial-gradient(640px 420px at 92% 100%, rgba(53, 184, 255, .11), transparent 70%);
+            radial-gradient(600px 420px at 12% 0%, rgb(var(--t-acc) / .15), transparent 70%),
+            radial-gradient(640px 420px at 92% 100%, rgb(var(--t-glow) / .11), transparent 70%);
         pointer-events: none;
     }
 
@@ -512,7 +519,7 @@ window.PORTFOLIO_METRICS = [
         font-weight: 700;
         letter-spacing: .18em;
         text-transform: uppercase;
-        color: #5fd3a8;
+        color: rgb(var(--t-soft));
     }
 
     .sk-eyebrow::before {
@@ -520,7 +527,7 @@ window.PORTFOLIO_METRICS = [
         width: 28px;
         height: 2px;
         border-radius: 2px;
-        background: linear-gradient(90deg, #1D9E75, #35b8ff);
+        background: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-glow)));
         transform-origin: left;
         transform: scaleX(0);
         transition: transform .8s cubic-bezier(.22, 1, .36, 1) .1s;
@@ -568,7 +575,7 @@ window.PORTFOLIO_METRICS = [
         inset-inline: 0;
         bottom: 0;
         height: 3px;
-        background: linear-gradient(90deg, #1D9E75, #35b8ff);
+        background: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-glow)));
         transform: scaleX(var(--p, 0));
         transform-origin: left;
     }
@@ -583,7 +590,7 @@ window.PORTFOLIO_METRICS = [
         font-variant-numeric: tabular-nums;
         direction: ltr;
         unicode-bidi: isolate;
-        background: linear-gradient(100deg, #fff 20%, #8ff0c9 70%, #35b8ff 120%);
+        background: linear-gradient(100deg, #fff 20%, rgb(var(--t-pale)) 70%, rgb(var(--t-glow)) 120%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -675,8 +682,8 @@ window.PORTFOLIO_METRICS = [
     }
 
     .sk-more-btn:hover {
-        background: rgba(29, 158, 117, .16);
-        border-color: #1D9E75;
+        background: rgb(var(--t-acc) / .16);
+        border-color: rgb(var(--t-acc));
         transform: translateY(-2px);
     }
 
@@ -685,8 +692,8 @@ window.PORTFOLIO_METRICS = [
         padding: .1rem .45rem;
         border-radius: 999px;
         font-size: .78rem;
-        background: #1D9E75;
-        color: #fff;
+        background: rgb(var(--t-acc));
+        color: rgb(var(--t-on));
     }
 
     .sk.show-all .sk-more-count { display: none; }
@@ -729,7 +736,7 @@ window.PORTFOLIO_METRICS = [
     .sk-tile:hover .sk-ic {
         transform: rotate(-8deg) scale(1.1);
         background: var(--a);
-        color: #0f1c2e;
+        color: rgb(var(--t-navy));
     }
 
     .sk-tile h4 {
@@ -872,7 +879,7 @@ window.PORTFOLIO_METRICS = [
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #1D9E75;
+        background: rgb(var(--t-acc));
     }
 
     [dir="rtl"] .sk-track { animation-name: sk-scroll-rtl; }
@@ -899,7 +906,7 @@ window.PORTFOLIO_METRICS = [
 
     .sk-dots button.on {
         width: 22px;
-        background: #1D9E75;
+        background: rgb(var(--t-acc));
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1346,6 +1353,27 @@ window.PORTFOLIO_METRICS = [
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // ========================================================
+        // Section 1 — Hero: photo slides up every time the hero scrolls into view
+        // ========================================================
+        (function initHeroPhoto() {
+            const hero = document.querySelector('.hd');
+            if (!hero) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+                hero.classList.add('photo-in');
+                return;
+            }
+            new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.intersectionRatio >= 0.25) {
+                        hero.classList.add('photo-in');
+                    } else if (!entry.isIntersecting) {
+                        hero.classList.remove('photo-in');   // reset once fully off screen
+                    }
+                });
+            }, { threshold: [0, 0.25] }).observe(hero);
+        })();
+
         // ========================================================
         // Section 2 — Skills: reveal, count-up, live chart, mouse glow, phone dots
         // ========================================================

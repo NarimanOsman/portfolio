@@ -19,6 +19,9 @@
             try { t = localStorage.getItem('site-theme'); } catch (e) { }
             if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             if (t === 'dark') document.documentElement.classList.add('dark');
+            // Colour theme picked earlier (only visible in light mode)
+            try { t = localStorage.getItem('site-palette'); } catch (e) { t = null; }
+            document.documentElement.dataset.palette = /^(ocean|gold|violet)$/.test(t) ? t : 'emerald';
         })();
         // Remember the visitor's language: if they chose French/Arabic before and arrive
         // from outside the site on an English page, send them to their language.
@@ -184,6 +187,8 @@
         }
 
     </style>
+    <link rel="stylesheet" href="{% static 'css/themes.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ui.css' %}">
     <link rel="stylesheet" href="{% static 'css/nav.css' %}">
     {% block extra_css %}{% endblock %}
     <meta name="google-site-verification" content="rXP7jO5R5a8kEYXI3aC6EwroWKXJVMgpI8diS5bSJr4" />
@@ -215,6 +220,15 @@
                             <a href="{% lang_url 'en' %}" hreflang="en" lang="en" data-lang="en"{% if LANGUAGE_CODE == 'en' %} aria-current="true"{% endif %}>English<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
                             <a href="{% lang_url 'fr' %}" hreflang="fr" lang="fr" data-lang="fr"{% if LANGUAGE_CODE == 'fr' %} aria-current="true"{% endif %}>Français<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
                             <a href="{% lang_url 'ar' %}" hreflang="ar" lang="ar" data-lang="ar"{% if LANGUAGE_CODE == 'ar' %} aria-current="true"{% endif %}>العربية<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
+                        </div>
+                    </div>
+                    <div class="palette-switch" id="palette-switch">
+                        <button type="button" class="nav-btn" id="palette-btn" aria-expanded="false" aria-controls="palette-menu" aria-label="{% translate 'Choose a colour theme' %}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"></path><path d="M7.5 12.5v.01M9.5 8v.01M14.5 7.5v.01"></path></svg></button>
+                        <div class="lang-menu" id="palette-menu">
+                            <button type="button" data-set-palette="emerald" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>{% translate 'Bright emerald' %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+                            <button type="button" data-set-palette="ocean" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>{% translate 'Ocean blue' %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+                            <button type="button" data-set-palette="gold" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>{% translate 'Sunshine gold' %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+                            <button type="button" data-set-palette="violet" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>{% translate 'Royal violet' %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
                         </div>
                     </div>
                     <button type="button" class="nav-btn" data-theme-toggle aria-pressed="false" aria-label="{% translate 'Switch between light and dark mode' %}"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"></path></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
@@ -255,8 +269,14 @@
                         </nav>
                         <p class="pm-none" hidden>{% translate 'No results' %}</p>
                     </div>
+                    <div class="pm-colors pm-fd" style="--k: 9" role="group" aria-label="{% translate 'Choose a colour theme' %}">
+                        <button type="button" data-set-palette="emerald" aria-pressed="false" aria-label="{% translate 'Bright emerald' %}"><span class="swatch" aria-hidden="true"></span></button>
+                        <button type="button" data-set-palette="ocean" aria-pressed="false" aria-label="{% translate 'Ocean blue' %}"><span class="swatch" aria-hidden="true"></span></button>
+                        <button type="button" data-set-palette="gold" aria-pressed="false" aria-label="{% translate 'Sunshine gold' %}"><span class="swatch" aria-hidden="true"></span></button>
+                        <button type="button" data-set-palette="violet" aria-pressed="false" aria-label="{% translate 'Royal violet' %}"><span class="swatch" aria-hidden="true"></span></button>
+                    </div>
                     <div class="pm-cv">
-                        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="23" cy="23" r="18" stroke="rgba(255,255,255,.14)" stroke-width="3"/><circle class="pm-ring" cx="23" cy="23" r="18" pathLength="1" stroke="#f5c264" stroke-width="3" stroke-dasharray=".76 1" transform="rotate(-90 23 23)"/><path d="M23 15v11M18.5 22l4.5 4.5 4.5-4.5M17 31h12" stroke="#f5c264" stroke-width="2.2"/></svg>
+                        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="23" cy="23" r="18" stroke="rgba(255,255,255,.14)" stroke-width="3"/><circle class="pm-ring" cx="23" cy="23" r="18" pathLength="1" style="stroke: var(--t-cv-line)" stroke-width="3" stroke-dasharray="1 1" transform="rotate(-90 23 23)"/><path d="M23 15v11M18.5 22l4.5 4.5 4.5-4.5M17 31h12" style="stroke: var(--t-cv-line)" stroke-width="2.2"/></svg>
                         <div class="pm-fd" style="--k: 10"><b>{% translate 'My CV' %}</b><small>PDF</small></div>
                         <a class="pm-fd" style="--k: 11" href="{% static 'Nariman_CV.pdf' %}" download>{% translate 'Download' %}</a>
                     </div>
@@ -339,6 +359,7 @@
             });
         </script>
     </div>
+    <script src="{% static 'js/ui.js' %}" defer></script>
 </body>
 
 </html>

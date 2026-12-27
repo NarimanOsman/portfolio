@@ -27,6 +27,7 @@
 
         const links = $('.nav-links a', header);
         const wide = wideScreen.matches;
+        const fly = getComputedStyle(root).getPropertyValue('--t-fly').trim();
         const start = 700, gap = 330;
         if (wide) {
             const menuWidth = links[0].parentElement.offsetWidth;
@@ -46,8 +47,8 @@
                 const time = { duration: 1100, delay: start + i * gap };
                 play(el, frames, time);
                 play(el, [
-                    { backgroundColor: 'rgb(60,82,108)', color: '#fff' },
-                    { backgroundColor: 'rgb(60,82,108)', color: '#fff', offset: 0.45 },
+                    { backgroundColor: fly, color: '#fff' },
+                    { backgroundColor: fly, color: '#fff', offset: 0.45 },
                     { backgroundColor: rest.backgroundColor, color: rest.color }
                 ], Object.assign({ easing: 'ease-in-out' }, time));
             });
@@ -89,15 +90,37 @@
     }));
     syncTheme();
 
-    /* ---------- Language menu (remembers the choice for next visit) ---------- */
-    const langWrap = document.getElementById('lang-switch');
-    const langBtn = document.getElementById('lang-btn');
-    const setLang = (open) => {
-        langWrap.classList.toggle('open', open);
-        langBtn.setAttribute('aria-expanded', String(open));
-    };
-    langBtn.addEventListener('click', () => setLang(!langWrap.classList.contains('open')));
-    document.addEventListener('click', (e) => { if (!langWrap.contains(e.target)) setLang(false); });
+    /* ---------- Colour theme (saved in localStorage, shown in light mode only) ---------- */
+    const paletteButtons = $('[data-set-palette]');
+    const syncPalette = () => paletteButtons.forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.setPalette === root.dataset.palette)));
+    paletteButtons.forEach((b) => b.addEventListener('click', () => {
+        const name = b.dataset.setPalette;
+        const apply = () => {
+            root.dataset.palette = name;
+            syncPalette();
+        };
+        try { localStorage.setItem('site-palette', name); } catch (e) { }
+        // Cross-fade the whole page where the browser can
+        if (document.startViewTransition && !calm()) document.startViewTransition(apply);
+        else apply();
+    }));
+    syncPalette();
+
+    /* ---------- Language and colour popovers ---------- */
+    const popovers = ['lang', 'palette'].map((id) => {
+        const wrap = document.getElementById(id + '-switch');
+        const btn = document.getElementById(id + '-btn');
+        const set = (open) => {
+            wrap.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+        };
+        btn.addEventListener('click', () => set(!wrap.classList.contains('open')));
+        document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) set(false); });
+        return { wrap, btn, set };
+    });
+
+    // Remember the language for the next visit
     $('[data-lang]').forEach((link) => link.addEventListener('click', () => {
         try { localStorage.setItem('site-lang', link.dataset.lang); } catch (e) { }
     }));
@@ -172,7 +195,7 @@
             { transform: 'scale(1.08)', opacity: 1, offset: 0.7 },
             { transform: 'none', opacity: 1 }
         ], { duration: 420, delay: delay + i * 80, easing: 'ease-out', fill: 'backwards' }));
-        one('.pm-ring').animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '.76 1' }],
+        one('.pm-ring').animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }],
             { duration: 1100, delay: delay + 50, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
     }
     const undock = () => rows.concat(tab).forEach((el) => { el.style.transform = ''; });
@@ -203,8 +226,10 @@
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (mode) close();
-        else if (langWrap.classList.contains('open')) { setLang(false); langBtn.focus(); }
+        else popovers.filter((p) => p.wrap.classList.contains('open')).forEach((p) => { p.set(false); p.btn.focus(); });
     });
+    // Rotating the phone or opening the keyboard changes the spacing: keep the tab on its row
+    window.addEventListener('resize', () => { if (mode) placeTab(); });
     wideScreen.addEventListener('change', () => { if (mode) close(false); });
 
     // Slide the tab to the chosen page, then open it

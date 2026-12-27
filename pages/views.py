@@ -12,7 +12,11 @@ def about(request):
     certificates = []
     try:
         if cert_dir.exists():
-            certificates = sorted([f.name for f in cert_dir.iterdir() if f.is_file()])
+            # the CV lives in the same folder but is not a certificate
+            certificates = sorted(
+                f.name for f in cert_dir.iterdir()
+                if f.is_file() and f.suffix.lower() == '.pdf' and 'cv' not in f.stem.lower()
+            )
     except Exception:
         certificates = []
 

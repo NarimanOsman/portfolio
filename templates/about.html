@@ -1,902 +1,854 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% translate "About - Nariman Osman" %}{% endblock %}
+{% block nav_tone %}dark{% endblock %}
+{% block main_offset %}0{% endblock %}
 
 {% block extra_css %}
-</style>
 <style>
-:root {
-  --bg-deep-navy: #0f1623;
-  --card-bg: #0f1623; /* Background of the removed card container */
-}
+    /* ---------- hero ---------- */
+    .ab-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: center;
+    }
 
-/* Hero section full width with glassy effect */
-.layout-container {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-}
+    .ab-hero .ui-lead span {
+        color: rgb(var(--t-pale));
+        font-weight: 700;
+    }
 
-.layout-container > div:first-child {
-  width: 100%;
-  max-width: 100%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.18) 100%),
-              linear-gradient(180deg, rgba(0,0,0,0.04) 0%, transparent 100%),
-              #e8f5f0; /* Soft Mint base color */
-  background-attachment: fixed, fixed, fixed;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-}
+    .ab-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem 1.75rem;
+        margin-top: 1.75rem;
+        color: rgba(255, 255, 255, .72);
+        font-weight: 600;
+        font-size: .95rem;
+    }
 
-/* Skill grid container */
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  padding: 28px 12px;
-}
+    .ab-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+    }
 
-@media (min-width: 1024px) {
-  .skills-container-wrapper {
-    max-width: 1760px !important;
-  }
-}
+    .ab-meta .material-symbols-outlined {
+        font-size: 20px;
+        color: var(--ui-green-soft);
+    }
 
-@media (max-width: 1024px) {
-  .skill-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    padding: 14px;
-  }
-}
+    .ab-portrait {
+        position: relative;
+        justify-self: center;
+        width: min(100%, 380px);
+        aspect-ratio: 4 / 5;
+    }
 
-@media (max-width: 640px) {
-  .skills-container-wrapper {
-    padding-left: 1% !important;
-    padding-right: 1% !important;
-  }
-  .skills-container-wrapper > div:first-child {
-    padding-left: 4% !important;
-    padding-right: 4% !important;
-  }
-  .skill-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px 0px;
-  }
-}
+    .ab-portrait::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--ui-green);
+        border-radius: 28px;
+        transform: translate(20px, 20px);
+        transition: transform .6s var(--ui-ease);
+    }
 
-.skill-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%), 
-              linear-gradient(180deg, var(--accent-color-glow) 0%, transparent 100%), 
-              var(--card-bg);
-  background-attachment: fixed, fixed, fixed;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 18px;
-  position: relative;
-  overflow: hidden;
-  padding: 32px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 250px;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(15, 22, 35, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.4s ease, border-color 0.4s ease;
-}
+    [dir="rtl"] .ab-portrait::before {
+        transform: translate(-20px, 20px);
+    }
 
-.skill-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
-  pointer-events: none;
-  z-index: 1;
-}
+    .ab-portrait:hover::before {
+        transform: translate(10px, 10px);
+    }
 
-.skill-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--accent-color);
-  background: #161f30;
-  box-shadow: 0 20px 40px -10px rgba(15, 22, 35, 0.3), 0 10px 20px -5px var(--accent-color-glow);
-}
+    [dir="rtl"] .ab-portrait:hover::before {
+        transform: translate(-10px, 10px);
+    }
 
-/* Accent colors & glows */
-.skill-card[data-accent="blue"]   { --accent-color: #3b82f6; --accent-color-glow: rgba(59, 130, 246, 0.25); }
-.skill-card[data-accent="purple"] { --accent-color: #a855f7; --accent-color-glow: rgba(168, 85, 247, 0.25); }
-.skill-card[data-accent="orange"] { --accent-color: #fb923c; --accent-color-glow: rgba(251, 146, 60, 0.25); }
-.skill-card[data-accent="teal"]   { --accent-color: #14b8a6; --accent-color-glow: rgba(20, 184, 166, 0.25); }
-.skill-card[data-accent="red"]    { --accent-color: #ef4444; --accent-color-glow: rgba(239, 68, 68, 0.25); }
-.skill-card[data-accent="cyan"]   { --accent-color: #06b6d4; --accent-color-glow: rgba(6, 182, 212, 0.25); }
-.skill-card[data-accent="green"]  { --accent-color: #10b981; --accent-color-glow: rgba(16, 185, 129, 0.25); }
-.skill-card[data-accent="pink"]   { --accent-color: #ec4899; --accent-color-glow: rgba(236, 72, 153, 0.25); }
+    .ab-portrait img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        border-radius: 28px;
+        background: #fff;
+        box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .7);
+    }
 
-.icon-wrapper {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-  z-index: 2;
-}
+    .ab-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2.5rem;
+        margin-top: 2.75rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+    }
 
-.skill-card:hover .icon-wrapper {
-  transform: scale(1.05);
-}
+    .ab-stats b {
+        display: block;
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1;
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
 
-.glow-blob {
-  position: absolute;
-  width: 45px;
-  height: 45px;
-  background-color: var(--accent-color);
-  filter: blur(18px);
-  opacity: 0.35;
-  border-radius: 50%;
-  z-index: -1;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease;
-}
+    .ab-stats small {
+        display: block;
+        margin-top: .4rem;
+        font-size: .85rem;
+        color: rgba(255, 255, 255, .58);
+        font-weight: 600;
+    }
 
-.skill-card:hover .glow-blob {
-  transform: scale(1.3);
-  opacity: 0.55;
-}
+    /* ---------- education ---------- */
+    .ab-edu {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        overflow: hidden;
+    }
 
-.icon-wrapper i, .icon-wrapper .material-symbols-outlined {
-  font-size: 26px;
-  color: var(--accent-color);
-  transition: filter 0.4s ease;
-}
+    .ab-edu-img {
+        position: relative;
+        min-height: 360px;
+        background: var(--ui-navy) center / cover no-repeat;
+    }
 
-.skill-card:hover .icon-wrapper i, .skill-card:hover .icon-wrapper .material-symbols-outlined {
-  filter: drop-shadow(0 0 8px var(--accent-color));
-}
+    .ab-edu-img span {
+        position: absolute;
+        inset-inline-start: 1.25rem;
+        bottom: 1.25rem;
+        padding: .4rem .8rem;
+        border-radius: 999px;
+        font-size: .8rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, .92);
+        color: #0f172a;
+    }
 
-.accent-bar {
-  height: 4px;
-  width: 100%;
-  background: var(--accent-color);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  transition: box-shadow 0.4s ease;
-}
+    .ab-edu-body {
+        padding: clamp(2rem, 5vw, 3.5rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
 
-.skill-card:hover .accent-bar {
-  box-shadow: 0 -2px 12px var(--accent-color);
-}
+    .ab-edu-body h3 {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -.01em;
+        margin-top: .9rem;
+    }
 
-.skill-title {
-  color: #ffffff;
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  transition: color 0.3s ease;
-  z-index: 2;
-}
+    .ab-edu-uni {
+        margin-top: .35rem;
+        font-weight: 700;
+        color: var(--ui-green);
+    }
 
-.skill-tag {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  z-index: 2;
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
-}
+    html.dark .ab-edu-uni {
+        color: var(--ui-green-soft);
+    }
 
-.skill-card:hover .skill-tag {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: rgba(255, 255, 255, 0.95);
-}
+    .ab-edu-body p.text {
+        margin-top: 1rem;
+        color: var(--ui-muted);
+        line-height: 1.7;
+    }
 
-.overlay {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 42%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%), rgba(12, 18, 34, 0.58);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 0 0 18px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 20px 20px;
-  opacity: 1;
-  pointer-events: none;
-  transform: translateY(100%);
-  transition: transform 0.35s ease;
-  z-index: 3;
-}
+    .ab-edu-meta {
+        display: grid;
+        gap: .7rem;
+        margin-top: 1.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--ui-border);
+        color: var(--ui-muted);
+        font-weight: 600;
+        font-size: .95rem;
+    }
 
-.skill-card:hover .overlay {
-  transform: translateY(0);
-}
+    .ab-edu-meta span {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+    }
 
-.overlay-content {
-  transform: translateY(14px);
-  opacity: 0;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease;
-}
+    .ab-edu-meta .material-symbols-outlined {
+        font-size: 20px;
+        color: var(--ui-green);
+    }
 
-.skill-card:hover .overlay-content {
-  transform: translateY(0);
-  opacity: 1;
-}
+    /* ---------- skills ---------- */
+    .ab-skills {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
 
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
+    .ab-skill {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 1.6rem;
+        width: 100%;
+        text-align: start;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+    }
 
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+    .ab-skill h3 {
+        margin-top: 1.2rem;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--ui-text);
+    }
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
+    .ab-skill .tag {
+        margin-top: .3rem;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--ui-subtle);
+    }
 
-.hero-image-container {
-  animation: slideInRight 1s ease-out forwards;
-}
+    [dir="rtl"] .ab-skill .tag {
+        letter-spacing: 0;
+        font-size: .82rem;
+    }
 
-/* Smoky gradient overlay for experience cards - desktop only */
-.experience-card-image::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 35%, rgba(255, 255, 255, 0.3) 70%, transparent 100%);
-  pointer-events: none;
-  display: none;
-  z-index: 1;
-}
+    .ab-skill p {
+        margin-top: .8rem;
+        font-size: .9rem;
+        line-height: 1.65;
+        color: var(--ui-muted);
+    }
 
-@media (min-width: 768px) {
-  .experience-card-image::after {
-    display: block;
-  }
-}
+    .ab-skill .more {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        margin-top: auto;
+        padding-top: 1.1rem;
+        font-size: .85rem;
+        font-weight: 700;
+        color: var(--ui-green);
+        opacity: .85;
+        transition: gap .25s, opacity .25s;
+    }
+
+    html.dark .ab-skill .more {
+        color: var(--ui-green-soft);
+    }
+
+    .ab-skill:hover .more {
+        gap: .55rem;
+        opacity: 1;
+    }
+
+    .ab-skill .more .material-symbols-outlined {
+        font-size: 18px;
+    }
+
+    [dir="rtl"] .ab-skill .more .material-symbols-outlined {
+        transform: scaleX(-1);
+    }
+
+    /* ---------- experience timeline ---------- */
+    .ab-timeline {
+        position: relative;
+        max-width: 860px;
+        margin: 0 auto;
+        padding-inline-start: 2.5rem;
+    }
+
+    .ab-timeline::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 11px;
+        top: .5rem;
+        bottom: .5rem;
+        width: 2px;
+        background: linear-gradient(180deg, var(--ui-green), color-mix(in srgb, var(--ui-green) 10%, transparent));
+        transform-origin: top;
+        transform: scaleY(0);
+        transition: transform 1.6s var(--ui-ease);
+    }
+
+    .ab-timeline.is-revealed::before {
+        transform: scaleY(1);
+    }
+
+    .ab-step {
+        position: relative;
+        padding: 1.75rem 1.9rem;
+    }
+
+    .ab-step+.ab-step {
+        margin-top: 1.5rem;
+    }
+
+    .ab-step::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: calc(-2.5rem + 4px);
+        top: 2rem;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--ui-bg-alt);
+        border: 3px solid var(--ui-green);
+        box-shadow: 0 0 0 5px var(--ui-tint);
+    }
+
+    .ab-step-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: .5rem 1rem;
+    }
+
+    .ab-step h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
+
+    .ab-step .when {
+        font-size: .8rem;
+        font-weight: 700;
+        padding: .25rem .65rem;
+        border-radius: 999px;
+        color: var(--ui-green);
+        background: var(--ui-tint);
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    html.dark .ab-step .when {
+        color: var(--ui-green-soft);
+    }
+
+    .ab-step .org {
+        margin-top: .3rem;
+        font-weight: 700;
+        font-size: .92rem;
+        color: var(--ui-subtle);
+    }
+
+    .ab-step p.text {
+        margin-top: .85rem;
+        line-height: 1.7;
+        color: var(--ui-muted);
+    }
+
+    /* ---------- toolbox ---------- */
+    .ab-tools {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .ab-tools .ui-card {
+        padding: 1.6rem;
+    }
+
+    .ab-tools h3 {
+        margin: 1.1rem 0 1rem;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .ab-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .55rem;
+        margin-top: 2.25rem;
+        color: var(--ui-muted);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .ab-note .material-symbols-outlined {
+        color: var(--ui-green);
+    }
+
+    /* ---------- certificates ---------- */
+    .ab-certs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .ab-cert {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem 1.4rem;
+    }
+
+    .ab-cert h3 {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .ab-cert p {
+        margin-top: .15rem;
+        font-size: .85rem;
+        color: var(--ui-subtle);
+    }
+
+    .ab-cert .go {
+        margin-inline-start: auto;
+        color: var(--ui-subtle);
+        transition: transform .3s var(--ui-ease), color .3s;
+    }
+
+    .ab-cert:hover .go {
+        color: var(--ui-green);
+        transform: translate(3px, -3px);
+    }
+
+    .ab-cert.is-extra {
+        display: none;
+    }
+
+    .ab-certs.show-all .ab-cert.is-extra {
+        display: flex;
+    }
+
+    .ab-more {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .ab-more .material-symbols-outlined {
+        transition: transform .35s var(--ui-ease);
+    }
+
+    .ab-more [aria-expanded="true"] .material-symbols-outlined {
+        transform: rotate(180deg);
+    }
+
+    /* skill modal */
+    .ab-modal-head {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-inline-end: 2.5rem;
+    }
+
+    .ab-modal-head h4 {
+        font-size: 1.35rem;
+        font-weight: 800;
+    }
+
+    .ab-modal-head span.tag {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--ui-subtle);
+    }
+
+    #modal-description {
+        margin-top: 1.35rem;
+        line-height: 1.75;
+        color: var(--ui-muted);
+    }
+
+    .ab-modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-top: 1.75rem;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1023px) {
+        .ab-hero-grid { grid-template-columns: 1fr; }
+        .ab-portrait { order: -1; width: min(78%, 320px); }
+        .ab-skills, .ab-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ab-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ab-edu { grid-template-columns: 1fr; }
+        .ab-edu-img { min-height: 240px; }
+    }
+
+    @media (max-width: 640px) {
+        .ab-skills, .ab-tools, .ab-certs { grid-template-columns: 1fr; }
+        .ab-stats { gap: 1.75rem; }
+        .ab-timeline { padding-inline-start: 2rem; }
+        .ab-step { padding: 1.4rem; }
+        .ab-step::before { inset-inline-start: calc(-2rem + 4px); }
+    }
 </style>
 {% endblock %}
 
-{% block nav_tone %}light{% endblock %}
-{% block main_offset %}0{% endblock %}
 {% block content %}
-<div class="layout-container flex flex-col items-center">
-<div class="w-full w-[98%] max-w-none px-4 pt-[128px] pb-8 md:pt-[160px] md:pb-12 md:px-10 bg-black">
-<div class="flex flex-col-reverse md:flex-row gap-12 items-center md:items-start">
-<div class="flex flex-1 flex-col gap-6">
-<div class="space-y-3">
-<span class="inline-block rounded-full bg-teal-100/70 px-3 py-1 text-xs font-bold text-teal-700 tracking-wide uppercase border border-teal-700/30 shadow-sm">{% translate "About Me" %}</span>
-<h1 class="text-3xl md:text-6xl font-black leading-tight tracking-tight bg-gradient-to-r from-blue-900 via-blue-700 to-sky-400 bg-clip-text text-transparent">
-                                {% translate "Data Scientist & Researcher" %}
-                            </h1>
-</div>
-<p class="text-slate-700 text-base md:text-xl leading-relaxed font-medium">
-              {% blocktranslate trimmed %}Passionate about leveraging data science to solve critical challenges in <span class="text-teal-700 font-bold">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking.{% endblocktranslate %}
-                        </p>
-<div class="flex flex-wrap gap-6 pt-2">
-<div class="flex items-center gap-2 text-slate-600 font-medium text-sm md:text-base">
-<span class="material-symbols-outlined text-teal-700 text-[20px] md:text-[22px]">location_on</span>
-<span>{% translate "Kigali, Rwanda" %}</span>
-</div>
-<div class="flex items-center gap-2 text-slate-600 font-medium text-sm md:text-base">
-<span class="material-symbols-outlined text-teal-700 text-[20px] md:text-[22px]">language</span>
-<span>{% translate "English, Arabic" %}</span>
-</div>
-</div>
-<div class="mt-8">
-  <a href="/static/Nariman_CV.pdf" download class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-teal-600 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-blue-600/40 transition-all no-underline">
-    <span class="material-symbols-outlined text-[20px]">download</span>
-    {% translate "Download My CV" %}
-  </a>
-</div>
-</div>
-<div class="relative w-full md:w-2/5 lg:w-[42%] flex justify-center md:justify-end -mt-10 md:-mt-12 lg:-mt-16 hero-image-container">
-  <div class="relative h-[26rem] w-[26rem] sm:h-[30rem] sm:w-[30rem] lg:h-[34rem] lg:w-[34rem] overflow-hidden shadow-none">
-  <img alt="{% translate 'Professional headshot of a data scientist in a modern office setting' %}" class="h-full w-full object-cover" src="/static/images/update2.png"/>
-  </div>
-</div>
-</div>
-</div>
-<div class="w-full relative flex flex-col items-start md:items-center gap-8 min-h-96 md:min-h-[480px] pt-20 md:pt-12 pb-16 px-4 md:px-12" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.Dk6sEgpvFmVr3YKpyGSDCgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3'); background-size: cover; background-position: center;">
-<!-- overlay for all screen sizes -->
-<div class="absolute inset-0 bg-black/50 md:bg-black/20 z-0"></div>
-<!-- text content with relative positioning -->
-<div class="flex-1 flex flex-col gap-4 relative z-10 p-6 md:p-12 w-full md:text-center md:flex md:flex-col md:items-center">
-<div class="flex items-center gap-3 mb-4">
-<div class="p-2 bg-blue-100/90 rounded-lg shadow-sm">
-<span class="material-symbols-outlined text-blue-700 text-2xl md:text-3xl">school</span>
-</div>
-<h2 class="text-2xl md:text-3xl font-bold leading-tight text-white">{% translate "Education" %}</h2>
-</div>
-<div class="p-4 md:p-6">
-<h3 class="text-xl md:text-2xl font-bold text-white">{% translate "School of Science and Technology" %}</h3>
-<p class="text-blue-200 md:text-blue-100 font-bold text-base md:text-lg mt-1">{% translate "Kigali Independent University (ULK)" %}</p>
-<p class="text-white text-sm md:text-base mt-2">{% translate "I am a Data Scientist and Web Developer, building practical digital solutions from data insights." %}</p>
-</div>
-<div class="space-y-2 p-4 md:p-6">
-<div class="flex items-center gap-2 text-white font-medium text-sm md:text-base">
-<span class="material-symbols-outlined text-[18px] md:text-[20px]">location_on</span>
-<span>{% translate "Gisozi Campus, Kigali, Rwanda" %}</span>
-</div>
-<div class="flex items-center gap-2 text-white font-medium text-sm md:text-base">
-<span class="material-symbols-outlined text-[18px] md:text-[20px]">calendar_month</span>
-<span>{% translate "2023 - 2027 (Bachelor's Degree)" %}</span>
-</div>
-</div>
-</div>
-<!-- label for image -->
-<div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-md shadow-sm backdrop-blur-md">{% translate "ULK Campus" %}</div>
-</div>
-<div class="w-full bg-[#ffffff] py-16 md:py-20 flex justify-center border-t border-slate-200">
-  <div class="w-full w-[98%] max-w-none px-6 md:px-12 skills-container-wrapper">
-    <div class="flex flex-col items-center gap-3 mb-10 relative z-10">
-      <h2 class="text-5xl md:text-6xl font-extrabold leading-tight text-center bg-clip-text text-transparent" style="background: linear-gradient(90deg,#0b1f4d 0%, #0f4c7a 52%, #0f766e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{% translate "Technical & Professional Skills" %}</h2>
-      <p class="text-teal-600 text-xl md:text-2xl text-center max-w-3xl">{% translate "Hover over cards to see application context. Click a card for details." %}</p>
-      <div class="mt-2 w-24 h-1 rounded-full bg-gradient-to-r from-[#0b1f4d] to-[#0f766e]"></div>
-    </div>
-    <div class="skill-grid">
-      <div class="skill-card reveal-on-scroll" data-accent="blue" onclick="handleSkillClick('Communication')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">forum</span>
-        </div>
-        <h3 class="skill-title">{% translate "Communication" %}</h3>
-        <span class="skill-tag">{% translate "Soft Skill" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Clear communication of research findings and technical ideas to academic and professional audiences." %}</p>
-          </div>
-        </div>
-      </div>
+<div class="ui-page">
 
-      <div class="skill-card reveal-on-scroll" data-accent="purple" onclick="handleSkillClick('Programming & Tools')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">code</span>
-        </div>
-        <h3 class="skill-title">{% translate "Programming & Tools" %}</h3>
-        <span class="skill-tag">{% translate "Technical" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Hands-on work with Python, R, SQL, and Git for clean, reproducible development and data pipelines." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-card reveal-on-scroll" data-accent="orange" onclick="handleSkillClick('ML & Statistics')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">psychology</span>
-        </div>
-        <h3 class="skill-title">{% translate "ML & Statistics" %}</h3>
-        <span class="skill-tag">{% translate "Core Science" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Building and interpreting models with statistical thinking to support prediction, clustering, and regression work." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-card reveal-on-scroll" data-accent="teal" onclick="handleSkillClick('Data Visualization')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">bar_chart</span>
-        </div>
-        <h3 class="skill-title">{% translate "Data Visualization" %}</h3>
-        <span class="skill-tag">{% translate "Analytics" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Turning datasets into clear charts and dashboards that communicate insights at a glance." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-card reveal-on-scroll" data-accent="red" onclick="handleSkillClick('Big Data & Cloud')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">cloud</span>
-        </div>
-        <h3 class="skill-title">{% translate "Big Data & Cloud" %}</h3>
-        <span class="skill-tag">{% translate "Infrastructure" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Working with scalable data systems and cloud tools for storage, hosting, and analysis workflows." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-card reveal-on-scroll" data-accent="cyan" onclick="handleSkillClick('Web & Deployment')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">rocket_launch</span>
-        </div>
-        <h3 class="skill-title">{% translate "Web & Deployment" %}</h3>
-        <span class="skill-tag">{% translate "DevOps" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Creating and deploying web apps with Django and Flask for interactive, user-friendly experiences." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-card reveal-on-scroll" data-accent="green" onclick="handleSkillClick('Domain Knowledge')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">menu_book</span>
-        </div>
-        <h3 class="skill-title">{% translate "Domain Knowledge" %}</h3>
-        <span class="skill-tag">{% translate "Context" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Applying healthcare and education context to produce practical solutions that fit real-world needs." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-card reveal-on-scroll" data-accent="pink" onclick="handleSkillClick('Soft & Academic Skills')">
-        <div class="icon-wrapper">
-          <div class="glow-blob"></div>
-          <span class="material-symbols-outlined">history_edu</span>
-        </div>
-        <h3 class="skill-title">{% translate "Soft & Academic Skills" %}</h3>
-        <span class="skill-tag">{% translate "Academic" %}</span>
-        <div class="accent-bar"></div>
-        <div class="overlay">
-          <div class="overlay-content text-center max-w-[82%] mx-auto">
-            <p class="text-white text-sm md:text-[0.95rem] font-medium leading-relaxed">{% translate "Research discipline, collaboration, and structured academic writing with a strong study workflow." %}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Experience/Work Timeline -->
-<div class="w-full bg-white py-16 md:py-20 flex justify-center border-t border-slate-200">
-    <div class="w-full w-[98%] max-w-none px-6 md:px-12">
-      <div class="flex flex-col items-center gap-3 mb-10">
-        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-center bg-clip-text text-transparent" style="background: linear-gradient(90deg,#0b1f4d 0%, #0f4c7a 52%, #0f766e 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{% translate "Professional Experience" %}</h2>
-        <p class="text-teal-600 text-lg md:text-xl text-center max-w-2xl">{% translate "Timeline of roles and key responsibilities" %}</p>
-        <div class="mt-2 w-24 h-1 rounded-full bg-gradient-to-r from-[#0b1f4d] to-[#0f766e]"></div>
-      </div>
-    
-    <div class="space-y-8">
-      <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-shadow">
-        <div class="flex flex-col md:flex-row md:h-[300px] h-full">
-          <div class="experience-card-image relative md:w-[38%] h-56 md:h-full overflow-hidden">
-            <img alt="{% translate 'Data management and analytics' %}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/data.jpg"/>
-            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/90 to-transparent md:inset-y-0 md:bottom-auto md:right-0 md:h-auto md:w-[32%] md:bg-gradient-to-l md:from-white md:via-white/85 md:to-transparent"></div>
-          </div>
-          <div class="relative flex-1 p-6 md:p-8 flex flex-col justify-center bg-gradient-to-r from-white/98 via-white/92 to-white/82">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 gap-2">
-              <h3 class="text-lg md:text-xl font-bold text-slate-900">{% translate "Data Management & Analytics" %}</h3>
-              <span class="text-sm font-semibold text-blue-600">2023 - 2026</span>
+    <!-- Hero -->
+    <section class="ui-hero ab-hero">
+        <div class="ui-container ab-hero-grid">
+            <div>
+                <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "About Me" %}</div>
+                <h1 class="ui-rise" style="--i:1">{% translate "Data Scientist & Researcher" %}</h1>
+                <p class="ui-lead ui-rise" style="--i:2">
+                    {% blocktranslate trimmed %}Passionate about leveraging data science to solve critical challenges in <span class="text-teal-700 font-bold">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking.{% endblocktranslate %}
+                </p>
+                <div class="ab-meta ui-rise" style="--i:3">
+                    <span><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Kigali, Rwanda" %}</span>
+                    <span><span class="material-symbols-outlined" aria-hidden="true">language</span>{% translate "English, Arabic" %}</span>
+                </div>
+                <div class="ui-hero-actions ui-rise" style="--i:4">
+                    <a href="{% static 'Nariman_CV.pdf' %}" download class="ui-btn ui-btn-primary">
+                        <span class="material-symbols-outlined" aria-hidden="true">download</span>{% translate "Download My CV" %}</a>
+                    <a href="{% url 'contact' %}" class="ui-btn ui-btn-ghost">{% translate "Contact Me" %}</a>
+                </div>
+                <div class="ab-stats ui-rise" style="--i:5">
+                    <div><b data-count="{{ certificates|length }}">{{ certificates|length }}</b><small>{% translate "Certificates" %}</small></div>
+                    <div><b data-count="5" data-suffix="+">5+</b><small>{% translate "Projects" %}</small></div>
+                    <div><b data-count="2">2</b><small>{% translate "Languages spoken" %}</small></div>
+                </div>
             </div>
-            <p class="text-slate-600 font-medium mb-3">{% translate "Kigali Independent University" %}</p>
-            <p class="text-slate-600 text-sm leading-relaxed">{% translate "Skilled in managing databases, ensuring data quality, and applying ETL processes. Experienced in data cleaning and data governance to support efficient data analysis and decision-making. Working with real-world healthcare and education datasets and applying data science concepts in practical academic work." %}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-shadow">
-        <div class="flex flex-col md:flex-row md:h-[300px] h-full">
-          <div class="experience-card-image relative md:w-[38%] h-56 md:h-full overflow-hidden">
-            <img alt="{% translate 'Web development and full-stack development' %}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/full.webp"/>
-            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/90 to-transparent md:inset-y-0 md:bottom-auto md:right-0 md:h-auto md:w-[32%] md:bg-gradient-to-l md:from-white md:via-white/85 md:to-transparent"></div>
-          </div>
-          <div class="relative flex-1 p-6 md:p-8 flex flex-col justify-center bg-gradient-to-r from-white/98 via-white/92 to-white/82">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 gap-2">
-              <h3 class="text-lg md:text-xl font-bold text-slate-900">{% translate "Web Developer & Full-Stack Developer" %}</h3>
-              <span class="text-sm font-semibold text-teal-600">2023 - 2026</span>
+            <div class="ab-portrait" data-reveal="zoom">
+                <img src="{% static 'images/update2.png' %}" alt="{% translate 'Professional headshot of a data scientist in a modern office setting' %}">
             </div>
-            <p class="text-slate-600 font-medium mb-3">{% translate "Freelance & Academic Projects" %}</p>
-            <p class="text-slate-600 text-sm leading-relaxed">{% translate "Proficient in building responsive websites with HTML, CSS, and JavaScript, and experienced in backend development with Python and PHP. Skilled in creating optimized, user-friendly web applications for data visualization and academic use cases." %}</p>
-          </div>
         </div>
-      </div>
+    </section>
 
-      <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-shadow">
-        <div class="flex flex-col md:flex-row md:h-[300px] h-full">
-          <div class="experience-card-image relative md:w-[38%] h-56 md:h-full overflow-hidden">
-            <img alt="{% translate 'Computer science and data science student' %}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="/static/images/datascience.jpg"/>
-            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/90 to-transparent md:inset-y-0 md:bottom-auto md:right-0 md:h-auto md:w-[32%] md:bg-gradient-to-l md:from-white md:via-white/85 md:to-transparent"></div>
-          </div>
-          <div class="relative flex-1 p-6 md:p-8 flex flex-col justify-center bg-gradient-to-r from-white/98 via-white/92 to-white/82">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 gap-2">
-              <h3 class="text-lg md:text-xl font-bold text-slate-900">{% translate "Computer Science & Data Science Student" %}</h3>
-              <span class="text-sm font-semibold text-purple-600">2023 - 2026</span>
+    <!-- Education -->
+    <section class="ui-section">
+        <div class="ui-container">
+            <div class="ui-card ab-edu" data-reveal>
+                <div class="ab-edu-img" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.Dk6sEgpvFmVr3YKpyGSDCgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3');">
+                    <span>{% translate "ULK Campus" %}</span>
+                </div>
+                <div class="ab-edu-body">
+                    <div class="ui-eyebrow">{% translate "Education" %}</div>
+                    <h3>{% translate "School of Science and Technology" %}</h3>
+                    <div class="ab-edu-uni">{% translate "Kigali Independent University (ULK)" %}</div>
+                    <p class="text">{% translate "I am a Data Scientist and Web Developer, building practical digital solutions from data insights." %}</p>
+                    <div class="ab-edu-meta">
+                        <span><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Gisozi Campus, Kigali, Rwanda" %}</span>
+                        <span><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>{% translate "2023 - 2027 (Bachelor's Degree)" %}</span>
+                    </div>
+                </div>
             </div>
-            <p class="text-slate-600 font-medium mb-3">{% translate "Kigali Independent University" %}</p>
-            <p class="text-slate-600 text-sm leading-relaxed">{% translate "Motivated fourth-year Computer Science and Data Science student with strong interest in technology, programming, and data analysis. Eager to apply hands-on project experience and collaborative work to grow in the tech field." %}</p>
-          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
+    </section>
 
-<!-- Tech Stack Showcase -->
-<div class="w-full py-16 md:py-20 flex justify-center border-t border-slate-200">
-  <div class="w-full w-[98%] max-w-none px-6 md:px-12">
-    <h2 class="text-3xl font-black leading-tight text-slate-900 tracking-tight mb-4">{% translate "Tech Stack Proficiency" %}</h2>
-    <p class="text-slate-600 text-base md:text-lg mb-12">{% translate "Expertise levels across key technologies" %}</p>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">Python</span>
-          <span class="text-sm font-semibold text-blue-600">90%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full" style="width: 90%"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">R Programming</span>
-          <span class="text-sm font-semibold text-sky-600">65%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-sky-500 to-sky-600 h-3 rounded-full" style="width: 65%"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">SQL</span>
-          <span class="text-sm font-semibold text-teal-600">85%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-teal-500 to-teal-600 h-3 rounded-full" style="width: 85%"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">Django &amp; Flask</span>
-          <span class="text-sm font-semibold text-green-600">80%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full" style="width: 80%"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">ML &amp; Statistics</span>
-          <span class="text-sm font-semibold text-orange-600">75%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-orange-500 to-orange-600 h-3 rounded-full" style="width: 75%"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">MongoDB &amp; Databases</span>
-          <span class="text-sm font-semibold text-rose-600">88%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-rose-500 to-rose-600 h-3 rounded-full" style="width: 88%"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-3">
-          {% blocktranslate trimmed %}<span class="font-bold text-slate-900">AWS &amp; Azure</span>
-          <span class="text-sm font-semibold text-purple-600">60%</span>{% endblocktranslate %}
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-3">
-          <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-3 rounded-full" style="width: 60%"></div>
-        </div>
-      </div>
-    </div>
-    <p class="text-slate-500 text-xs mt-8">{% translate "MongoDB expertise demonstrated through 12 professional certifications" %}</p>
-  </div>
-</div>
-
-<!-- Certifications & Achievements -->
-<div class="w-full bg-white py-16 md:py-20 flex justify-center border-t border-slate-200">
-  <div class="w-full w-[98%] max-w-none px-6 md:px-12">
-    <h2 class="text-3xl font-black leading-tight text-slate-900 tracking-tight mb-4">{% translate "Certifications & Achievements" %}</h2>
-    <p class="text-slate-600 text-base md:text-lg mb-12">{% translate "Professional credentials and recognitions" %}</p>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {% if certificates %}
-        {% for cert in certificates %}
-          <a href="/static/{{ cert }}" target="_blank" class="bg-gradient-to-br from-indigo-50 to-indigo-100/50 border border-slate-200 rounded-xl p-6 md:p-8 hover:shadow-md transition-shadow no-underline group {% if forloop.counter > 8 %}hidden more-cert{% elif forloop.counter > 5 %}hidden md:block more-cert{% endif %}">
-            <div class="flex items-start gap-4 mb-4">
-              <div class="p-3 bg-indigo-600 text-white rounded-lg group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined">verified</span>
-              </div>
-              <div class="flex-1">
-                <h3 class="font-bold text-slate-900 mb-1">{% blocktranslate with number=forloop.counter %}Certificate {{ number }}{% endblocktranslate %}</h3>
-                <p class="text-sm text-slate-700 font-semibold">{% translate "MongoDB University" %}</p>
-              </div>
+    <!-- Skills -->
+    <section class="ui-section alt">
+        <div class="ui-container">
+            <div class="ui-head center" data-reveal>
+                <div class="ui-eyebrow">{% translate "SKILLS" %}</div>
+                <h2 class="ui-h2">{% translate "Technical & Professional Skills" %}</h2>
+                <p class="ui-lead">{% translate "Select any card to see how I apply the skill." %}</p>
             </div>
-            <p class="text-slate-600 text-sm">{% translate "Click to view certificate" %}</p>
-            <p class="text-xs text-slate-500 mt-3">{{ cert }}</p>
-          </a>
-        {% endfor %}
-      {% else %}
-        <p class="text-slate-600">{% translate "No certificates found in the `certificates` folder." %}</p>
-      {% endif %}
-    </div>
-
-    {% if certificates|length > 5 %}
-      <div class="mt-6 flex justify-center">
-        <button id="toggle-certs" aria-expanded="false" class="px-6 py-2 bg-gradient-to-r from-[#0b1f4d] to-[#0f766e] text-white rounded-md shadow hover:opacity-95">{% translate "Show more" %}</button>
-      </div>
-
-      <script>
-        document.addEventListener('DOMContentLoaded', function () {
-          const btn = document.getElementById('toggle-certs');
-          const more = Array.from(document.querySelectorAll('.more-cert'));
-          if (!btn) return;
-          btn.addEventListener('click', function () {
-            const expanded = btn.getAttribute('aria-expanded') === 'true';
-            if (!expanded) {
-              more.forEach(el => el.classList.remove('hidden'));
-              btn.textContent = "{% translate "Show less" as tr %}{{ tr|escapejs }}";
-              btn.setAttribute('aria-expanded', 'true');
-            } else {
-              more.forEach(el => el.classList.add('hidden'));
-              btn.textContent = "{% translate "Show more" as tr %}{{ tr|escapejs }}";
-              btn.setAttribute('aria-expanded', 'false');
-              // scroll back to certificates section for usability
-              btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-          });
-        });
-      </script>
-    {% endif %}
-  </div>
-</div>
-
-<!-- Call-to-Action Section -->
-<div class="w-full py-16 md:py-20 flex justify-center border-t border-slate-200" style="background: linear-gradient(135deg, #0b1f4d 0%, #0f4c7a 52%, #0f766e 100%);">
-  <div class="w-full w-[98%] max-w-none px-6 md:px-12 text-center">
-    <h2 class="text-3xl md:text-4xl font-black leading-tight text-white tracking-tight mb-4">{% translate "Let's Collaborate" %}</h2>
-    <p class="text-blue-100 text-base md:text-lg mb-8 max-w-2xl mx-auto">{% translate "Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you." %}</p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="mailto:narimanrobo8@gmail.com" class="px-8 py-3 md:py-4 bg-white text-blue-900 font-bold rounded-lg border border-white transition-all shadow-lg hover:shadow-xl hover:bg-transparent hover:text-white no-underline">
-        {% translate "Send Me an Email" %}
-      </a>
-      <a href="{% url 'projects' %}" class="px-8 py-3 md:py-4 bg-teal-600 text-white font-bold rounded-lg hover:bg-teal-500 transition-all shadow-lg hover:shadow-xl hover:brightness-110 border border-teal-400 no-underline">
-        {% translate "View My Projects" %}
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- Skills Filter Buttons (added before skills grid) -->
-<!-- Custom Sleek Skill Modal -->
-<div id="skill-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 opacity-0 pointer-events-none transition-all duration-300" style="background: rgba(15, 22, 35, 0.85); backdrop-filter: blur(8px);">
-  <div class="bg-[#161f30] border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl transform scale-95 transition-all duration-300 relative">
-    <div id="modal-accent" class="h-1.5 w-full bg-blue-500"></div>
-    <button onclick="closeSkillModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors bg-transparent border-0 cursor-pointer">
-      <span class="material-symbols-outlined">close</span>
-    </button>
-    <div class="p-8">
-      <div class="flex items-center gap-4 mb-4">
-        <div id="modal-icon-wrapper" class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/5 border border-white/10">
-          <span id="modal-icon" class="material-symbols-outlined text-2xl"></span>
+            <div class="ab-skills">
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Communication" data-reveal style="--d:0">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span>
+                    <h3>{% translate "Communication" %}</h3>
+                    <span class="tag">{% translate "Soft Skill" %}</span>
+                    <p>{% translate "Clear communication of research findings and technical ideas to academic and professional audiences." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Programming & Tools" data-reveal style="--d:1">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">code</span></span>
+                    <h3>{% translate "Programming & Tools" %}</h3>
+                    <span class="tag">{% translate "Technical" %}</span>
+                    <p>{% translate "Hands-on work with Python, R, SQL, and Git for clean, reproducible development and data pipelines." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="ML & Statistics" data-reveal style="--d:2">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">psychology</span></span>
+                    <h3>{% translate "ML & Statistics" %}</h3>
+                    <span class="tag">{% translate "Core Science" %}</span>
+                    <p>{% translate "Building and interpreting models with statistical thinking to support prediction, clustering, and regression work." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Data Visualization" data-reveal style="--d:3">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">bar_chart</span></span>
+                    <h3>{% translate "Data Visualization" %}</h3>
+                    <span class="tag">{% translate "Analytics" %}</span>
+                    <p>{% translate "Turning datasets into clear charts and dashboards that communicate insights at a glance." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Big Data & Cloud" data-reveal style="--d:0">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">cloud</span></span>
+                    <h3>{% translate "Big Data & Cloud" %}</h3>
+                    <span class="tag">{% translate "Infrastructure" %}</span>
+                    <p>{% translate "Working with scalable data systems and cloud tools for storage, hosting, and analysis workflows." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Web & Deployment" data-reveal style="--d:1">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span></span>
+                    <h3>{% translate "Web & Deployment" %}</h3>
+                    <span class="tag">{% translate "DevOps" %}</span>
+                    <p>{% translate "Creating and deploying web apps with Django and Flask for interactive, user-friendly experiences." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Domain Knowledge" data-reveal style="--d:2">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
+                    <h3>{% translate "Domain Knowledge" %}</h3>
+                    <span class="tag">{% translate "Context" %}</span>
+                    <p>{% translate "Applying healthcare and education context to produce practical solutions that fit real-world needs." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+                <button type="button" class="ui-card is-hover ab-skill" data-skill="Soft & Academic Skills" data-reveal style="--d:3">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">history_edu</span></span>
+                    <h3>{% translate "Soft & Academic Skills" %}</h3>
+                    <span class="tag">{% translate "Academic" %}</span>
+                    <p>{% translate "Research discipline, collaboration, and structured academic writing with a strong study workflow." %}</p>
+                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                </button>
+            </div>
         </div>
-        <div>
-          <h4 id="modal-title" class="text-xl font-bold text-white"></h4>
-          <span id="modal-tag" class="inline-block mt-1 text-xs px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-gray-300"></span>
+    </section>
+
+    <!-- Experience -->
+    <section class="ui-section">
+        <div class="ui-container">
+            <div class="ui-head center" data-reveal>
+                <div class="ui-eyebrow">{% translate "Experience" %}</div>
+                <h2 class="ui-h2">{% translate "Professional Experience" %}</h2>
+                <p class="ui-lead">{% translate "Timeline of roles and key responsibilities" %}</p>
+            </div>
+            <div class="ab-timeline" data-reveal>
+                <article class="ui-card is-hover ab-step" data-reveal style="--d:1">
+                    <div class="ab-step-top">
+                        <h3>{% translate "Data Management & Analytics" %}</h3>
+                        <span class="when">2023 - 2026</span>
+                    </div>
+                    <div class="org">{% translate "Kigali Independent University" %}</div>
+                    <p class="text">{% translate "Skilled in managing databases, ensuring data quality, and applying ETL processes. Experienced in data cleaning and data governance to support efficient data analysis and decision-making. Working with real-world healthcare and education datasets and applying data science concepts in practical academic work." %}</p>
+                </article>
+                <article class="ui-card is-hover ab-step" data-reveal style="--d:2">
+                    <div class="ab-step-top">
+                        <h3>{% translate "Web Developer & Full-Stack Developer" %}</h3>
+                        <span class="when">2023 - 2026</span>
+                    </div>
+                    <div class="org">{% translate "Freelance & Academic Projects" %}</div>
+                    <p class="text">{% translate "Proficient in building responsive websites with HTML, CSS, and JavaScript, and experienced in backend development with Python and PHP. Skilled in creating optimized, user-friendly web applications for data visualization and academic use cases." %}</p>
+                </article>
+                <article class="ui-card is-hover ab-step" data-reveal style="--d:3">
+                    <div class="ab-step-top">
+                        <h3>{% translate "Computer Science & Data Science Student" %}</h3>
+                        <span class="when">2023 - 2026</span>
+                    </div>
+                    <div class="org">{% translate "Kigali Independent University" %}</div>
+                    <p class="text">{% translate "Motivated fourth-year Computer Science and Data Science student with strong interest in technology, programming, and data analysis. Eager to apply hands-on project experience and collaborative work to grow in the tech field." %}</p>
+                </article>
+            </div>
         </div>
-      </div>
-      <p id="modal-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6"></p>
-      <div class="flex gap-4">
-        <a href="{% url 'projects' %}" class="flex-1 text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-all shadow-lg hover:shadow-blue-500/20 no-underline">{% translate "Explore Projects" %}</a>
-        <button onclick="closeSkillModal()" class="flex-1 text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm transition-all cursor-pointer">{% translate "Close" %}</button>
-      </div>
-    </div>
-  </div>
+    </section>
+
+    <!-- Toolbox -->
+    <section class="ui-section alt">
+        <div class="ui-container">
+            <div class="ui-head center" data-reveal>
+                <div class="ui-eyebrow">{% translate "Toolbox" %}</div>
+                <h2 class="ui-h2">{% translate "Tools I work with" %}</h2>
+            </div>
+            <div class="ab-tools">
+                <div class="ui-card is-hover" data-reveal style="--d:0">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">terminal</span></span>
+                    <h3>{% translate "Languages" %}</h3>
+                    <div class="ui-chips"><span class="ui-chip">Python</span><span class="ui-chip">R</span><span class="ui-chip">SQL</span></div>
+                </div>
+                <div class="ui-card is-hover" data-reveal style="--d:1">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">psychology</span></span>
+                    <h3>{% translate "Data & Machine Learning" %}</h3>
+                    <div class="ui-chips"><span class="ui-chip">Pandas</span><span class="ui-chip">Scikit-Learn</span><span class="ui-chip">{% translate "Statistics" %}</span></div>
+                </div>
+                <div class="ui-card is-hover" data-reveal style="--d:2">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">web</span></span>
+                    <h3>{% translate "Web Development" %}</h3>
+                    <div class="ui-chips"><span class="ui-chip">Django</span><span class="ui-chip">Flask</span><span class="ui-chip">JavaScript</span></div>
+                </div>
+                <div class="ui-card is-hover" data-reveal style="--d:3">
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">database</span></span>
+                    <h3>{% translate "Databases & Cloud" %}</h3>
+                    <div class="ui-chips"><span class="ui-chip">MongoDB</span><span class="ui-chip">AWS</span><span class="ui-chip">Azure</span></div>
+                </div>
+            </div>
+            <p class="ab-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{% translate "MongoDB expertise demonstrated through 12 professional certifications" %}</p>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="ui-section">
+        <div class="ui-container">
+            <div class="ui-head center" data-reveal>
+                <div class="ui-eyebrow">{% translate "Credentials" %}</div>
+                <h2 class="ui-h2">{% translate "Certifications & Achievements" %}</h2>
+                <p class="ui-lead">{% translate "Professional credentials and recognitions" %}</p>
+            </div>
+            {% if certificates %}
+            <div class="ab-certs" id="ab-certs">
+                {% for cert in certificates %}
+                <a href="{% static cert %}" target="_blank" rel="noopener"
+                    class="ui-card is-hover ab-cert{% if forloop.counter > 6 %} is-extra{% endif %}"
+                    {% if forloop.counter <= 6 %}data-reveal style="--d:{% cycle 0 1 2 %}"{% endif %}>
+                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">verified</span></span>
+                    <span>
+                        <h3>{% blocktranslate with number=forloop.counter %}Certificate {{ number }}{% endblocktranslate %}</h3>
+                        <p>{% translate "MongoDB University" %}</p>
+                    </span>
+                    <span class="material-symbols-outlined go" aria-hidden="true">north_east</span>
+                    <span class="sr-only">{% translate "Click to view certificate" %}</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% if certificates|length > 6 %}
+            <div class="ab-more">
+                <button type="button" class="ui-btn ui-btn-outline" id="toggle-certs" aria-expanded="false" aria-controls="ab-certs"
+                    data-more="{% translate 'Show more' %}" data-less="{% translate 'Show less' %}">
+                    <span class="label">{% translate "Show more" %}</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                </button>
+            </div>
+            {% endif %}
+            {% else %}
+            <p class="ab-note">{% translate "No certificates found in the `certificates` folder." %}</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="ui-section" style="padding-top:0">
+        <div class="ui-container">
+            <div class="ui-cta" data-reveal="zoom">
+                <h2>{% translate "Let's Collaborate" %}</h2>
+                <p>{% translate "Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you." %}</p>
+                <div class="ui-hero-actions">
+                    <a href="mailto:narimanrobo8@gmail.com" class="ui-btn ui-btn-primary">
+                        <span class="material-symbols-outlined" aria-hidden="true">mail</span>{% translate "Send Me an Email" %}</a>
+                    <a href="{% url 'projects' %}" class="ui-btn ui-btn-ghost">{% translate "View My Projects" %}
+                        <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
+
+<!-- Skill details -->
+<div class="ui-modal" id="skill-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="ui-modal-box">
+        <button type="button" class="ui-modal-close" data-modal-close aria-label="{% translate 'Close' %}">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+        <div class="ab-modal-head">
+            <span class="ui-icon"><span class="material-symbols-outlined" id="modal-icon" aria-hidden="true"></span></span>
+            <div>
+                <h4 id="modal-title"></h4>
+                <span class="tag" id="modal-tag"></span>
+            </div>
+        </div>
+        <p id="modal-description"></p>
+        <div class="ab-modal-actions">
+            <a href="{% url 'projects' %}" class="ui-btn ui-btn-primary">{% translate "Explore Projects" %}
+                <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
+            <button type="button" class="ui-btn ui-btn-outline" data-modal-close>{% translate "Close" %}</button>
+        </div>
+    </div>
+</div>
+
 <script>
     const skillDetails = {
-      'Communication': {
-        title: "{% translate "Communication" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Soft Skill" as tr %}{{ tr|escapejs }}",
-        icon: 'forum',
-        accent: '#3b82f6',
-        desc: "{% translate "Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact." as tr %}{{ tr|escapejs }}"
-      },
-      'Programming & Tools': {
-        title: "{% translate "Programming & Tools" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Technical" as tr %}{{ tr|escapejs }}",
-        icon: 'code',
-        accent: '#a855f7',
-        desc: "{% translate "Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step." as tr %}{{ tr|escapejs }}"
-      },
-      'ML & Statistics': {
-        title: "{% translate "ML & Statistics" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Core Science" as tr %}{{ tr|escapejs }}",
-        icon: 'psychology',
-        accent: '#fb923c',
-        desc: "{% translate "With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations." as tr %}{{ tr|escapejs }}"
-      },
-      'Data Visualization': {
-        title: "{% translate "Data Visualization" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Analytics" as tr %}{{ tr|escapejs }}",
-        icon: 'bar_chart',
-        accent: '#14b8a6',
-        desc: "{% translate "Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly." as tr %}{{ tr|escapejs }}"
-      },
-      'Big Data & Cloud': {
-        title: "{% translate "Big Data & Cloud" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Infrastructure" as tr %}{{ tr|escapejs }}",
-        icon: 'cloud',
-        accent: '#ef4444',
-        desc: "{% translate "Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses." as tr %}{{ tr|escapejs }}"
-      },
-      'Web & Deployment': {
-        title: "{% translate "Web & Deployment" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "DevOps" as tr %}{{ tr|escapejs }}",
-        icon: 'rocket_launch',
-        accent: '#06b6d4',
-        desc: "{% translate "To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets." as tr %}{{ tr|escapejs }}"
-      },
-      'Domain Knowledge': {
-        title: "{% translate "Domain Knowledge" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Context" as tr %}{{ tr|escapejs }}",
-        icon: 'menu_book',
-        accent: '#10b981',
-        desc: "{% translate "Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions." as tr %}{{ tr|escapejs }}"
-      },
-      'Soft & Academic Skills': {
-        title: "{% translate "Soft & Academic Skills" as tr %}{{ tr|escapejs }}",
-        tag: "{% translate "Academic" as tr %}{{ tr|escapejs }}",
-        icon: 'history_edu',
-        accent: '#ec4899',
-        desc: "{% translate "An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing." as tr %}{{ tr|escapejs }}"
-      }
+        'Communication': {
+            title: "{% translate "Communication" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Soft Skill" as tr %}{{ tr|escapejs }}",
+            icon: 'forum',
+            desc: "{% translate "Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact." as tr %}{{ tr|escapejs }}"
+        },
+        'Programming & Tools': {
+            title: "{% translate "Programming & Tools" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Technical" as tr %}{{ tr|escapejs }}",
+            icon: 'code',
+            desc: "{% translate "Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step." as tr %}{{ tr|escapejs }}"
+        },
+        'ML & Statistics': {
+            title: "{% translate "ML & Statistics" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Core Science" as tr %}{{ tr|escapejs }}",
+            icon: 'psychology',
+            desc: "{% translate "With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations." as tr %}{{ tr|escapejs }}"
+        },
+        'Data Visualization': {
+            title: "{% translate "Data Visualization" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Analytics" as tr %}{{ tr|escapejs }}",
+            icon: 'bar_chart',
+            desc: "{% translate "Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly." as tr %}{{ tr|escapejs }}"
+        },
+        'Big Data & Cloud': {
+            title: "{% translate "Big Data & Cloud" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Infrastructure" as tr %}{{ tr|escapejs }}",
+            icon: 'cloud',
+            desc: "{% translate "Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses." as tr %}{{ tr|escapejs }}"
+        },
+        'Web & Deployment': {
+            title: "{% translate "Web & Deployment" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "DevOps" as tr %}{{ tr|escapejs }}",
+            icon: 'rocket_launch',
+            desc: "{% translate "To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets." as tr %}{{ tr|escapejs }}"
+        },
+        'Domain Knowledge': {
+            title: "{% translate "Domain Knowledge" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Context" as tr %}{{ tr|escapejs }}",
+            icon: 'menu_book',
+            desc: "{% translate "Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions." as tr %}{{ tr|escapejs }}"
+        },
+        'Soft & Academic Skills': {
+            title: "{% translate "Soft & Academic Skills" as tr %}{{ tr|escapejs }}",
+            tag: "{% translate "Academic" as tr %}{{ tr|escapejs }}",
+            icon: 'history_edu',
+            desc: "{% translate "An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing." as tr %}{{ tr|escapejs }}"
+        }
     };
 
-    function handleSkillClick(name) {
-      const data = skillDetails[name];
-      if (!data) return;
-      
-      const modal = document.getElementById('skill-modal');
-      const title = document.getElementById('modal-title');
-      const tag = document.getElementById('modal-tag');
-      const desc = document.getElementById('modal-description');
-      const icon = document.getElementById('modal-icon');
-      const accent = document.getElementById('modal-accent');
-      
-      title.textContent = data.title || name;
-      tag.textContent = data.tag;
-      desc.textContent = data.desc;
-      
-      // Icon styling
-      icon.textContent = data.icon;
-      icon.style.color = data.accent;
-      
-      // Accent color line styling
-      accent.style.backgroundColor = data.accent;
-      
-      // Show Modal
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      modal.querySelector('.transform').classList.remove('scale-95');
-      modal.querySelector('.transform').classList.add('scale-100');
-    }
-
-    function closeSkillModal() {
-      const modal = document.getElementById('skill-modal');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      modal.querySelector('.transform').classList.add('scale-95');
-      modal.querySelector('.transform').classList.remove('scale-100');
-    }
-
-    // Skills Filter Function
-    function filterSkills(category) {
-      const cards = document.querySelectorAll('.skill-card');
-      const filterBtns = document.querySelectorAll('.skill-filter-btn');
-      
-      // Update active button
-      filterBtns.forEach(btn => {
-        btn.classList.remove('active');
-        btn.style.backgroundColor = '#e2e8f0';
-        btn.style.color = '#1e293b';
-      });
-      document.querySelector(`[data-filter="${category}"]`).classList.add('active');
-      document.querySelector(`[data-filter="${category}"]`).style.backgroundColor = '#3b82f6';
-      document.querySelector(`[data-filter="${category}"]`).style.color = 'white';
-      
-      // Filter cards
-      const categoryMap = {
-        'all': ['blue', 'purple', 'orange', 'teal', 'red', 'cyan', 'green', 'pink'],
-        'technical': ['purple', 'orange', 'cyan'],
-        'soft': ['blue', 'green', 'pink'],
-        'infrastructure': ['red', 'teal']
-      };
-      
-      const visibleAccents = categoryMap[category];
-      cards.forEach(card => {
-        const accent = card.getAttribute('data-accent');
-        if (visibleAccents.includes(accent)) {
-          card.style.display = 'flex';
-          card.style.opacity = '1';
-        } else {
-          card.style.display = 'none';
-          card.style.opacity = '0';
-        }
-      });
-    }
-
-    // Close modal on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeSkillModal();
-    });
-
-    // Close modal when clicking outside content area
-    document.getElementById('skill-modal').addEventListener('click', (e) => {
-      if (e.target === document.getElementById('skill-modal')) closeSkillModal();
-    });
-
     document.addEventListener('DOMContentLoaded', () => {
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
+        const modal = document.getElementById('skill-modal');
+        document.querySelectorAll('[data-skill]').forEach(card => {
+            card.addEventListener('click', () => {
+                const data = skillDetails[card.dataset.skill];
+                if (!data) return;
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('modal-tag').textContent = data.tag;
+                document.getElementById('modal-icon').textContent = data.icon;
+                document.getElementById('modal-description').textContent = data.desc;
+                window.UI.openModal(modal);
+            });
+        });
+
+        const toggle = document.getElementById('toggle-certs');
+        const grid = document.getElementById('ab-certs');
+        if (toggle && grid) {
+            const label = toggle.querySelector('.label');
+            toggle.addEventListener('click', () => {
+                const open = grid.classList.toggle('show-all');
+                toggle.setAttribute('aria-expanded', String(open));
+                label.textContent = open ? toggle.dataset.less : toggle.dataset.more;
+                if (open) {
+                    grid.querySelectorAll('.is-extra').forEach((el, i) => {
+                        el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+                            { duration: 600, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+                    });
                 } else {
-                    entry.target.classList.remove('is-visible');
+                    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
-        }, observerOptions);
-        const elements = document.querySelectorAll('.reveal-on-scroll');
-        elements.forEach(el => observer.observe(el));
+        }
     });
 </script>
 {% endblock %}

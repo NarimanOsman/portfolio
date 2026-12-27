@@ -1,91 +1,247 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% translate "Contact | Nariman Osman Portfolio" %}{% endblock %}
+{% block nav_tone %}dark{% endblock %}
+{% block main_offset %}0{% endblock %}
 
 {% block extra_css %}
 <style>
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #f0f9ff; }
-    ::-webkit-scrollbar-thumb { background: #1C6EA4; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #0f172a; }
+    .ct-hero .ui-lead span {
+        color: rgb(var(--t-pale));
+        font-weight: 700;
+    }
+
+    .ct-hero .ui-lead br {
+        display: none;
+    }
+
+    .ct-note {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        margin-top: 1.4rem;
+        font-size: .9rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, .62);
+    }
+
+    .ct-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgb(var(--t-dot));
+        animation: ct-pulse 2s infinite;
+    }
+
+    @keyframes ct-pulse {
+        0% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / .55); }
+        70% { box-shadow: 0 0 0 10px rgb(var(--t-dot) / 0); }
+        100% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / 0); }
+    }
+
+    .ct-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .ct-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem;
+        min-height: 200px;
+    }
+
+    .ct-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .ct-card .go {
+        color: var(--ui-subtle);
+        transition: transform .3s var(--ui-ease), color .3s;
+    }
+
+    .ct-card:hover .go {
+        color: var(--ui-green);
+        transform: translate(3px, -3px);
+    }
+
+    [dir="rtl"] .ct-card .go {
+        transform: scaleX(-1);
+    }
+
+    [dir="rtl"] .ct-card:hover .go {
+        transform: scaleX(-1) translate(3px, -3px);
+    }
+
+    .ct-card h3 {
+        margin-top: auto;
+        padding-top: 1.75rem;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ui-subtle);
+    }
+
+    [dir="rtl"] .ct-card h3 {
+        letter-spacing: 0;
+        font-size: .9rem;
+    }
+
+    .ct-card .value {
+        margin-top: .4rem;
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--ui-text);
+        overflow-wrap: anywhere;
+    }
+
+    .ct-card .value a {
+        display: block;
+        transition: color .2s;
+    }
+
+    .ct-card .value a:hover {
+        color: var(--ui-green);
+    }
+
+    .ct-ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .ct-ltr {
+        text-align: right;
+    }
+
+    .ct-card.is-static .ui-icon {
+        background: var(--ui-green);
+        color: rgb(var(--t-on));
+    }
+
+    @media (max-width: 1023px) {
+        .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+        .ct-grid { grid-template-columns: 1fr; }
+        .ct-card { min-height: 0; }
+        .ct-hero .ui-hero-actions .ui-btn { flex: 1 1 auto; }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-4 py-12 md:py-20 flex flex-col items-center">
-<div class="text-center max-w-3xl mx-auto mb-12">
-<h1 class="text-4xl md:text-5xl font-extrabold text-[#003366] mb-6 drop-shadow-sm">{% translate "Get in Touch" %}</h1>
-<p class="text-slate-700 text-lg md:text-xl leading-relaxed">
-                {% blocktranslate trimmed %}Open to collaborations in <span class="font-bold text-[#1C6EA4]">data science</span>, <span class="font-bold text-[#1C6EA4]">healthcare</span>, and <span class="font-bold text-[#1C6EA4]">education</span>. 
+<div class="ui-page">
+
+    <!-- Hero -->
+    <section class="ui-hero ct-hero">
+        <div class="ui-container">
+            <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "Contact" %}</div>
+            <h1 class="ui-rise" style="--i:1">{% translate "Get in Touch" %}</h1>
+            <p class="ui-lead ui-rise" style="--i:2">
+                {% blocktranslate trimmed %}Open to collaborations in <span class="font-bold text-[#1C6EA4]">data science</span>, <span class="font-bold text-[#1C6EA4]">healthcare</span>, and <span class="font-bold text-[#1C6EA4]">education</span>.
                 <br class="hidden md:block"/>Let's discuss how data can drive impact in African contexts.{% endblocktranslate %}
             </p>
-</div>
-<div class="w-full max-w-md mb-16">
-<a class="group relative flex items-center justify-center w-full bg-[#25D366] hover:bg-[#1ebc51] text-white rounded-xl py-4 px-6 shadow-lg shadow-green-200 transition-all transform hover:-translate-y-1" href="https://wa.me/250793903619" target="_blank">
-<span class="material-symbols-outlined text-3xl mr-3">chat</span>
-<span class="text-xl font-bold">{% translate "Chat on WhatsApp" %}</span>
-</a>
-<p class="text-center text-slate-500 text-sm mt-3">{% translate "Typical response time: Within a few hours" %}</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-<a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="mailto:narimanrobo8@gmail.com">
-<div class="flex items-center gap-4 mb-3">
-<div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-2xl">mail</span>
-</div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "Email" %}</h3>
-</div>
-<p class="text-slate-800 font-bold text-lg break-all group-hover:text-[#1C6EA4] transition-colors">{% translate "narimanrobo8@gmail.com" %}</p>
-</a>
-<div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300">
-<div class="flex items-center gap-4 mb-3">
-<div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4]">
-<span class="material-symbols-outlined text-2xl">call</span>
-</div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "Phone" %}</h3>
-</div>
-<div class="flex flex-col gap-2">
-<a class="text-slate-800 font-bold text-lg hover:text-[#1C6EA4] transition-colors" href="tel:+250793903619">+250 793 903 619</a>
-<a class="text-slate-800 font-bold text-lg hover:text-[#1C6EA4] transition-colors" href="tel:+211924753381">+211 924 753 381</a>
-</div>
-</div>
-<a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="https://wa.me/250793903619" target="_blank">
-<div class="flex items-center gap-4 mb-3">
-<div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-2xl">chat_bubble</span>
-</div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "WhatsApp" %}</h3>
-</div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">+250 793 903 619</p>
-</a>
-<a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="https://linkedin.com/in/nariman-osman-b9a8783a3" target="_blank">
-<div class="flex items-center gap-4 mb-3">
-<div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-2xl">contact_page</span>
-</div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "LinkedIn" %}</h3>
-</div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">{% translate "/in/nariman-osman" %}</p>
-</a>
-<a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="https://github.com/NarimanOsman/" target="_blank">
-<div class="flex items-center gap-4 mb-3">
-<div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-2xl">terminal</span>
-</div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "GitHub" %}</h3>
-</div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">{% translate "/NarimanOsman" %}</p>
-</a>
-<a class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl border border-blue-50 transition-all duration-300 transform hover:-translate-y-1" href="#" target="_blank">
-<div class="flex items-center gap-4 mb-3">
-<div class="p-3 rounded-full bg-blue-50 text-[#1C6EA4] group-hover:bg-[#1C6EA4] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-2xl">groups</span>
-</div>
-<h3 class="font-bold text-slate-400 text-sm uppercase tracking-wider">{% translate "Facebook" %}</h3>
-</div>
-<p class="text-slate-800 font-bold text-lg group-hover:text-[#1C6EA4] transition-colors">{% translate "Narimam Robo" %}</p>
-</a>
-</div>
+            <div class="ui-hero-actions ui-rise" style="--i:3">
+                <a href="https://wa.me/250793903619" target="_blank" rel="noopener" class="ui-btn ui-btn-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">chat</span>{% translate "Chat on WhatsApp" %}</a>
+                <a href="mailto:narimanrobo8@gmail.com" class="ui-btn ui-btn-ghost">
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span>{% translate "Send Me an Email" %}</a>
+            </div>
+            <div class="ct-note ui-rise" style="--i:4"><span class="ct-dot" aria-hidden="true"></span>{% translate "Typical response time: Within a few hours" %}</div>
+        </div>
+    </section>
+
+    <!-- Channels -->
+    <section class="ui-section">
+        <div class="ui-container">
+            <div class="ui-head center" data-reveal>
+                <div class="ui-eyebrow">{% translate "Contact" %}</div>
+                <h2 class="ui-h2">{% translate "Choose how you'd like to reach me" %}</h2>
+            </div>
+            <div class="ct-grid">
+                <a href="mailto:narimanrobo8@gmail.com" class="ui-card is-hover ct-card" data-reveal style="--d:0">
+                    <div class="ct-card-top">
+                        <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
+                        <span class="material-symbols-outlined go" aria-hidden="true">north_east</span>
+                    </div>
+                    <h3>{% translate "Email" %}</h3>
+                    <div class="value">{% translate "narimanrobo8@gmail.com" %}</div>
+                </a>
+
+                <div class="ui-card is-hover ct-card" data-reveal style="--d:1">
+                    <div class="ct-card-top">
+                        <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
+                    </div>
+                    <h3>{% translate "Phone" %}</h3>
+                    <div class="value ct-ltr">
+                        <a href="tel:+250793903619">+250 793 903 619</a>
+                        <a href="tel:+211924753381">+211 924 753 381</a>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/250793903619" target="_blank" rel="noopener" class="ui-card is-hover ct-card" data-reveal style="--d:2">
+                    <div class="ct-card-top">
+                        <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">chat_bubble</span></span>
+                        <span class="material-symbols-outlined go" aria-hidden="true">north_east</span>
+                    </div>
+                    <h3>{% translate "WhatsApp" %}</h3>
+                    <div class="value ct-ltr">+250 793 903 619</div>
+                </a>
+
+                <a href="https://linkedin.com/in/nariman-osman-b9a8783a3" target="_blank" rel="noopener" class="ui-card is-hover ct-card" data-reveal style="--d:0">
+                    <div class="ct-card-top">
+                        <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">contact_page</span></span>
+                        <span class="material-symbols-outlined go" aria-hidden="true">north_east</span>
+                    </div>
+                    <h3>{% translate "LinkedIn" %}</h3>
+                    <div class="value ct-ltr">{% translate "/in/nariman-osman" %}</div>
+                </a>
+
+                <a href="https://github.com/NarimanOsman/" target="_blank" rel="noopener" class="ui-card is-hover ct-card" data-reveal style="--d:1">
+                    <div class="ct-card-top">
+                        <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">terminal</span></span>
+                        <span class="material-symbols-outlined go" aria-hidden="true">north_east</span>
+                    </div>
+                    <h3>{% translate "GitHub" %}</h3>
+                    <div class="value ct-ltr">{% translate "/NarimanOsman" %}</div>
+                </a>
+
+                <div class="ui-card ct-card is-static" data-reveal style="--d:2">
+                    <div class="ct-card-top">
+                        <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
+                    </div>
+                    <h3>{% translate "Open to opportunities" %}</h3>
+                    <div class="value">{% translate "Kigali, Rwanda" %}</div>
+                </div>
+
+                {% comment %}
+                Facebook card hidden: its link was "#" and the name read "Narimam Robo".
+                Add the real profile URL here and move it back into the grid to show it again.
+                {% endcomment %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing band -->
+    <section class="ui-section" style="padding-top:0">
+        <div class="ui-container">
+            <div class="ui-cta" data-reveal="zoom">
+                <h2>{% translate "Looking for a Data Analyst Intern?" %}</h2>
+                <p>{% translate "I am open to internships and collaborative projects where data can drive meaningful decisions." %}</p>
+                <div class="ui-hero-actions">
+                    <a href="{% static 'Nariman_CV.pdf' %}" download class="ui-btn ui-btn-primary">
+                        <span class="material-symbols-outlined" aria-hidden="true">download</span>{% translate "Download My CV" %}</a>
+                    <a href="{% url 'projects' %}" class="ui-btn ui-btn-ghost">{% translate "View All Projects" %}
+                        <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}
