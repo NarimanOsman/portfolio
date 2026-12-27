@@ -803,24 +803,61 @@ window.PORTFOLIO_METRICS = [
         .sk-bars { height: 110px; }
     }
 
-    /* phone: swipeable row of cards */
+    .sk-slot { display: contents; }
+
+    @keyframes sk-spin {
+        0% { opacity: 0; transform: translate(-26%, -8%) rotate(-90deg) scale(.3); }
+        12% { opacity: 1; transform: translate(-24%, -8%) rotate(-82deg) scale(.36); }
+        38% { transform: translate(-10%, -3%) rotate(-46deg) scale(.66); }
+        55% { transform: translate(-1%, 0) rotate(-9deg) scale(.88); }
+        72% { transform: rotate(-1.5deg) scale(.965); }
+        100% { opacity: 1; transform: none; }
+    }
+
+    @keyframes sk-side { from { opacity: 0; transform: translateX(calc(var(--from, 1) * 45%)); } }
+    @keyframes sk-dots-in { from { opacity: 0; } }
+
+    /* phone: cards swiped like a wallet */
     @media (max-width: 640px) {
         .sk-stats { width: 100%; }
         .sk-stat { flex: 1; min-width: 0; }
         .sk-grid {
+            position: relative;
             display: flex;
             overflow-x: auto;
+            overscroll-behavior-x: contain;
             scroll-snap-type: x mandatory;
             scrollbar-width: none;
-            gap: .9rem;
+            gap: 5vw;
             margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem));
-            padding: .5rem clamp(1.25rem, 5vw, 4rem) 1rem;
+            margin-block: -1.75rem -3.25rem;
+            padding: 1.75rem 11vw 4rem;
         }
         .sk-grid::-webkit-scrollbar { display: none; }
-        .sk-tile { flex: 0 0 86%; scroll-snap-align: center; }
-        .sk-tile:hover { transform: none; }
+
+        /* the slot scrolls and snaps, the card inside it turns (script: "wallet") */
+        .sk-slot {
+            display: grid;
+            flex: 0 0 78vw;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+        }
+
+        #sk-grid .sk-slot .sk-tile {
+            opacity: 1;
+            transform: perspective(900px) rotateY(var(--turn, 0deg)) scale(var(--zoom, 1));
+            filter: brightness(var(--lit, 1));
+            transition: none;
+        }
+
+        /* opening: the card in the middle spins upright while it grows, the others slide in from the sides */
+        .sk-grid.is-waiting .sk-slot,
+        .sk-grid.is-waiting + .sk-more + .sk-dots { opacity: 0; }
+        .sk-grid.is-opening .sk-slot { animation: sk-side .6s cubic-bezier(.22, 1, .36, 1) .42s both; }
+        .sk-grid.is-opening .sk-slot.is-star { animation: sk-spin .8s linear both; z-index: 1; }
+        .sk-grid.is-opening + .sk-more + .sk-dots { animation: sk-dots-in .4s ease-out .5s both; }
         .sk-chart { display: none; }
-        .sk-dots { display: flex; }
+        .sk-dots { display: flex; position: relative; z-index: 1; }
         .sk-tile.sk-extra { display: flex; }
         .sk-more { display: none !important; }
     }
@@ -1388,39 +1425,74 @@ window.PORTFOLIO_METRICS = [
                 });
             });
 
-            // phone: dots follow the swipeable row
+            // phone: a wallet of cards. The middle card is flat; while swiping, both cards turn like pages,
+            // and the ones at the sides are a little smaller and darker.
+            const phone = window.matchMedia('(max-width: 640px)');
+            const rtl = document.documentElement.dir === 'rtl' ? -1 : 1;
+            const slots = tiles.map(tile => {
+                const slot = document.createElement('div');
+                slot.className = 'sk-slot';
+                tile.replaceWith(slot);
+                slot.appendChild(tile);
+                return slot;
+            });
+
             const dotsBox = document.getElementById('sk-dots');
-            tiles.forEach((t, i) => {
+            const dots = tiles.map((t, i) => {
                 const d = document.createElement('button');
                 d.type = 'button';
                 d.setAttribute('aria-label', dotsBox.dataset.label + ' ' + (i + 1));
-                if (i === 0) d.className = 'on';
+                d.addEventListener('click', () => grid.scrollTo({ left: middleOf(slots[i]) - grid.clientWidth / 2, behavior: reduced ? 'auto' : 'smooth' }));
                 dotsBox.appendChild(d);
+                return d;
             });
-            const dots = Array.from(dotsBox.children);
-            function activeIndex() {
-                const center = grid.getBoundingClientRect().left + grid.clientWidth / 2;
-                let best = 0, dist = Infinity;
-                tiles.forEach((t, i) => {
-                    const r = t.getBoundingClientRect();
-                    const d = Math.abs(r.left + r.width / 2 - center);
-                    if (d < dist) { dist = d; best = i; }
+
+            function middleOf(slot) { return slot.offsetLeft + slot.offsetWidth / 2; }
+
+            function turnCards() {
+                if (!phone.matches) return;
+                const middle = grid.scrollLeft + grid.clientWidth / 2;
+                const step = Math.abs(middleOf(slots[1]) - middleOf(slots[0])) || 1;
+                const away = slots.map(slot => Math.max(-1, Math.min(1, (middleOf(slot) - middle) / step)));
+                let active = 0;
+                away.forEach((d, i) => { if (Math.abs(d) < Math.abs(away[active])) active = i; });
+                tiles.forEach((tile, i) => {
+                    const d = away[i], far = Math.abs(d);
+                    tile.style.setProperty('--turn', reduced ? '0deg' : (Math.sin(d * Math.PI) * 20).toFixed(2) + 'deg');
+                    tile.style.setProperty('--zoom', (1 - far * .04).toFixed(4));
+                    tile.style.setProperty('--lit', (1 - far * .26).toFixed(3));
+                    slots[i].classList.toggle('is-on', i === active);
+                    slots[i].style.setProperty('--from', Math.sign(i - active) * rtl);
+                    dots[i].classList.toggle('on', i === active);
                 });
-                return best;
             }
+
             let ticking = false;
             grid.addEventListener('scroll', () => {
                 if (ticking) return;
                 ticking = true;
-                requestAnimationFrame(() => {
-                    const i = activeIndex();
-                    dots.forEach((d, j) => d.classList.toggle('on', j === i));
-                    ticking = false;
-                });
+                requestAnimationFrame(() => { turnCards(); ticking = false; });
             }, { passive: true });
-            dots.forEach((dot, i) => dot.addEventListener('click', () => {
-                tiles[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }));
+            new ResizeObserver(turnCards).observe(grid);
+            turnCards();
+
+            // the opening plays each time the cards come back into view
+            if (!reduced && 'IntersectionObserver' in window) {
+                let openTimer = null;
+                grid.classList.add('is-waiting');
+                new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) {
+                        clearTimeout(openTimer);
+                        grid.classList.remove('is-opening');
+                        grid.classList.add('is-waiting');
+                    } else if (entry.intersectionRatio >= .3 && grid.classList.contains('is-waiting')) {
+                        slots.forEach(slot => slot.classList.toggle('is-star', slot.classList.contains('is-on')));
+                        grid.classList.remove('is-waiting');
+                        grid.classList.add('is-opening');
+                        openTimer = setTimeout(() => grid.classList.remove('is-opening'), 1200);
+                    }
+                }, { threshold: [0, .3] }).observe(grid);
+            }
         })();
 
         // ========================================================
