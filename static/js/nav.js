@@ -13,6 +13,11 @@
     const rtl = root.dir === 'rtl';
     const way = rtl ? -1 : 1; // Arabic mirrors every sideways movement
 
+    /* ---------- Background appears once content scrolls under the navbar ---------- */
+    const markScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', markScroll, { passive: true });
+    markScroll();
+
     /* ---------- Opening animation ----------
        Logo drops in, links are thrown one by one from the start edge of the menu,
        then the language and theme buttons pop out from behind.

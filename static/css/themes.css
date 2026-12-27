@@ -42,7 +42,7 @@ html[data-palette="emerald"] {
     --t-cv-ink: #06231c;
     --t-cv-line: #00d68f;
 
-    --p-page: #ffffff;
+    --p-page: #f5f5f5; /* white smoke */
     --p-alt: #ecfaf4;
     --p-line: #cdeadd;
     --p-text: #06231c;
@@ -59,6 +59,9 @@ html[data-palette="ocean"] {
     --t-pale: 148 188 240;
     --t-glow: 34 143 244;
     --t-dot: 34 143 244;
+    --t-bright: 34 143 244;
+    --t-bright-2: 88 170 248;
+    --t-bright-on: 3 18 37;
     --t-fly: #10528c;
     --t-menu: linear-gradient(180deg, #1b73c6 0, #10528c 24%, #051b40 58%, #031225 100%);
     --t-menu-btn: linear-gradient(180deg, #1b73c6, #10528c);
@@ -67,7 +70,7 @@ html[data-palette="ocean"] {
     --t-cv-ink: #031225;
     --t-cv-line: #94bcf0;
 
-    --p-page: #ffffff;
+    --p-page: #f5f5f5; /* white smoke */
     --p-alt: #f0f5fc;
     --p-line: #d7e3f3;
     --p-text: #051b40;
@@ -95,7 +98,7 @@ html[data-palette="gold"] {
     --t-cv-ink: #2b1d02;
     --t-cv-line: #ffbe0b;
 
-    --p-page: #fffdf7;
+    --p-page: #f5f5f5; /* white smoke */
     --p-alt: #fff5d9;
     --p-line: #f0e0b4;
     --p-text: #2b1d02;
@@ -123,17 +126,26 @@ html[data-palette="violet"] {
     --t-cv-ink: #1a0b38;
     --t-cv-line: #cdb0ff;
 
-    --p-page: #ffffff;
+    --p-page: #f5f5f5; /* white smoke */
     --p-alt: #f5efff;
     --p-line: #e0d2f7;
     --p-text: #1a0b38;
     --p-muted: #564a70;
 }
 
+/* ---------- Page background and ink as "r g b" (light) ---------- */
+html[data-palette] {
+    --b-bg: 245 245 245;        /* white smoke */
+    --b-ink: var(--t-navy);
+    --p-card: #ffffff;
+}
+
 /* ---------- Dark mode: soft charcoal pages, same palette ---------- */
 html.dark[data-palette] {
     color-scheme: dark;
 
+    --b-bg: 36 37 41;
+    --b-ink: 255 255 255;
     --p-page: #242529;
     --p-alt: #2b2c31;
     --p-card: #32343a;
@@ -156,12 +168,6 @@ html.dark[data-palette] {
     --ui-tint: rgb(var(--t-soft) / .13);
 }
 
-html.dark[data-palette="ocean"] {
-    --t-bright: 34 143 244;
-    --t-bright-2: 148 188 240;
-    --t-bright-on: 3 18 37;
-}
-
 html.dark[data-palette] main .bg-white { background-color: var(--p-card); }
 html.dark[data-palette] main .border-black\/5 { border-color: var(--p-line); }
 
@@ -173,24 +179,6 @@ html[data-palette] {
     --ui-text: var(--p-text);
     --ui-muted: var(--p-muted);
     --ui-subtle: var(--p-muted);
-}
-
-/* Dark bands need a brighter button than white areas do */
-html[data-palette] :is(.hd, .sk, .ui-hero, .ui-cta) {
-    --ui-green: rgb(var(--t-acc));
-    --ui-green-2: rgb(var(--t-acc-2));
-}
-
-html[data-palette="ocean"] :is(.hd, .sk, .ui-hero, .ui-cta) {
-    --t-acc: 34 143 244;
-    --t-acc-2: 148 188 240;
-    --t-on: 3 18 37;
-}
-
-html:is([data-palette="emerald"], [data-palette="gold"], [data-palette="violet"]) :is(.hd, .sk, .ui-hero, .ui-cta) {
-    --t-acc: var(--t-bright);
-    --t-acc-2: var(--t-bright-2);
-    --t-on: var(--t-bright-on);
 }
 
 /* Filled buttons on white areas use the bright shade too (text keeps the deeper, readable one) */
@@ -209,8 +197,14 @@ html[data-palette] body {
     color: var(--p-text);
 }
 
+/* One background for the whole page: white smoke in light mode, charcoal in dark mode */
+html[data-palette] :is(.ui-page, .ui-section.alt),
+html[data-palette] footer.bg-slate-50 {
+    background-color: var(--p-page);
+}
+
 html[data-palette] .sk-tile {
-    --a: rgb(var(--t-soft));
+    --a: rgb(var(--t-acc));
 }
 
 html[data-palette] .footer-brand :is(svg, small) {
@@ -221,9 +215,8 @@ html[data-palette] .footer-brand :is(svg, small) {
 html[data-palette] :is(main, footer) :is(.text-slate-900, .text-slate-700) { color: var(--p-text); }
 html[data-palette] :is(main, footer) :is(.text-slate-600, .text-slate-500) { color: var(--p-muted); }
 html[data-palette] :is(main, footer) :is(.text-blue-600, .text-emerald-600, .text-teal-700, .text-\[\#1C6EA4\]) { color: rgb(var(--t-acc)); }
-html[data-palette] main .ui-hero :is(.text-teal-700, .text-\[\#1C6EA4\]) { color: #fff; }
 html[data-palette] footer a:hover { color: var(--p-text); }
-html[data-palette] :is(footer.bg-slate-50, main .bg-slate-50, main .bg-slate-100, main .bg-slate-200) { background-color: var(--p-alt); }
+html[data-palette] :is(main .bg-slate-50, main .bg-slate-100, main .bg-slate-200) { background-color: var(--p-alt); }
 html[data-palette] :is(footer, main *):is(.border-slate-200, .border-slate-200\/90, .border-slate-300) { border-color: var(--p-line); }
 html[data-palette] main .hover\:bg-slate-50:hover { background-color: var(--p-alt); }
 html[data-palette] main .bg-slate-900 { background-color: rgb(var(--t-navy)); }

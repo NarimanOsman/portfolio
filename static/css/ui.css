@@ -1,6 +1,6 @@
 /* =====================================================================
    Shared design system for the inner pages (About, Projects, Blog, Contact)
-   One brand colour (green), navy for dark bands, neutrals for everything else.
+   One brand colour on top of a neutral page (white smoke or charcoal).
    Light/dark values switch with the navbar's theme toggle (html.dark).
    ===================================================================== */
 :root {
@@ -120,13 +120,13 @@ html.dark .ui-eyebrow,
     margin-inline: auto;
 }
 
-/* ---------- page hero (navy band, same family as the home hero) ---------- */
+/* ---------- page hero (same background as the page) ---------- */
 .ui-hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--ui-navy);
-    color: #fff;
+    background: transparent;
+    color: var(--p-text);
     padding: calc(var(--site-header-height) + var(--nav-gap) + clamp(3rem, 8vw, 6rem)) 0 clamp(4rem, 8vw, 6.5rem);
 }
 
@@ -136,8 +136,7 @@ html.dark .ui-eyebrow,
     inset: 0;
     z-index: -1;
     background:
-        radial-gradient(640px 420px at 8% 0%, rgb(var(--t-acc) / .2), transparent 70%),
-        radial-gradient(640px 460px at 100% 100%, rgb(var(--t-glow) / .1), transparent 70%);
+        radial-gradient(640px 420px at 8% 0%, rgb(var(--t-bright) / .1), transparent 70%);
 }
 
 .ui-hero::after {
@@ -145,14 +144,14 @@ html.dark .ui-eyebrow,
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(var(--b-ink) / .07) 1px, transparent 1px);
     background-size: 22px 22px;
     -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
     mask-image: linear-gradient(180deg, #000, transparent 85%);
 }
 
 .ui-hero .ui-eyebrow {
-    color: var(--ui-green-soft);
+    color: var(--ui-green);
 }
 
 .ui-hero h1 {
@@ -166,14 +165,14 @@ html.dark .ui-eyebrow,
 
 .ui-hero h1 .ui-grad,
 .ui-grad {
-    background: linear-gradient(100deg, #ffffff 10%, rgb(var(--t-pale)) 60%, var(--ui-cyan) 115%);
+    background: linear-gradient(100deg, var(--p-text) 10%, rgb(var(--t-acc)) 85%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
 .ui-hero .ui-lead {
-    color: rgba(255, 255, 255, .74);
+    color: var(--p-muted);
     font-size: 1.12rem;
 }
 
@@ -234,14 +233,14 @@ html.dark .ui-eyebrow,
 }
 
 .ui-btn-ghost {
-    color: #fff;
-    border-color: rgba(255, 255, 255, .4);
-    background: rgba(255, 255, 255, .04);
+    color: var(--p-text);
+    border-color: rgb(var(--b-ink) / .4);
+    background: rgb(var(--b-ink) / .04);
 }
 
 .ui-btn-ghost:hover {
-    border-color: #fff;
-    background: rgba(255, 255, 255, .1);
+    border-color: rgb(var(--t-acc));
+    background: rgb(var(--b-ink) / .1);
 }
 
 .ui-btn-outline {
@@ -394,8 +393,9 @@ html.dark .ui-icon {
     isolation: isolate;
     overflow: hidden;
     border-radius: 28px;
-    background: var(--ui-navy);
-    color: #fff;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+    color: var(--p-text);
     padding: clamp(2.5rem, 6vw, 4.5rem);
     text-align: center;
 }
@@ -406,12 +406,8 @@ html.dark .ui-icon {
     inset: 0;
     z-index: -1;
     background:
-        radial-gradient(500px 300px at 15% 0%, rgb(var(--t-acc) / .28), transparent 70%),
-        radial-gradient(500px 300px at 90% 100%, rgb(var(--t-glow) / .14), transparent 70%);
-}
-
-html.dark .ui-cta {
-    border: 1px solid var(--ui-border);
+        radial-gradient(500px 300px at 15% 0%, rgb(var(--t-bright) / .14), transparent 70%),
+        radial-gradient(500px 300px at 90% 100%, rgb(var(--t-glow) / .1), transparent 70%);
 }
 
 .ui-cta h2 {
@@ -424,7 +420,7 @@ html.dark .ui-cta {
 .ui-cta p {
     margin: 1rem auto 0;
     max-width: 600px;
-    color: rgba(255, 255, 255, .74);
+    color: var(--p-muted);
     font-size: 1.05rem;
     line-height: 1.7;
 }
