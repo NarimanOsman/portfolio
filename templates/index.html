@@ -939,6 +939,34 @@ window.PORTFOLIO_METRICS = [
 
     @media (max-width: 767px) { .fp-grid { grid-template-columns: 1fr; } }
 
+    /* ---------- Case study ---------- */
+    .cs { padding: clamp(4rem, 8vw, 6.5rem) 0; color: var(--p-text); }
+    .cs-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(3rem, 7vw, 6rem); align-items: center; }
+    .cs h2 { margin: .8rem 0; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; }
+    .cs-lead { max-width: 34rem; font-size: 1.1rem; line-height: 1.7; color: var(--p-muted); }
+    .cs-steps { display: grid; gap: 2rem; margin-top: 2.75rem; }
+    .cs-steps dt { font-size: 1.12rem; font-weight: 800; }
+    .cs-steps dd { max-width: 36rem; margin: .45rem 0 0; line-height: 1.75; color: var(--p-muted); }
+
+    .cs-panel { padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: 28px; color: #fff; background: rgb(var(--t-navy)); border: 1px solid rgb(255 255 255 / .1); }
+    .cs-panel p, .cs-label, .cs-tools { color: rgb(255 255 255 / .78); }
+    .cs-label { font-size: .95rem; font-weight: 600; }
+    .cs-big { margin: .4rem 0 .5rem; font-size: clamp(3.6rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    [dir="rtl"] .cs-big { text-align: right; }
+    .cs-bars { display: grid; gap: 1.3rem; margin: 2.5rem 0; }
+    .cs-bar { display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem; font-weight: 600; }
+    .cs-bar i { grid-column: 1 / -1; height: 10px; border-radius: 999px; overflow: hidden; background: rgb(255 255 255 / .14); }
+    .cs-bar i::before { content: ""; display: block; width: calc(var(--v) * 1%); height: 100%; border-radius: inherit; background: rgb(var(--t-soft)); transition: width 1.3s cubic-bezier(.22, 1, .36, 1); }
+    .cs-bar:nth-child(3) i::before { transition-delay: .12s; }
+    .cs-bar:nth-child(4) i::before { transition-delay: .24s; }
+    .cs-panel.is-waiting .cs-bar i::before { width: 0; transition: none; }
+    .cs-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .cs-tools { font-size: .92rem; }
+    .cs-btn { color: #0b1512; background: #fff; border-color: #fff; }
+    .cs-btn:hover { background: rgb(255 255 255 / .88); }
+    @media (max-width: 1023px) { .cs-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .cs-bar i::before { transition: none; } }
+
     /* card carousel: the chosen card stands in front, the others wait behind it (script: "Featured projects: carousel") */
     .fp { overflow-x: clip; }
     .fp-grid.is-flow { --w: min(500px, 78vw); grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0;
@@ -1251,53 +1279,44 @@ window.PORTFOLIO_METRICS = [
     </div>
 </section>
 
-<!-- Section 5 — Featured Case Study -->
-<section class="py-12 lg:py-16">
-    <div class="w-[98vw] mx-auto px-0">
-        <div class="scroll-hidden from-bottom rounded-2xl border border-slate-200 bg-white overflow-hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-2">
-                <div class="p-7 lg:p-10">
-                    <div class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 mb-3">{% translate "Case Study" %}
-                    </div>
-                    <h4 class="text-2xl lg:text-3xl font-extrabold text-slate-900 mb-3">{% translate "Academic Performance Dashboard" %}
-                    </h4>
-                    <p class="text-slate-600 mb-6">{% translate "Built an interactive dashboard to visualize student results, identify trends, and flag at-risk learners early for timely intervention." %}</p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                        <div class="bg-slate-50 rounded-lg p-4">
-                            <div class="text-xs uppercase text-slate-500 mb-1">{% translate "Problem" %}</div>
-                            <p class="text-sm text-slate-700">{% translate "Raw records made trend analysis and risk detection slow." %}
-                            </p>
-                        </div>
-                        <div class="bg-slate-50 rounded-lg p-4">
-                            <div class="text-xs uppercase text-slate-500 mb-1">{% translate "Approach" %}</div>
-                            <p class="text-sm text-slate-700">{% translate "Cleaned data, created KPIs, and built filterable visuals." %}
-                            </p>
-                        </div>
-                        <div class="bg-slate-50 rounded-lg p-4">
-                            <div class="text-xs uppercase text-slate-500 mb-1">{% translate "Result" %}</div>
-                            <p class="text-sm text-slate-700">{% translate "Faster reporting and clearer insights for decision-making." %}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        {% blocktranslate trimmed %}<span class="px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">Power
-                            BI</span>
-                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">Data
-                            Cleaning</span>
-                        <span
-                            class="px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">SQL</span>{% endblocktranslate %}
-                    </div>
-
-                    <a href="https://nariman-academic-performance-dashboard.onrender.com/" target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center px-5 py-3 bg-[#1a2b42] text-white rounded-lg font-semibold hover:bg-[#122033] transition-colors">{% translate "View Full Case Study" %}</a>
+<!-- Section 5 — Case Study -->
+<section class="cs" id="case-study" aria-labelledby="cs-title">
+    <div class="fp-wrap cs-grid">
+        <div>
+            <div class="scroll-hidden from-bottom">
+                <div class="fp-eyebrow">{% translate "Case Study" %}</div>
+                <h2 id="cs-title">Customer Feedback Analyzer</h2>
+                <p class="cs-lead">{% translate "How I taught a model to read customer reviews and tell whether people are happy." %}</p>
+            </div>
+            <dl class="cs-steps">
+                <div class="scroll-hidden from-bottom">
+                    <dt>{% translate "Problem" %}</dt>
+                    <dd>{% translate "A small business can receive hundreds of reviews. Reading them all takes time, and unhappy customers are easy to miss." %}</dd>
                 </div>
-                <div class="h-72 lg:h-auto bg-slate-200">
-                    <img src="{% static 'images/academic.jpg' %}" alt="{% translate 'Featured case study preview' %}"
-                        class="w-full h-full object-cover">
+                <div class="scroll-hidden from-bottom">
+                    <dt>{% translate "What I did" %}</dt>
+                    <dd>{% translate "I started with 568,454 Amazon food reviews and removed the duplicates, which left 393,579. I compared several models and kept the one that treated all three groups best." %}</dd>
                 </div>
+                <div class="scroll-hidden from-bottom">
+                    <dt>{% translate "What was hard" %}</dt>
+                    <dd>{% translate "Neutral reviews are rare, so an early version found only 18% of them. After I adjusted its scores it finds 39%, and overall accuracy dropped by less than one point." %}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="cs-panel scroll-hidden from-bottom" id="cs-panel">
+            <div class="cs-label">{% translate "Result" %}</div>
+            <div class="cs-big"><span data-to="87.7">87.7</span>%</div>
+            <p>{% translate "of 78,716 new reviews were labelled correctly." %}</p>
+            <div class="cs-bars">
+                <div class="cs-label">{% translate "Found correctly in each group" %}</div>
+                <div class="cs-bar" style="--v:94"><span>{% translate "Positive" %}</span><b>94%</b><i></i></div>
+                <div class="cs-bar" style="--v:81"><span>{% translate "Negative" %}</span><b>81%</b><i></i></div>
+                <div class="cs-bar" style="--v:39"><span>{% translate "Neutral" %}</span><b>39%</b><i></i></div>
+            </div>
+            <div class="cs-foot">
+                <div class="cs-tools">Python · scikit-learn · Streamlit</div>
+                <a class="fp-btn cs-btn" href="https://reveiwpulse.streamlit.app/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
             </div>
         </div>
     </div>
@@ -1327,6 +1346,33 @@ window.PORTFOLIO_METRICS = [
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // ========================================================
+        // Section 5 — Case study: the number counts up and the bars fill each time they come into view
+        // ========================================================
+        (function initCaseStudy() {
+            const panel = document.getElementById('cs-panel');
+            if (!panel || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const num = panel.querySelector('[data-to]');
+            const to = Number(num.dataset.to);
+            let frame = null;
+            panel.classList.add('is-waiting');
+            new IntersectionObserver(([entry]) => {
+                if (!entry.isIntersecting) {
+                    cancelAnimationFrame(frame);
+                    panel.classList.add('is-waiting');
+                    num.textContent = to;
+                } else if (entry.intersectionRatio >= .35 && panel.classList.contains('is-waiting')) {
+                    panel.classList.remove('is-waiting');
+                    const start = performance.now();
+                    (function tick(now) {
+                        const t = Math.min(Math.max((now - start) / 1300, 0), 1);
+                        num.textContent = (to * (1 - Math.pow(1 - t, 3))).toFixed(1);
+                        if (t < 1) frame = requestAnimationFrame(tick);
+                    })(start);
+                }
+            }, { threshold: [0, .35] }).observe(panel);
+        })();
+
         // ========================================================
         // Section 3 — Featured projects: carousel
         // ========================================================

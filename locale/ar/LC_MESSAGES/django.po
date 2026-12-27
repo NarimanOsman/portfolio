@@ -1196,3 +1196,36 @@ msgstr "فيديو"
 
 msgid "Gym dashboard with finance, membership and monthly clients"
 msgstr "لوحة بيانات النادي: المالية والاشتراكات والعملاء شهريًا"
+
+msgid "How I taught a model to read customer reviews and tell whether people are happy."
+msgstr "كيف علّمت نموذجًا قراءة آراء العملاء ومعرفة مدى رضاهم."
+
+msgid "A small business can receive hundreds of reviews. Reading them all takes time, and unhappy customers are easy to miss."
+msgstr "قد يتلقى المشروع الصغير مئات الآراء. قراءتها كلها تستغرق وقتًا، ومن السهل ألا يُلاحَظ العملاء غير الراضين."
+
+msgid "What I did"
+msgstr "ما قمت به"
+
+msgid "I started with 568,454 Amazon food reviews and removed the duplicates, which left 393,579. I compared several models and kept the one that treated all three groups best."
+msgstr "بدأت بـ 568,454 رأيًا من أمازون عن منتجات غذائية، وبعد حذف المكرر بقي 393,579. قارنت عدة نماذج واخترت الأفضل في التعامل مع الفئات الثلاث."
+
+msgid "What was hard"
+msgstr "ما كان صعبًا"
+
+msgid "Neutral reviews are rare, so an early version found only 18%% of them. After I adjusted its scores it finds 39%%, and overall accuracy dropped by less than one point."
+msgstr "الآراء المحايدة نادرة، لذلك لم تعثر نسخة أولى إلا على 18%% منها. بعد تعديل الدرجات أصبح النموذج يعثر على 39%%، ولم تنخفض الدقة الإجمالية إلا بأقل من نقطة واحدة."
+
+msgid "of 78,716 new reviews were labelled correctly."
+msgstr "من 78,716 رأيًا جديدًا صُنّفت بشكل صحيح."
+
+msgid "Found correctly in each group"
+msgstr "ما تم التعرف عليه بشكل صحيح في كل فئة"
+
+msgid "Positive"
+msgstr "إيجابية"
+
+msgid "Negative"
+msgstr "سلبية"
+
+msgid "Neutral"
+msgstr "محايدة"
