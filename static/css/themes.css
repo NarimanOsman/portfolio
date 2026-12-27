@@ -199,9 +199,6 @@ html[data-palette] body {
 
 /* One background for the whole page: white smoke in light mode, charcoal in dark mode */
 html[data-palette] :is(.ui-page, .ui-section.alt),
-html[data-palette] footer.bg-slate-50 {
-    background-color: var(--p-page);
-}
 
 html[data-palette] .sk-tile {
     --a: rgb(var(--t-acc));
