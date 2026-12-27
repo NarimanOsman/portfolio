@@ -1005,8 +1005,8 @@ msgstr "Aller à la carte"
 msgid "Search"
 msgstr "Rechercher"
 
-msgid "Search pages and projects"
-msgstr "Rechercher des pages et des projets"
+msgid "Search pages"
+msgstr "Rechercher des pages"
 
 msgid "Search the menu"
 msgstr "Rechercher dans le menu"

@@ -243,13 +243,12 @@
     });
     side.addEventListener('pointerleave', undock);
 
-    // Search pages and projects
+    // Search pages
     input.addEventListener('input', () => {
         const q = input.value.trim().toLowerCase();
         const match = (el) => el.getAttribute('aria-label').toLowerCase().includes(q);
         let hits = 0;
         rows.forEach((r, i) => { r.hidden = ghosts[i].hidden = !match(r); hits += !r.hidden; });
-        $('.pm-pr', phone).forEach((r) => { r.hidden = !match(r); hits += !r.hidden; });
         one('.pm-none').hidden = hits > 0;
         placeTab();
     });

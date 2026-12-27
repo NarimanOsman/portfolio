@@ -308,7 +308,7 @@ html.dark [data-theme-toggle] .sun {
     inset-inline-start:14px;
     top:14px;
     width:68px;
-    height:min(748px,100dvh - 28px);
+    height:min(690px,100dvh - 28px);
     border-radius:34px;
     overflow:hidden;
     color:#fff;
@@ -344,8 +344,8 @@ html.dark [data-theme-toggle] .sun {
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:10px;
-    padding:8px 0 18px;
+    gap:16px;
+    padding:8px 0 20px;
 }
 
 #phone-menu[data-m="2"] .pm-side .pm-strip {
@@ -405,7 +405,7 @@ html.dark [data-theme-toggle] .sun {
 #phone-menu .pm-col {
     position:absolute;
     inset:0;
-    padding:12px 0;
+    padding:14px 0;
     display:flex;
     flex-direction:column;
     transition:inset-inline-end .5s var(--e);
@@ -488,7 +488,7 @@ html.dark [data-theme-toggle] .sun {
     display:flex;
     align-items:center;
     height:44px;
-    margin:14px 12px 0;
+    margin:22px 12px 0;
     border-radius:22px;
     background:rgba(255,255,255,.12);
     overflow:hidden;
@@ -535,14 +535,14 @@ html.dark [data-theme-toggle] .sun {
 
 #phone-menu .pm-list {
     position:relative;
-    padding:18px 0 4px;
+    padding:26px 0 4px;
 }
 
 #phone-menu .pm-row {
     display:flex;
     align-items:center;
     height:44px;
-    margin:0 12px 8px;
+    margin:0 12px 20px;
     border-radius:22px;
     font-weight:600;
     overflow:hidden;
@@ -555,26 +555,10 @@ html.dark [data-theme-toggle] .sun {
     color:inherit;
 }
 
-#phone-menu .pm-row i,
-#phone-menu .pm-pr i {
+#phone-menu .pm-row i {
     flex:none;
     width:44px;
     height:44px;
-    display:grid;
-    place-items:center;
-}
-
-#phone-menu .pm-row em {
-    margin-inline-start:auto;
-    margin-inline-end:9px;
-    min-width:24px;
-    height:24px;
-    border-radius:12px;
-    background:#f5ad55;
-    color:#3a2000;
-    font-style:normal;
-    font-size:13px;
-    font-weight:700;
     display:grid;
     place-items:center;
 }
@@ -583,7 +567,7 @@ html.dark [data-theme-toggle] .sun {
     position:absolute;
     left:12px;
     right:12px;
-    top:18px;
+    top:26px;
     height:44px;
     pointer-events:none;
     transition:inset-inline-end .5s var(--e);
@@ -642,62 +626,12 @@ html.dark [data-theme-toggle] .sun {
     position:absolute;
     inset-inline:-12px 0;
     top:0;
-    padding:18px 0 4px;
+    padding:26px 0 4px;
 }
 
 #phone-menu .pm-ghost .pm-row {
     background:none;
     box-shadow:none;
-}
-
-#phone-menu .pm-sub {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    height:44px;
-    margin-block:2px 0;
-    margin-inline:20px 12px;
-    font-size:13px;
-    font-weight:700;
-    color:rgba(255,255,255,.76);
-}
-
-#phone-menu .pm-sub a {
-    width:44px;
-    height:44px;
-    margin-inline-end:-8px;
-    display:grid;
-    place-items:center;
-}
-
-#phone-menu .pm-pr {
-    display:flex;
-    align-items:center;
-    height:44px;
-    margin:0 12px;
-    border-radius:16px;
-    font-weight:500;
-    overflow:hidden;
-    transition:background .25s;
-}
-
-#phone-menu .pm-pr:hover {
-    background:rgba(255,255,255,.1);
-    color:#fff;
-}
-
-#phone-menu .pm-pr s {
-    width:12px;
-    height:12px;
-    border-radius:4px;
-    background:var(--c);
-    box-shadow:0 0 12px var(--c);
-}
-
-#phone-menu .pm-pr .pm-fd {
-    overflow:hidden;
-    text-overflow:ellipsis;
-    padding-inline-end:10px;
 }
 
 #phone-menu .pm-cv {
@@ -706,7 +640,7 @@ html.dark [data-theme-toggle] .sun {
     align-items:center;
     gap:8px;
     height:56px;
-    margin:10px 8px 8px;
+    margin:14px 8px 14px;
     padding-block:0;
     padding-inline:4px 6px;
     border-radius:20px;
@@ -750,8 +684,8 @@ html.dark [data-theme-toggle] .sun {
     flex:none;
     display:flex;
     align-items:center;
-    gap:10px;
-    padding:10px 12px 0;
+    gap:12px;
+    padding:14px 12px 0;
     border-top:1px solid rgba(255,255,255,.1);
 }
 
@@ -804,6 +738,33 @@ html.dark [data-theme-toggle] .sun {
     padding: 0;
     outline: 0;
     box-shadow: none;
+}
+
+/* Long translations end in "..." instead of sliding under the white strip */
+#phone-menu .pm-me .pm-fd {
+    min-width: 0;
+}
+
+#phone-menu .pm-me small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Short screens: slightly tighter, so every page stays visible */
+@media (max-height: 670px) {
+    #phone-menu .pm-find {
+        margin-top: 14px;
+    }
+
+    #phone-menu .pm-list,
+    #phone-menu .pm-ghost {
+        padding-top: 18px;
+    }
+
+    #phone-menu .pm-row {
+        margin-bottom: 10px;
+    }
 }
 
 #phone-menu .pm-vert {
