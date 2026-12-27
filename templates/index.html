@@ -719,47 +719,47 @@ window.PORTFOLIO_METRICS = [
         transition-delay: 0s;
     }
 
-    /* tool marquee */
+    /* tools running through a dark strip, edge to edge */
     .sk-marquee {
-        margin-top: 3.25rem;
+        margin-top: clamp(3rem, 5vw, 4.25rem);
         overflow: hidden;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        background: rgb(var(--t-navy));
     }
+
+    .dark .sk-marquee { background: #17181b; }
 
     .sk-track {
         display: flex;
         width: max-content;
-        animation: sk-scroll 32s linear infinite;
+        animation: sk-scroll 72s linear infinite;
     }
 
     .sk-marquee:hover .sk-track { animation-play-state: paused; }
 
     .sk-track ul {
         display: flex;
-        gap: 2.75rem;
-        padding-inline-end: 2.75rem;
         font-weight: 700;
-        font-size: 1.05rem;
-        color: var(--p-muted);
+        font-size: clamp(1rem, 1.25vw, 1.15rem);
+        color: #fff;
     }
 
     .sk-track li {
         display: inline-flex;
         align-items: center;
-        gap: .6rem;
+        padding-block: clamp(1rem, 1.6vw, 1.4rem);
         white-space: nowrap;
         transition: color .2s;
     }
 
-    .sk-track li:hover { color: var(--p-text); }
+    .sk-track li:hover { color: rgb(var(--t-soft)); }
 
     .sk-track li::before {
         content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: rgb(var(--t-acc));
+        width: 8px;
+        height: 8px;
+        margin-inline: clamp(1.1rem, 1.9vw, 1.75rem);
+        transform: rotate(45deg);
+        background: rgb(var(--t-bright));
     }
 
     [dir="rtl"] .sk-track { animation-name: sk-scroll-rtl; }
@@ -1032,12 +1032,15 @@ window.PORTFOLIO_METRICS = [
 
         <div class="sk-dots" id="sk-dots" aria-label="{% translate 'Skills navigation dots' %}"
             data-label="{% translate 'Go to card' %}"></div>
+    </div>
 
-        <div class="sk-marquee sk-reveal" style="--d:3" aria-hidden="true">
-            <div class="sk-track">
-                <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>OpenCV</li><li>MediaPipe</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Excel</li><li>NLTK</li><li>spaCy</li></ul>
-                <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>OpenCV</li><li>MediaPipe</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Excel</li><li>NLTK</li><li>spaCy</li></ul>
-            </div>
+    {# four copies, so the strip stays full on very wide screens #}
+    <div class="sk-marquee sk-reveal" style="--d:3" aria-hidden="true">
+        <div class="sk-track">
+            <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>OpenCV</li><li>MediaPipe</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Excel</li><li>NLTK</li><li>spaCy</li></ul>
+            <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>OpenCV</li><li>MediaPipe</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Excel</li><li>NLTK</li><li>spaCy</li></ul>
+            <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>OpenCV</li><li>MediaPipe</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Excel</li><li>NLTK</li><li>spaCy</li></ul>
+            <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>OpenCV</li><li>MediaPipe</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Excel</li><li>NLTK</li><li>spaCy</li></ul>
         </div>
     </div>
 </section>
