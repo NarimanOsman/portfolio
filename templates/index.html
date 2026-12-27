@@ -938,6 +938,25 @@ window.PORTFOLIO_METRICS = [
     .fp-tabs button[aria-current="true"] { color: rgb(var(--t-on)); background: rgb(var(--t-acc)); }
 
     @media (max-width: 767px) { .fp-grid { grid-template-columns: 1fr; } }
+
+    /* card carousel: the chosen card stands in front, the others wait behind it (script: "Featured projects: carousel") */
+    .fp { overflow-x: clip; }
+    .fp-grid.is-flow { --w: min(500px, 78vw); grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0;
+        margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem)); touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+    .is-flow .fp-card { grid-area: 1 / 1; width: var(--w); cursor: pointer; will-change: transform, opacity, filter;
+        transition: box-shadow .6s ease, border-color .6s ease; }
+    .is-flow .fp-card.is-front { cursor: grab; border-color: rgb(var(--t-acc) / .45);
+        box-shadow: 0 0 90px -12px rgb(var(--t-acc) / .5), 0 34px 60px -34px rgb(var(--t-acc) / .7); }
+    .is-flow.is-dragging .fp-card { cursor: grabbing; }
+    .is-flow img { -webkit-user-drag: none; }
+
+    .fp-dots { display: flex; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
+    .fp-dots[hidden] { display: none; }
+    .fp-dots button { padding: 14px 5px; }
+    .fp-dots button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 999px; background: rgb(var(--b-ink) / .25); transition: width .4s cubic-bezier(.22, 1, .36, 1), background .3s; }
+    .fp-dots button[aria-current="true"]::before { width: 28px; background: rgb(var(--t-acc)); }
+    .fp-dots button:focus-visible { outline: 3px solid rgb(var(--t-acc)); border-radius: 10px; }
+    @media (max-width: 640px) { .fp-actions .fp-btn { padding-inline: 1rem; } }
     @media (prefers-reduced-motion: reduce) { .fp-media img { transition: none; } .fp-view[open], .fp-stage img.is-new { animation: none; } }
 </style>
 <!-- Section 1 — Hero -->
@@ -1107,8 +1126,9 @@ window.PORTFOLIO_METRICS = [
             <p>{% translate "Two live AI apps and two interactive Power BI dashboards." %}</p>
         </div>
 
-        <div class="fp-grid">
-            <article class="fp-card scroll-hidden from-bottom ">
+        <!-- To add a project: copy one <article class="fp-card"> block and change its text. The dots follow by themselves. -->
+        <div class="fp-grid" id="fp-flow">
+            <article class="fp-card">
                 <div class="fp-media is-phones"><img src="{% static 'images/work/janiscan-home.webp' %}" width="417" height="900" alt="{% translate 'JaniScan home screen on a phone' %}" loading="lazy"><img src="{% static 'images/work/janiscan-scan.webp' %}" width="417" height="900" alt="{% translate 'JaniScan leaf scan screen on a phone' %}" loading="lazy"></div>
                 <div class="fp-body">
                     <div class="fp-type">{% translate "AI app" %}</div>
@@ -1120,7 +1140,7 @@ window.PORTFOLIO_METRICS = [
                     </div>
                 </div>
             </article>
-            <article class="fp-card scroll-hidden from-bottom delay-1">
+            <article class="fp-card">
                 <div class="fp-media is-start"><img src="{% static 'images/work/feedback.webp' %}" width="1200" height="675" alt="{% translate 'Customer Feedback Analyzer home screen' %}" loading="lazy"></div>
                 <div class="fp-body">
                     <div class="fp-type">{% translate "AI app" %}</div>
@@ -1132,7 +1152,7 @@ window.PORTFOLIO_METRICS = [
                     </div>
                 </div>
             </article>
-            <article class="fp-card scroll-hidden from-bottom " data-dash="uber" data-video="{% static 'images/work/uber.mp4' %}">
+            <article class="fp-card" data-dash="uber" data-video="{% static 'images/work/uber.mp4' %}">
                 <div class="fp-media "><img src="{% static 'images/work/uber-1.webp' %}" width="1438" height="804" alt="{% translate 'First page of the Uber trip analysis dashboard' %}" loading="lazy"></div>
                 <div class="fp-body">
                     <div class="fp-type">{% translate "Power BI dashboard" %}</div>
@@ -1145,7 +1165,7 @@ window.PORTFOLIO_METRICS = [
                     </div>
                 </div>
             </article>
-            <article class="fp-card scroll-hidden from-bottom delay-1" data-dash="gym" data-video="{% static 'images/work/gym.mp4' %}">
+            <article class="fp-card" data-dash="gym" data-video="{% static 'images/work/gym.mp4' %}">
                 <div class="fp-media"><img src="{% static 'images/work/gym.webp' %}" width="1272" height="714" alt="{% translate 'Gym dashboard with finance, membership and monthly clients' %}" loading="lazy"></div>
                 <div class="fp-body">
                     <div class="fp-type">{% translate "Power BI dashboard" %}</div>
@@ -1159,6 +1179,7 @@ window.PORTFOLIO_METRICS = [
                 </div>
             </article>
         </div>
+        <div class="fp-dots" id="fp-dots" hidden></div>
     </div>
 
     <dialog class="fp-view" id="fp-view" aria-labelledby="fp-view-title">
@@ -1306,6 +1327,161 @@ window.PORTFOLIO_METRICS = [
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // ========================================================
+        // Section 3 — Featured projects: carousel
+        // ========================================================
+        (function initProjectFlow() {
+            const flow = document.getElementById('fp-flow');
+            const dotsBox = document.getElementById('fp-dots');
+            if (!flow || !dotsBox) return;
+            const cards = Array.from(flow.querySelectorAll('.fp-card'));
+            const count = cards.length;
+            if (count < 3) return;                       // too few cards to stand behind each other
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+            let pos = 0;                                 // which card is in front (between two cards while moving)
+            let spread = 1;                              // 0 = all behind the front card, 1 = fanned out
+            let frame = null, front = -1;
+
+            flow.classList.add('is-flow');
+            const dots = cards.map((card, i) => {
+                const d = document.createElement('button');
+                d.type = 'button';
+                d.setAttribute('aria-label', card.querySelector('h3').textContent);
+                d.addEventListener('click', () => goTo(i));
+                dotsBox.appendChild(d);
+                return d;
+            });
+            dotsBox.hidden = false;
+
+            const mix = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+            const wrap = n => ((n % count) + count) % count;
+            // shortest way from the front to card i, so the row never ends
+            function away(i) {
+                const d = wrap(i - pos);
+                return d > count / 2 ? d - count : d;
+            }
+
+            function place() {
+                const active = wrap(Math.round(pos));
+                cards.forEach((card, i) => {
+                    const d = away(i), far = Math.abs(d), side = Math.sign(d) * dir;
+                    const x = side * spread * (far <= 1 ? far * 75 : 75 + (far - 1) * 45);     // % of the card's width
+                    const scale = far <= 1 ? mix(1, .74, far) : mix(.74, .56, far - 1);
+                    const last = Math.min(2, count / 2);                                       // fully faded before it changes side
+                    card.style.transform = 'translateX(' + x.toFixed(2) + '%) scale(' + scale.toFixed(4) + ')';
+                    card.style.opacity = (far <= 1 ? mix(1, .6, far) : mix(.6, 0, (far - 1) / (last - 1))).toFixed(3);
+                    card.style.filter = far < .01 ? 'none' : 'blur(' + Math.min(far * 2, 4).toFixed(2) + 'px)';
+                    card.style.zIndex = Math.round(100 - far * 10);
+                    card.style.visibility = far > last - .02 ? 'hidden' : '';
+                });
+                if (active === front) return;
+                front = active;
+                cards.forEach((card, i) => {
+                    card.classList.toggle('is-front', i === active);
+                    Array.from(card.children).forEach(c => { c.inert = i !== active; });
+                    dots[i].setAttribute('aria-current', i === active);
+                });
+            }
+
+            function run(duration, step) {
+                cancelAnimationFrame(frame);
+                if (reduced) { step(1); place(); return; }
+                const start = performance.now();
+                (function tick(now) {
+                    const t = Math.min(Math.max((now - start) / duration, 0), 1);
+                    step(1 - Math.pow(1 - t, 4));
+                    place();
+                    if (t < 1) frame = requestAnimationFrame(tick);
+                })(start);
+            }
+
+            function moveTo(target) {
+                const from = pos, open = spread;
+                run(750, t => { pos = mix(from, target, t); spread = mix(open, 1, t); if (t === 1) pos = wrap(target); });
+            }
+            function goTo(i) { moveTo(pos + away(i)); }
+
+            // swipe or drag
+            let grab = null, dragged = false;
+            flow.addEventListener('pointerdown', e => {
+                if (e.button) return;
+                dragged = false;
+                grab = { x: e.clientX, y: e.clientY, pos, id: e.pointerId, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
+            });
+            flow.addEventListener('pointermove', e => {
+                if (!grab || e.pointerId !== grab.id) return;
+                const dx = e.clientX - grab.x;
+                if (!dragged) {
+                    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - grab.y)) return;
+                    dragged = true;
+                    cancelAnimationFrame(frame);
+                    spread = 1;
+                    grab.pos = pos;
+                    grab.x = e.clientX;
+                    flow.setPointerCapture(e.pointerId);
+                    flow.classList.add('is-dragging');
+                    return;
+                }
+                const passed = e.timeStamp - grab.lastT;
+                if (passed > 0) grab.speed = (e.clientX - grab.lastX) / passed;
+                grab.lastX = e.clientX;
+                grab.lastT = e.timeStamp;
+                pos = grab.pos - Math.max(-1, Math.min(1, dx / (cards[0].offsetWidth * .75))) * dir;
+                place();
+            });
+            function release(e) {
+                if (!grab || e.pointerId !== grab.id) return;
+                if (dragged) {
+                    flow.classList.remove('is-dragging');
+                    const moved = pos - grab.pos;
+                    const flick = e.timeStamp - grab.lastT < 80 && Math.abs(grab.speed) > .35 ? -Math.sign(grab.speed) * dir : 0;
+                    let step = Math.abs(moved) > .22 ? Math.sign(moved) : 0;
+                    if (flick) step = flick === Math.sign(moved) ? flick : 0;
+                    moveTo(Math.round(grab.pos) + step);
+                    setTimeout(() => { dragged = false; }, 60);      // only the click that ends this drag is ignored
+                }
+                grab = null;
+            }
+            flow.addEventListener('pointerup', release);
+            flow.addEventListener('pointercancel', release);
+            flow.addEventListener('dragstart', e => e.preventDefault());
+
+            // a drag never opens a link; a click on a card behind brings it to the front
+            flow.addEventListener('click', e => {
+                if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; return; }
+                const i = cards.indexOf(e.target.closest('.fp-card'));
+                if (i > -1 && i !== front) goTo(i);
+            }, true);
+
+            [flow, dotsBox].forEach(box => box.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                const next = wrap(front + (e.key === 'ArrowRight' ? 1 : -1) * dir);
+                goTo(next);
+                if (box === dotsBox) dots[next].focus();
+            }));
+
+            // the cards fan out from behind the front card each time the section comes into view
+            if (!reduced && 'IntersectionObserver' in window) {
+                spread = 0;
+                let waiting = true;
+                new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) {
+                        cancelAnimationFrame(frame);
+                        pos = wrap(Math.round(pos));
+                        spread = 0;
+                        waiting = true;
+                        place();
+                    } else if (waiting && entry.intersectionRatio >= .25) {
+                        waiting = false;
+                        run(1100, t => { spread = t; });
+                    }
+                }, { threshold: [0, .25] }).observe(flow);
+            }
+            place();
+        })();
+
         // ========================================================
         // Section 3 — Featured projects: dashboard viewer
         // ========================================================
