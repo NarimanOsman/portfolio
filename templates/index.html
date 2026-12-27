@@ -6,6 +6,7 @@
 {% load static %}
 {% block nav_tone %}dark{% endblock %}
 {% block main_offset %}0{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/chat.css' %}">{% endblock %}
 {% block content %}
 <!-- ==========================================================================
      STATISTICS / METRICS CONFIGURATION
@@ -1940,4 +1941,7 @@ window.PORTFOLIO_METRICS = [
         })();
     });
 </script>
+
+{% include 'chat.html' %}
+<script src="{% static 'js/chat.js' %}" defer></script>
 {% endblock %}

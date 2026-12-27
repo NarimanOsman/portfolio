@@ -1229,3 +1229,111 @@ msgstr "Négatifs"
 
 msgid "Neutral"
 msgstr "Neutres"
+
+msgid "Hello! Ask me about my projects, skills, studies or availability."
+msgstr "Bonjour ! Posez-moi une question sur mes projets, mes compétences, mes études ou ma disponibilité."
+
+msgid "You’re welcome! Is there anything else you’d like to know?"
+msgstr "Avec plaisir ! Voulez-vous savoir autre chose ?"
+
+msgid "My main projects are JaniScan, which spots crop diseases from a leaf photo, Customer Feedback Analyzer, which sorts customer reviews by feeling, and two Power BI dashboards about Uber trips and a gym."
+msgstr "Mes projets principaux : JaniScan, qui repère les maladies des cultures sur une photo de feuille, Customer Feedback Analyzer, qui classe les avis clients selon leur ton, et deux tableaux de bord Power BI sur les trajets Uber et une salle de sport."
+
+msgid "I work with data analysis, machine learning, computer vision and dashboards. My daily tools include Python, Pandas, SQL, Power BI and scikit-learn, and I build web apps with Django."
+msgstr "Je travaille en analyse de données, apprentissage automatique, vision par ordinateur et tableaux de bord. Mes outils : Python, Pandas, SQL, Power BI et scikit-learn. Je crée aussi des applications web avec Django."
+
+msgid "Yes. I am open to internships, collaborations and research projects, remote or local. The quickest way to reach me is WhatsApp."
+msgstr "Oui. Je suis disponible pour des stages, des collaborations et des projets de recherche, à distance ou sur place. Le plus rapide est de m’écrire sur WhatsApp."
+
+msgid "You can write to me on WhatsApp, or find my email, phone and LinkedIn on the Contact page."
+msgstr "Écrivez-moi sur WhatsApp, ou trouvez mon e-mail, mon téléphone et mon LinkedIn sur la page Contact."
+
+msgid "Of course. You can download it here as a PDF."
+msgstr "Bien sûr. Vous pouvez le télécharger ici en PDF."
+
+msgid "I am in my fourth year of Computer Science and Data Science at Kigali Independent University (ULK) in Rwanda. My bachelor’s degree runs from 2023 to 2027."
+msgstr "Je suis en quatrième année d’informatique et de science des données à la Kigali Independent University (ULK), au Rwanda. Ma licence va de 2023 à 2027."
+
+msgid "I have 12 certificates from MongoDB University. You can open each one on the About page."
+msgstr "J’ai 12 certificats de MongoDB University. Vous pouvez tous les ouvrir sur la page À propos."
+
+msgid "Since 2023 I have worked on data management and analysis at university, and on websites as a freelancer and for academic projects."
+msgstr "Depuis 2023, je travaille sur la gestion et l’analyse de données à l’université, et sur des sites web en freelance et pour des projets académiques."
+
+msgid "I speak English and Arabic. This website is also available in French."
+msgstr "Je parle anglais et arabe. Ce site est aussi disponible en français."
+
+msgid "I am South Sudanese and I live in Kigali, Rwanda. I also work remotely."
+msgstr "Je viens du Soudan du Sud et je vis à Kigali, au Rwanda. Je travaille aussi à distance."
+
+msgid "I am Nariman Osman, a data student in Kigali. I use data analysis, machine learning and web development to build practical tools for education, agriculture and beyond."
+msgstr "Je m’appelle Nariman Osman et j’étudie les données à Kigali. J’utilise l’analyse de données, l’apprentissage automatique et le web pour créer des outils utiles à l’éducation, à l’agriculture et au-delà."
+
+msgid "JaniScan checks a leaf photo for diseases and pests in cassava and maize. It covers 12 problems and works on the phone without internet."
+msgstr "JaniScan analyse une photo de feuille pour repérer les maladies et les ravageurs du manioc et du maïs. L’application couvre 12 problèmes et marche sur le téléphone, sans internet."
+
+msgid "Customer Feedback Analyzer sorts reviews into positive, neutral or negative. It was right on 87.7%% of 78,716 reviews it had never seen."
+msgstr "Customer Feedback Analyzer classe les avis en positifs, neutres ou négatifs. Il a vu juste pour 87,7 %% de 78 716 avis qu’il n’avait jamais vus."
+
+msgid "I built two interactive Power BI dashboards: one looks at 150,000 Uber rides, the other follows a gym’s money and memberships. Each has a demo video."
+msgstr "J’ai créé deux tableaux de bord Power BI interactifs : l’un étudie 150 000 trajets Uber, l’autre suit les finances et les abonnements d’une salle de sport. Chacun a une vidéo de démonstration."
+
+msgid "This is an automatic assistant with prepared answers, not a live person. For anything else, please send me a message on WhatsApp."
+msgstr "Ceci est un assistant automatique avec des réponses préparées, pas une personne en direct. Pour le reste, écrivez-moi sur WhatsApp."
+
+msgid "I don’t have an answer for that here. You can ask me directly on WhatsApp, or try one of the questions below."
+msgstr "Je n’ai pas de réponse à cela ici. Posez-moi la question sur WhatsApp, ou essayez une des questions ci-dessous."
+
+msgid "What have you built?"
+msgstr "Qu’avez-vous créé ?"
+
+msgid "What are your skills?"
+msgstr "Quelles sont vos compétences ?"
+
+msgid "Are you available for an internship?"
+msgstr "Êtes-vous disponible pour un stage ?"
+
+msgid "How can I contact you?"
+msgstr "Comment vous contacter ?"
+
+msgid "Can I see your CV?"
+msgstr "Puis-je voir votre CV ?"
+
+msgid "What do you study?"
+msgstr "Qu’étudiez-vous ?"
+
+msgid "Ask about my work"
+msgstr "Mon travail en questions"
+
+msgid "Automatic answers, not a live chat"
+msgstr "Réponses automatiques, pas de chat en direct"
+
+msgid "Conversation"
+msgstr "Conversation"
+
+msgid "Your question"
+msgstr "Votre question"
+
+msgid "Type your question"
+msgstr "Écrivez votre question"
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Ask me"
+msgstr "Une question ?"
+
+msgid "Contact page"
+msgstr "Page Contact"
+
+msgid "Download my CV"
+msgstr "Télécharger mon CV"
+
+msgid "See the projects"
+msgstr "Voir les projets"
+
+msgid "About page"
+msgstr "Page À propos"
+
+msgid "Read the case study"
+msgstr "Lire l’étude de cas"

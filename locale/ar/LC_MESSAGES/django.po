@@ -1229,3 +1229,111 @@ msgstr "سلبية"
 
 msgid "Neutral"
 msgstr "محايدة"
+
+msgid "Hello! Ask me about my projects, skills, studies or availability."
+msgstr "مرحبًا! اسألني عن مشاريعي أو مهاراتي أو دراستي أو توفّري للعمل."
+
+msgid "You’re welcome! Is there anything else you’d like to know?"
+msgstr "على الرحب والسعة! هل تود معرفة شيء آخر؟"
+
+msgid "My main projects are JaniScan, which spots crop diseases from a leaf photo, Customer Feedback Analyzer, which sorts customer reviews by feeling, and two Power BI dashboards about Uber trips and a gym."
+msgstr "مشاريعي الرئيسية هي JaniScan الذي يكشف أمراض المحاصيل من صورة ورقة، وCustomer Feedback Analyzer الذي يصنف آراء العملاء، ولوحتا بيانات Power BI عن رحلات أوبر ونادٍ رياضي."
+
+msgid "I work with data analysis, machine learning, computer vision and dashboards. My daily tools include Python, Pandas, SQL, Power BI and scikit-learn, and I build web apps with Django."
+msgstr "أعمل في تحليل البيانات وتعلم الآلة والرؤية الحاسوبية ولوحات البيانات. من أدواتي اليومية Python وPandas وSQL وPower BI وscikit-learn، كما أبني تطبيقات ويب باستخدام Django."
+
+msgid "Yes. I am open to internships, collaborations and research projects, remote or local. The quickest way to reach me is WhatsApp."
+msgstr "نعم، أرحب بفرص التدريب والتعاون والمشاريع البحثية، عن بُعد أو محليًا. أسرع طريقة للتواصل معي هي واتساب."
+
+msgid "You can write to me on WhatsApp, or find my email, phone and LinkedIn on the Contact page."
+msgstr "يمكنك مراسلتي عبر واتساب، أو تجد بريدي الإلكتروني وهاتفي وحسابي على لينكدإن في صفحة التواصل."
+
+msgid "Of course. You can download it here as a PDF."
+msgstr "بالتأكيد. يمكنك تنزيلها من هنا بصيغة PDF."
+
+msgid "I am in my fourth year of Computer Science and Data Science at Kigali Independent University (ULK) in Rwanda. My bachelor’s degree runs from 2023 to 2027."
+msgstr "أنا في السنة الرابعة في علوم الحاسوب وعلم البيانات في جامعة كيغالي المستقلة (ULK) في رواندا. تمتد دراستي للبكالوريوس من 2023 إلى 2027."
+
+msgid "I have 12 certificates from MongoDB University. You can open each one on the About page."
+msgstr "لدي 12 شهادة من MongoDB University، ويمكنك فتح كل واحدة منها في صفحة نبذة عني."
+
+msgid "Since 2023 I have worked on data management and analysis at university, and on websites as a freelancer and for academic projects."
+msgstr "منذ 2023 أعمل على إدارة البيانات وتحليلها في الجامعة، وعلى بناء المواقع بشكل حر وفي مشاريع أكاديمية."
+
+msgid "I speak English and Arabic. This website is also available in French."
+msgstr "أتحدث الإنجليزية والعربية، وهذا الموقع متاح أيضًا بالفرنسية."
+
+msgid "I am South Sudanese and I live in Kigali, Rwanda. I also work remotely."
+msgstr "أنا من جنوب السودان وأعيش في كيغالي، رواندا. وأعمل أيضًا عن بُعد."
+
+msgid "I am Nariman Osman, a data student in Kigali. I use data analysis, machine learning and web development to build practical tools for education, agriculture and beyond."
+msgstr "أنا ناريمان عثمان، أدرس البيانات في كيغالي. أستخدم تحليل البيانات وتعلم الآلة وتطوير الويب لبناء أدوات عملية للتعليم والزراعة وغيرهما."
+
+msgid "JaniScan checks a leaf photo for diseases and pests in cassava and maize. It covers 12 problems and works on the phone without internet."
+msgstr "يفحص JaniScan صورة ورقة النبات لكشف أمراض وآفات الكسافا والذرة. يغطي 12 مشكلة ويعمل على الهاتف دون إنترنت."
+
+msgid "Customer Feedback Analyzer sorts reviews into positive, neutral or negative. It was right on 87.7%% of 78,716 reviews it had never seen."
+msgstr "يصنّف Customer Feedback Analyzer الآراء إلى إيجابية أو محايدة أو سلبية. أصاب في 87.7%% من 78,716 رأيًا لم يرها من قبل."
+
+msgid "I built two interactive Power BI dashboards: one looks at 150,000 Uber rides, the other follows a gym’s money and memberships. Each has a demo video."
+msgstr "أنشأت لوحتي بيانات تفاعليتين على Power BI: إحداهما تدرس 150,000 رحلة أوبر، والأخرى تتابع مالية نادٍ رياضي واشتراكاته. لكل منهما فيديو توضيحي."
+
+msgid "This is an automatic assistant with prepared answers, not a live person. For anything else, please send me a message on WhatsApp."
+msgstr "هذا مساعد آلي بإجابات معدّة مسبقًا وليس محادثة مباشرة. لأي شيء آخر، راسلني عبر واتساب."
+
+msgid "I don’t have an answer for that here. You can ask me directly on WhatsApp, or try one of the questions below."
+msgstr "ليس لدي إجابة عن ذلك هنا. يمكنك سؤالي مباشرة عبر واتساب، أو تجربة أحد الأسئلة أدناه."
+
+msgid "What have you built?"
+msgstr "ما المشاريع التي أنجزتها؟"
+
+msgid "What are your skills?"
+msgstr "ما مهاراتك؟"
+
+msgid "Are you available for an internship?"
+msgstr "هل أنت متاح للتدريب؟"
+
+msgid "How can I contact you?"
+msgstr "كيف أتواصل معك؟"
+
+msgid "Can I see your CV?"
+msgstr "هل يمكنني رؤية سيرتك الذاتية؟"
+
+msgid "What do you study?"
+msgstr "ماذا تدرس؟"
+
+msgid "Ask about my work"
+msgstr "اسأل عن أعمالي"
+
+msgid "Automatic answers, not a live chat"
+msgstr "إجابات آلية وليست محادثة مباشرة"
+
+msgid "Conversation"
+msgstr "المحادثة"
+
+msgid "Your question"
+msgstr "سؤالك"
+
+msgid "Type your question"
+msgstr "اكتب سؤالك"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Ask me"
+msgstr "اسألني"
+
+msgid "Contact page"
+msgstr "صفحة التواصل"
+
+msgid "Download my CV"
+msgstr "تنزيل سيرتي الذاتية"
+
+msgid "See the projects"
+msgstr "عرض المشاريع"
+
+msgid "About page"
+msgstr "صفحة نبذة عني"
+
+msgid "Read the case study"
+msgstr "اقرأ دراسة الحالة"

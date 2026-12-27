@@ -1,0 +1,94 @@
+{% load i18n static %}
+<!-- Chat box with prepared answers (static/js/chat.js finds the right one, nothing is sent anywhere).
+     To add an answer: copy one <div data-topic> block, change its text, and list in data-keys the words
+     people may type in English, French or Arabic. Add data-ask to also show it as a ready question. -->
+<div class="ch" id="chat" hidden>
+    <section class="ch-panel" id="ch-panel" role="dialog" aria-labelledby="ch-title" hidden>
+        <header class="ch-top">
+            <span class="ch-face"><img src="{% static 'images/hero-portrait.webp' %}" width="586" height="855" alt=""></span>
+            <div>
+                <h2 id="ch-title">{% translate "Ask about my work" %}</h2>
+                <p>{% translate "Automatic answers, not a live chat" %}</p>
+            </div>
+            <button type="button" class="ch-close" aria-label="{% translate 'Close' %}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </header>
+        <div class="ch-log" role="log" aria-live="polite" tabindex="0" aria-label="{% translate 'Conversation' %}"></div>
+        <form class="ch-form">
+            <input type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="{% translate 'Your question' %}" placeholder="{% translate 'Type your question' %}">
+            <button type="submit" aria-label="{% translate 'Send' %}"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+        </form>
+    </section>
+    <button type="button" class="ch-open" aria-expanded="false" aria-controls="ch-panel">
+        <span class="material-symbols-outlined" aria-hidden="true">forum</span><span>{% translate "Ask me" %}</span>
+    </button>
+    <template id="ch-answers">
+        <div data-topic="hello" data-keys="hello,hi,hey,good morning,good evening,bonjour,salut,bonsoir,coucou,مرحبا,السلام عليكم,سلام,اهلا,هاي">
+            <p>{% translate "Hello! Ask me about my projects, skills, studies or availability." %}</p>
+        </div>
+        <div data-topic="thanks" data-keys="thanks,thank you,thx,great,merci,super,شكرا,شكرا لك,ممتاز">
+            <p>{% translate "You’re welcome! Is there anything else you’d like to know?" %}</p>
+        </div>
+        <div data-topic="projects" data-ask="{% translate 'What have you built?' %}" data-keys="project,projects,built,build,portfolio,work examples,made,created,apps,projet,projets,cree,realisation,realisations,applications,مشروع,مشاريع,مشاريعك,انجزت,اعمالك,تطبيقات">
+            <p>{% translate "My main projects are JaniScan, which spots crop diseases from a leaf photo, Customer Feedback Analyzer, which sorts customer reviews by feeling, and two Power BI dashboards about Uber trips and a gym." %}</p>
+            <div class="ch-links"><a href="#featured-projects">{% translate "See the projects" %}</a></div>
+        </div>
+        <div data-topic="skills" data-ask="{% translate 'What are your skills?' %}" data-keys="skill,skills,tool,tools,technology,technologies,stack,python,sql,pandas,django,machine learning,programming,good at,competence,competences,outil,outils,technologie,programmation,apprentissage,مهاره,مهارات,مهاراتك,ادوات,ادواتك,تقنيات,برمجه,بايثون">
+            <p>{% translate "I work with data analysis, machine learning, computer vision and dashboards. My daily tools include Python, Pandas, SQL, Power BI and scikit-learn, and I build web apps with Django." %}</p>
+            <div class="ch-links"><a href="{% url 'about' %}">{% translate "About page" %}</a></div>
+        </div>
+        <div data-topic="available" data-ask="{% translate 'Are you available for an internship?' %}" data-keys="available,availability,internship,intern,hire,hiring,job,work with,work for,freelance,opportunity,opportunities,remote,recruit,vacancy,collaborate,collaboration,disponible,disponibilite,stage,embaucher,emploi,travail,travailler,recruter,distance,متاح,متاحه,توفرك,تدريب,للتدريب,توظيف,وظيفه,عمل,للعمل,تعاون,عن بعد">
+            <p>{% translate "Yes. I am open to internships, collaborations and research projects, remote or local. The quickest way to reach me is WhatsApp." %}</p>
+            <div class="ch-links"><a href="https://wa.me/250793903619" target="_blank" rel="noopener noreferrer">{% translate "Chat on WhatsApp" %}</a><a href="{% static 'Nariman_CV.pdf' %}" download>{% translate "Download my CV" %}</a></div>
+        </div>
+        <div data-topic="contact" data-ask="{% translate 'How can I contact you?' %}" data-keys="contact,email,mail,phone,number,call,whatsapp,linkedin,reach,message,talk to you,contacter,telephone,numero,appeler,joindre,ecrire,تواصل,اتواصل,للتواصل,ايميل,بريد,هاتف,رقم,رقمك,اتصال,واتساب,لينكدان">
+            <p>{% translate "You can write to me on WhatsApp, or find my email, phone and LinkedIn on the Contact page." %}</p>
+            <div class="ch-links"><a href="https://wa.me/250793903619" target="_blank" rel="noopener noreferrer">{% translate "Chat on WhatsApp" %}</a><a href="{% url 'contact' %}">{% translate "Contact page" %}</a></div>
+        </div>
+        <div data-topic="cv" data-ask="{% translate 'Can I see your CV?' %}" data-keys="cv,resume,curriculum,curriculum vitae,سيره,سيرتك,سيره ذاتيه,السيره الذاتيه">
+            <p>{% translate "Of course. You can download it here as a PDF." %}</p>
+            <div class="ch-links"><a href="{% static 'Nariman_CV.pdf' %}" download>{% translate "Download my CV" %}</a></div>
+        </div>
+        <div data-topic="studies" data-ask="{% translate 'What do you study?' %}" data-keys="study,studying,studies,student,school,university,degree,education,graduate,ulk,etudes,etudiez,etudiant,etudiante,universite,diplome,ecole,licence,formation,دراسه,تدرس,تدرسين,دراستك,جامعه,شهاده جامعيه,تعليم,طالب,طالبه">
+            <p>{% translate "I am in my fourth year of Computer Science and Data Science at Kigali Independent University (ULK) in Rwanda. My bachelor’s degree runs from 2023 to 2027." %}</p>
+            <div class="ch-links"><a href="{% url 'about' %}">{% translate "About page" %}</a></div>
+        </div>
+        <div data-topic="certificates" data-keys="certificate,certificates,certification,certifications,certified,mongodb,certificat,certificats,certifie,شهاده,شهادات,شهاداتك">
+            <p>{% translate "I have 12 certificates from MongoDB University. You can open each one on the About page." %}</p>
+            <div class="ch-links"><a href="{% url 'about' %}">{% translate "About page" %}</a></div>
+        </div>
+        <div data-topic="experience" data-keys="experience,experiences,worked,career,background,years,parcours,carriere,annees,خبره,خبرات,خبرتك,عملت">
+            <p>{% translate "Since 2023 I have worked on data management and analysis at university, and on websites as a freelancer and for academic projects." %}</p>
+            <div class="ch-links"><a href="{% url 'about' %}">{% translate "About page" %}</a><a href="{% static 'Nariman_CV.pdf' %}" download>{% translate "Download my CV" %}</a></div>
+        </div>
+        <div data-topic="languages" data-keys="language,languages,speak,english,arabic,french,langue,langues,parlez,parler,anglais,arabe,francais,لغه,لغات,تتحدث,تتكلم,انجليزي,انجليزيه,عربي,عربيه,فرنسيه">
+            <p>{% translate "I speak English and Arabic. This website is also available in French." %}</p>
+        </div>
+        <div data-topic="location" data-keys="where,location,live,based,country,city,from,kigali,rwanda,sudan,nationality,ou,habitez,vivez,pays,ville,nationalite,اين,تعيش,تسكن,بلد,مدينه,جنسيه,كيغالي,رواندا,السودان">
+            <p>{% translate "I am South Sudanese and I live in Kigali, Rwanda. I also work remotely." %}</p>
+        </div>
+        <div data-topic="about" data-keys="who are you,what do you do,que faites,ماذا تعمل,who is,about you,about yourself,yourself,your name,introduce,nariman,qui etes,qui es,presentez,votre nom,من انت,من انتي,من هي,من هو,عرفني,عن نفسك,نفسك,اسمك,ناريمان">
+            <p>{% translate "I am Nariman Osman, a data student in Kigali. I use data analysis, machine learning and web development to build practical tools for education, agriculture and beyond." %}</p>
+            <div class="ch-links"><a href="{% url 'about' %}">{% translate "About page" %}</a></div>
+        </div>
+        <div data-topic="janiscan" data-keys="janiscan,jani,crop,crops,leaf,disease,plant,farmer,cassava,maize,agriculture,feuille,maladie,manioc,culture,محصول,محاصيل,ورقه,امراض,زراعه,نبات">
+            <p>{% translate "JaniScan checks a leaf photo for diseases and pests in cassava and maize. It covers 12 problems and works on the phone without internet." %}</p>
+            <div class="ch-links"><a href="https://janiscan.pages.dev/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}</a></div>
+        </div>
+        <div data-topic="feedback" data-keys="feedback,sentiment,review,reviews,customer,customers,analyzer,nlp,accuracy,avis,client,clients,precision,اراء,مشاعر,عملاء,العملاء,مراجعات">
+            <p>{% translate "Customer Feedback Analyzer sorts reviews into positive, neutral or negative. It was right on 87.7% of 78,716 reviews it had never seen." %}</p>
+            <div class="ch-links"><a href="https://reveiwpulse.streamlit.app/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}</a><a href="#case-study">{% translate "Read the case study" %}</a></div>
+        </div>
+        <div data-topic="dashboards" data-keys="dashboard,dashboards,power bi,powerbi,uber,gym,tableau de bord,tableaux de bord,salle de sport,لوحه,لوحات,لوحه بيانات,باور بي,اوبر,نادي">
+            <p>{% translate "I built two interactive Power BI dashboards: one looks at 150,000 Uber rides, the other follows a gym’s money and memberships. Each has a demo video." %}</p>
+            <div class="ch-links"><a href="#featured-projects">{% translate "See the projects" %}</a></div>
+        </div>
+        <div data-topic="bot" data-keys="robot,bot,are you real,real person,human,chatgpt,automatic,humain,vrai,automatique,روبوت,انسان,الي">
+            <p>{% translate "This is an automatic assistant with prepared answers, not a live person. For anything else, please send me a message on WhatsApp." %}</p>
+            <div class="ch-links"><a href="https://wa.me/250793903619" target="_blank" rel="noopener noreferrer">{% translate "Chat on WhatsApp" %}</a></div>
+        </div>
+        <div data-topic="unknown" data-keys="">
+            <p>{% translate "I don’t have an answer for that here. You can ask me directly on WhatsApp, or try one of the questions below." %}</p>
+            <div class="ch-links"><a href="https://wa.me/250793903619" target="_blank" rel="noopener noreferrer">{% translate "Chat on WhatsApp" %}</a></div>
+        </div>
+    </template>
+</div>
