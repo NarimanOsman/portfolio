@@ -1,6 +1,6 @@
 /* Colour themes.
    Every page reads its brand colours from the --t-* values below ("r g b", so they can be faded).
-   <html data-palette="emerald|ocean|gold|violet"> swaps them. Dark mode ignores them and uses the :root values. */
+   <html data-palette="emerald|ocean|gold|violet"> swaps them. Dark mode keeps the chosen palette and only turns the page grey. */
 :root {
     --t-navy: 15 28 46;         /* dark bands */
     --t-navy-2: 27 44 68;       /* raised surfaces on dark bands */
@@ -22,7 +22,7 @@
 }
 
 /* ---------- Bright emerald, the default: #06231c #00d68f ---------- */
-html[data-palette="emerald"]:not(.dark) {
+html[data-palette="emerald"] {
     --t-navy: 6 35 28;
     --t-navy-2: 12 58 46;
     --t-acc: 0 122 82;
@@ -50,7 +50,7 @@ html[data-palette="emerald"]:not(.dark) {
 }
 
 /* ---------- Ocean blue: #031225 #051b40 #94bcf0 #10528c #228ff4 ---------- */
-html[data-palette="ocean"]:not(.dark) {
+html[data-palette="ocean"] {
     --t-navy: 3 18 37;
     --t-navy-2: 5 27 64;
     --t-acc: 16 82 140;
@@ -75,7 +75,7 @@ html[data-palette="ocean"]:not(.dark) {
 }
 
 /* ---------- Sunshine gold: #2b1d02 #ffbe0b ---------- */
-html[data-palette="gold"]:not(.dark) {
+html[data-palette="gold"] {
     --t-navy: 43 29 2;
     --t-navy-2: 71 49 6;
     --t-acc: 143 93 0;
@@ -103,7 +103,7 @@ html[data-palette="gold"]:not(.dark) {
 }
 
 /* ---------- Royal violet: #1a0b38 #8b3dff ---------- */
-html[data-palette="violet"]:not(.dark) {
+html[data-palette="violet"] {
     --t-navy: 26 11 56;
     --t-navy-2: 46 22 92;
     --t-acc: 109 40 217;
@@ -130,8 +130,43 @@ html[data-palette="violet"]:not(.dark) {
     --p-muted: #564a70;
 }
 
+/* ---------- Dark mode: soft charcoal pages, same palette ---------- */
+html.dark[data-palette] {
+    color-scheme: dark;
+
+    --p-page: #242529;
+    --p-alt: #2b2c31;
+    --p-card: #32343a;
+    --p-line: rgba(255, 255, 255, .11);
+    --p-text: #f2f2f4;
+    --p-muted: #c0c2c9;
+
+    /* The deep shades used for text on white are too dark here: use the light ones */
+    --t-acc: var(--t-soft);
+    --t-acc-2: var(--t-pale);
+    --t-on: var(--t-navy);
+
+    --ui-bg: var(--p-page);
+    --ui-bg-alt: var(--p-alt);
+    --ui-surface: var(--p-card);
+    --ui-border: var(--p-line);
+    --ui-text: var(--p-text);
+    --ui-muted: var(--p-muted);
+    --ui-subtle: var(--p-muted);
+    --ui-tint: rgb(var(--t-soft) / .13);
+}
+
+html.dark[data-palette="ocean"] {
+    --t-bright: 34 143 244;
+    --t-bright-2: 148 188 240;
+    --t-bright-on: 3 18 37;
+}
+
+html.dark[data-palette] main .bg-white { background-color: var(--p-card); }
+html.dark[data-palette] main .border-black\/5 { border-color: var(--p-line); }
+
 /* ---------- Shared by all palettes ---------- */
-html[data-palette]:not(.dark) {
+html[data-palette] {
     --ui-bg: var(--p-page);
     --ui-bg-alt: var(--p-alt);
     --ui-border: var(--p-line);
@@ -141,75 +176,69 @@ html[data-palette]:not(.dark) {
 }
 
 /* Dark bands need a brighter button than white areas do */
-html[data-palette]:not(.dark) :is(.hd, .sk, .ui-hero, .ui-cta) {
+html[data-palette] :is(.hd, .sk, .ui-hero, .ui-cta) {
     --ui-green: rgb(var(--t-acc));
     --ui-green-2: rgb(var(--t-acc-2));
 }
 
-html[data-palette="ocean"]:not(.dark) :is(.hd, .sk, .ui-hero, .ui-cta) {
+html[data-palette="ocean"] :is(.hd, .sk, .ui-hero, .ui-cta) {
     --t-acc: 34 143 244;
     --t-acc-2: 148 188 240;
     --t-on: 3 18 37;
 }
 
-html:is([data-palette="emerald"], [data-palette="gold"], [data-palette="violet"]):not(.dark) :is(.hd, .sk, .ui-hero, .ui-cta) {
+html:is([data-palette="emerald"], [data-palette="gold"], [data-palette="violet"]) :is(.hd, .sk, .ui-hero, .ui-cta) {
     --t-acc: var(--t-bright);
     --t-acc-2: var(--t-bright-2);
     --t-on: var(--t-bright-on);
 }
 
 /* Filled buttons on white areas use the bright shade too (text keeps the deeper, readable one) */
-html[data-palette]:not(.dark) :is(.ui-btn-primary, .ui-pill.is-active) {
+html[data-palette] :is(.ui-btn-primary, .ui-pill.is-active) {
     background: rgb(var(--t-bright, var(--t-acc)));
     border-color: transparent;
     color: rgb(var(--t-bright-on, var(--t-on)));
 }
 
-html[data-palette]:not(.dark) .ui-btn-primary:hover {
+html[data-palette] .ui-btn-primary:hover {
     background: rgb(var(--t-bright-2, var(--t-acc-2)));
 }
 
-html[data-palette]:not(.dark) body {
+html[data-palette] body {
     background: var(--p-page);
     color: var(--p-text);
 }
 
-html[data-palette]:not(.dark) .sk-tile {
+html[data-palette] .sk-tile {
     --a: rgb(var(--t-soft));
 }
 
-html[data-palette]:not(.dark) .footer-brand :is(svg, small) {
+html[data-palette] .footer-brand :is(svg, small) {
     color: rgb(var(--t-acc));
 }
 
 /* Tailwind utilities used in the footer and the lower half of the home page */
-html[data-palette]:not(.dark) :is(main, footer) :is(.text-slate-900, .text-slate-700) { color: var(--p-text); }
-html[data-palette]:not(.dark) :is(main, footer) :is(.text-slate-600, .text-slate-500) { color: var(--p-muted); }
-html[data-palette]:not(.dark) :is(main, footer) :is(.text-blue-600, .text-emerald-600, .text-teal-700, .text-\[\#1C6EA4\]) { color: rgb(var(--t-acc)); }
-html[data-palette]:not(.dark) main .ui-hero :is(.text-teal-700, .text-\[\#1C6EA4\]) { color: #fff; }
-html[data-palette]:not(.dark) footer a:hover { color: var(--p-text); }
-html[data-palette]:not(.dark) :is(footer.bg-slate-50, main .bg-slate-50, main .bg-slate-100, main .bg-slate-200) { background-color: var(--p-alt); }
-html[data-palette]:not(.dark) :is(footer, main *):is(.border-slate-200, .border-slate-200\/90, .border-slate-300) { border-color: var(--p-line); }
-html[data-palette]:not(.dark) main .hover\:bg-slate-50:hover { background-color: var(--p-alt); }
-html[data-palette]:not(.dark) main .bg-slate-900 { background-color: rgb(var(--t-navy)); }
-html[data-palette]:not(.dark) main .from-emerald-500 { background-image: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-soft))); }
-html[data-palette]:not(.dark) main :is(.bg-blue-100, .bg-emerald-100, .bg-purple-100) { background-color: var(--p-alt); color: rgb(var(--t-acc)); }
-html[data-palette]:not(.dark) main :is(.bg-\[\#1a2b42\], .bg-\[\#1D9E75\], .bg-emerald-500, .bg-blue-500, .bg-amber-500) { background-color: rgb(var(--t-bright, var(--t-acc))); color: rgb(var(--t-bright-on, var(--t-on))); }
-html[data-palette]:not(.dark) main :is(.bg-\[\#1a2b42\], .bg-\[\#1D9E75\], .bg-emerald-500, .bg-blue-500, .bg-amber-500):hover { background-color: rgb(var(--t-bright-2, var(--t-acc-2))); }
-html[data-palette]:not(.dark) main .metric-card { border-top-color: rgb(var(--t-bright, var(--t-acc))); }
-html[data-palette]:not(.dark) main .metric-card > div:first-child {
+html[data-palette] :is(main, footer) :is(.text-slate-900, .text-slate-700) { color: var(--p-text); }
+html[data-palette] :is(main, footer) :is(.text-slate-600, .text-slate-500) { color: var(--p-muted); }
+html[data-palette] :is(main, footer) :is(.text-blue-600, .text-emerald-600, .text-teal-700, .text-\[\#1C6EA4\]) { color: rgb(var(--t-acc)); }
+html[data-palette] main .ui-hero :is(.text-teal-700, .text-\[\#1C6EA4\]) { color: #fff; }
+html[data-palette] footer a:hover { color: var(--p-text); }
+html[data-palette] :is(footer.bg-slate-50, main .bg-slate-50, main .bg-slate-100, main .bg-slate-200) { background-color: var(--p-alt); }
+html[data-palette] :is(footer, main *):is(.border-slate-200, .border-slate-200\/90, .border-slate-300) { border-color: var(--p-line); }
+html[data-palette] main .hover\:bg-slate-50:hover { background-color: var(--p-alt); }
+html[data-palette] main .bg-slate-900 { background-color: rgb(var(--t-navy)); }
+html[data-palette] main :is(.from-emerald-500, .h-1.bg-blue-500, .h-1.bg-amber-400) { background-image: linear-gradient(90deg, rgb(var(--t-acc)), rgb(var(--t-soft))); }
+html[data-palette] main :is(.bg-blue-100, .bg-emerald-100, .bg-purple-100) { background-color: var(--p-alt); color: rgb(var(--t-acc)); }
+html[data-palette] main :is(.bg-\[\#1a2b42\], .bg-\[\#1D9E75\], .bg-emerald-500, .bg-blue-500, .bg-amber-500) { background-color: rgb(var(--t-bright, var(--t-acc))); color: rgb(var(--t-bright-on, var(--t-on))); }
+html[data-palette] main :is(.bg-\[\#1a2b42\], .bg-\[\#1D9E75\], .bg-emerald-500, .bg-blue-500, .bg-amber-500):hover { background-color: rgb(var(--t-bright-2, var(--t-acc-2))); }
+html[data-palette] main .metric-card { border-top-color: rgb(var(--t-bright, var(--t-acc))); }
+html[data-palette] main .metric-card > div:first-child {
     color: rgb(var(--t-acc));
     background-color: var(--p-alt);
     border-color: var(--p-line);
 }
 
 /* ---------- The picker ---------- */
-/* Palettes only apply to light mode, so the picker is hidden in dark mode */
-html.dark .palette-switch,
-html.dark #phone-menu .pm-colors {
-    display: none;
-}
-
 .swatch {
     flex: none;
     width: 26px;

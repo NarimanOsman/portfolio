@@ -19,7 +19,7 @@
             try { t = localStorage.getItem('site-theme'); } catch (e) { }
             if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             if (t === 'dark') document.documentElement.classList.add('dark');
-            // Colour theme picked earlier (only visible in light mode)
+            // Colour theme picked earlier (light and dark mode)
             try { t = localStorage.getItem('site-palette'); } catch (e) { t = null; }
             document.documentElement.dataset.palette = /^(ocean|gold|violet)$/.test(t) ? t : 'emerald';
         })();

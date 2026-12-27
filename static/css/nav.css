@@ -69,11 +69,6 @@
     font-variation-settings: 'opsz' 32;
 }
 
-html:not(.dark) .footer-brand svg,
-html:not(.dark) .footer-brand small {
-    color: #15805e;
-}
-
 /* ---------- Desktop links ---------- */
 #site-header .nav-links {
     display: none;

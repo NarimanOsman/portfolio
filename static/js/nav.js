@@ -90,7 +90,7 @@
     }));
     syncTheme();
 
-    /* ---------- Colour theme (saved in localStorage, shown in light mode only) ---------- */
+    /* ---------- Colour theme (saved in localStorage, kept in dark mode) ---------- */
     const paletteButtons = $('[data-set-palette]');
     const syncPalette = () => paletteButtons.forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset.setPalette === root.dataset.palette)));
