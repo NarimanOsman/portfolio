@@ -7,80 +7,35 @@
 
 {% block extra_css %}
 <style>
-    /* featured case study */
-    .bl-feature {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        overflow: hidden;
-    }
+    /* featured case study: the story in four parts, with the numbers behind it */
+    .bl-case { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+    .bl-case h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+    [dir="rtl"] .bl-case h2 { letter-spacing: 0; line-height: 1.35; }
+    .bl-case .ui-lead { margin-top: 1.25rem; }
+    .bl-tools { margin-top: 1.4rem; font-size: .92rem; font-weight: 600; color: var(--ui-subtle); }
+    .bl-shot { overflow: hidden; border-radius: 24px; box-shadow: 0 30px 60px -34px rgb(var(--t-navy) / .55); }
+    .bl-shot img { display: block; width: 100%; height: auto; transition: transform 1s var(--ui-ease); }
+    .bl-shot:hover img { transform: scale(1.03); }
 
-    .bl-feature-media {
-        position: relative;
-        min-height: 340px;
-        overflow: hidden;
-        background: var(--ui-navy);
-    }
-
-    .bl-feature-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 1s var(--ui-ease);
-    }
-
-    .bl-feature:hover .bl-feature-media img {
-        transform: scale(1.05);
-    }
-
-    .bl-feature-body {
-        padding: clamp(2rem, 5vw, 3.5rem);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .bl-feature-body h2 {
-        margin-top: .9rem;
-        font-size: clamp(1.6rem, 3vw, 2.25rem);
-        font-weight: 800;
-        letter-spacing: -.02em;
-        line-height: 1.15;
-    }
-
-    .bl-feature-body p {
-        margin-top: 1rem;
-        line-height: 1.75;
-        color: var(--ui-muted);
-    }
-
-    .bl-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: .4rem .9rem;
-        font-size: .85rem;
-        font-weight: 600;
-        color: var(--ui-subtle);
-    }
-
-    .bl-meta span {
-        display: inline-flex;
-        align-items: center;
-        gap: .35rem;
-    }
-
-    .bl-meta .material-symbols-outlined {
-        font-size: 17px;
-    }
-
-    .bl-feature-body .bl-meta {
-        margin-top: 1.5rem;
-    }
-
-    .bl-feature-body .ui-btn {
-        align-self: flex-start;
-        margin-top: 1.9rem;
-    }
+    .bl-story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+    .bl-part { display: flex; flex-direction: column; padding: clamp(1.75rem, 3.4vw, 2.75rem); }
+    .bl-part h3 { font-size: 1.3rem; font-weight: 800; }
+    .bl-part > p { margin-top: .75rem; line-height: 1.75; color: var(--ui-muted); }
+    .bl-bars { display: grid; gap: 1.15rem; margin-top: auto; padding-top: 1.9rem; }
+    .bl-bar { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; font-size: .95rem; font-weight: 600; }
+    .bl-bar b { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    .bl-bar i { grid-column: 1 / -1; height: 10px; border-radius: 999px; overflow: hidden; background: rgb(var(--b-ink) / .09); }
+    .bl-bar i::before { content: ""; display: block; width: calc(var(--v) * 1%); height: 100%; border-radius: inherit; background: rgb(var(--t-acc)); transition: width 1.4s .15s var(--ui-ease); }
+    .bl-bar:nth-child(2) i::before { transition-delay: .3s; }
+    .bl-bar:nth-child(3) i::before { transition-delay: .45s; }
+    .bl-bar.is-soft i::before { opacity: .45; }
+    .bl-part.is-waiting .bl-bar i::before { width: 0; transition: none; }
+    .bl-part.is-result { color: #fff; background: rgb(var(--t-navy)); border-color: rgb(255 255 255 / .1); }
+    .bl-part.is-result > p { color: rgb(255 255 255 / .8); }
+    .bl-part.is-result .bl-bar i { background: rgb(255 255 255 / .15); }
+    .bl-part.is-result .bl-bar i::before { background: rgb(var(--t-soft)); }
+    .bl-big { margin-top: .5rem; font-size: clamp(3.4rem, 7vw, 5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    [dir="rtl"] .bl-big { text-align: right; }
 
     /* toolbar */
     .bl-toolbar {
@@ -106,70 +61,32 @@
     }
 
     /* posts */
-    .bl-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.75rem;
-    }
+    .bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+    .bl-post { display: flex; flex-direction: column; overflow: hidden; }
+    .bl-post[hidden] { display: none; }
+    .bl-post .pj-media { aspect-ratio: 16 / 9; overflow: hidden; background: rgb(var(--t-navy)); }
+    .bl-post .pj-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ui-ease); }
+    .bl-post:hover .pj-media img { transform: scale(1.05); }
+    .bl-text { flex: 1; display: flex; flex-direction: column; padding: 1.75rem; }
+    .bl-post .kind { font-size: .85rem; font-weight: 700; color: var(--ui-green); }
+    html.dark .bl-post .kind { color: var(--ui-green-soft); }
+    .bl-post h3 { margin-top: .6rem; font-size: 1.25rem; font-weight: 800; line-height: 1.35; }
+    .bl-post p { margin-top: .75rem; font-size: .96rem; line-height: 1.7; color: var(--ui-muted); }
 
-    .bl-post {
-        display: flex;
-        flex-direction: column;
-        padding: 1.75rem;
-    }
+    /* the first post is wide, with the two phone screens beside its text */
+    .bl-post.is-wide { grid-column: span 2; flex-direction: row; }
+    .bl-post.is-wide > * { flex: 1 1 50%; min-width: 0; }
+    .bl-post .pj-media.is-phones { display: flex; justify-content: center; align-items: flex-start; gap: 7%; padding: 9% 5% 0; }
+    .bl-post.is-wide .pj-media { aspect-ratio: auto; align-items: center; padding: 2rem 5%; }
+    .bl-post.is-wide .is-phones img { border-bottom: 4px solid #0b0f14; border-radius: 18px; }
+    .bl-post .is-phones img { width: 40%; height: auto; border-radius: 16px 16px 0 0; border: 4px solid #0b0f14; border-bottom: 0; }
+    .bl-post .is-phones img + img { margin-top: 12%; }
+    .bl-post:hover .is-phones img { transform: translateY(-10px); }
+    .bl-post.is-wide .bl-text { justify-content: center; padding: clamp(1.75rem, 3vw, 2.75rem); }
+    .bl-post.is-wide h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); }
+    .bl-post.is-wide .bl-post-foot { margin-top: 1.6rem; }
 
-    .bl-post[hidden] {
-        display: none;
-    }
-
-    .bl-post .kind {
-        font-size: .72rem;
-        font-weight: 700;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        color: var(--ui-green);
-    }
-
-    html.dark .bl-post .kind {
-        color: var(--ui-green-soft);
-    }
-
-    [dir="rtl"] .bl-post .kind {
-        letter-spacing: 0;
-        font-size: .82rem;
-    }
-
-    .bl-post h3 {
-        margin-top: .75rem;
-        font-size: 1.15rem;
-        font-weight: 800;
-        line-height: 1.35;
-    }
-
-    .bl-post p {
-        margin-top: .75rem;
-        font-size: .93rem;
-        line-height: 1.7;
-        color: var(--ui-muted);
-    }
-
-    .bl-post .ui-chips {
-        margin-top: 1.25rem;
-    }
-
-    .bl-post-foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        margin-top: auto;
-        padding-top: 1.25rem;
-    }
-
-    .bl-post .ui-chips + .bl-post-foot {
-        margin-top: 1.4rem;
-        border-top: 1px solid var(--ui-border);
-    }
+    .bl-post-foot { margin-top: auto; padding-top: 1.4rem; }
 
     .bl-link {
         display: inline-flex;
@@ -207,17 +124,27 @@
 
     @media (max-width: 1023px) {
         .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .bl-feature { grid-template-columns: 1fr; }
-        .bl-feature-media { min-height: 240px; }
+        .bl-case { grid-template-columns: minmax(0, 1fr); }
+        .bl-post.is-wide { grid-column: auto; flex-direction: column; }
+        .bl-post.is-wide > * { flex: 0 0 auto; }
+        .bl-post.is-wide .bl-text { flex: 1; justify-content: flex-start; padding: 1.75rem; }
+        .bl-post.is-wide .pj-media { aspect-ratio: 16 / 9; align-items: flex-start; }
+        .bl-post.is-wide .is-phones img { border-bottom: 0; border-radius: 16px 16px 0 0; }
+        .bl-post.is-wide h3 { font-size: 1.25rem; }
+        .bl-post.is-wide .pj-media.is-phones { padding: 6% 8% 0; }
+        .bl-post .is-phones img { width: 32%; }
+        .bl-post.is-wide .bl-post-foot { margin-top: auto; }
     }
 
     @media (max-width: 640px) {
-        .bl-grid { grid-template-columns: 1fr; }
+        .bl-grid, .bl-story { grid-template-columns: minmax(0, 1fr); }
+        .bl-part { padding: 1.6rem; }
         .bl-filters .ui-search { max-width: none; }
         .bl-filters .ui-pill-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; padding-bottom: .25rem; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
         [dir="rtl"] .bl-filters .ui-pill-group { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
         .bl-filters .ui-pill { flex-shrink: 0; }
     }
+    @media (prefers-reduced-motion: reduce) { .bl-bar i::before { transition: none; } }
 </style>
 {% endblock %}
 
@@ -242,20 +169,54 @@
         <div class="ui-container">
 
             <!-- Featured case study -->
-            <article class="ui-card bl-feature" data-reveal>
-                <div class="bl-feature-media">
-                    <img src="{% static 'images/hospital.jpg' %}" alt="" loading="lazy">
-                </div>
-                <div class="bl-feature-body">
-                    <div class="ui-eyebrow">{% translate "Featured case study" %}</div>
-                    <h2>{% translate "Optimizing supply chains for rural clinics" %}</h2>
-                    <p>{% translate "A deeper write-up on using geospatial thinking and optimization to improve essential medicine delivery. This is the kind of post that works well when you want to show impact, not just code." %}</p>
-                    <div class="bl-meta">
-                        <span><span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>{% translate "Dec 12, 2023" %}</span>
-                        <span><span class="material-symbols-outlined" aria-hidden="true">schedule</span>{% blocktranslate with n=10 %}{{ n }} min read{% endblocktranslate %}</span>
+            <article class="bl-study" aria-labelledby="bl-case-title">
+                <div class="bl-case">
+                    <div data-reveal>
+                        <div class="ui-eyebrow">{% translate "Featured case study" %}</div>
+                        <h2 id="bl-case-title">{% translate "Teaching a model to understand customer reviews" %}</h2>
+                        <p class="ui-lead">{% translate "The story behind Customer Feedback Analyzer, an app that reads reviews and tells whether people are happy." %}</p>
+                        <div class="ui-hero-actions">
+                            <a href="https://reveiwpulse.streamlit.app/" target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-primary">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                        </div>
+                        <p class="bl-tools"><bdi>Python · scikit-learn · Streamlit</bdi></p>
                     </div>
-                    <a href="{% url 'projects' %}" class="ui-btn ui-btn-primary">{% translate "View Projects" %}
-                        <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
+                    <div class="bl-shot" data-reveal="zoom">
+                        <img src="{% static 'images/work/feedback.webp' %}" width="1200" height="675" alt="{% translate "Customer Feedback Analyzer home screen" %}" loading="lazy">
+                    </div>
+                </div>
+                <div class="bl-story">
+                    <section class="ui-card bl-part" data-reveal style="--d:0">
+                        <h3>{% translate "Problem" %}</h3>
+                        <p>{% translate "A small business can receive hundreds of reviews. Reading them all takes time, and unhappy customers are easy to miss." %}</p>
+                        <p>{% translate "The goal was simple: paste one review or upload a whole file, and see at once who is happy, who is not, and who is in between." %}</p>
+                    </section>
+                    <section class="ui-card bl-part" data-reveal style="--d:1">
+                        <h3>{% translate "The data" %}</h3>
+                        <p>{% translate "Amazon food reviews were cleaned first, because repeated reviews would make the model look better than it is." %}</p>
+                        <div class="bl-bars">
+                        <div class="bl-bar is-soft" style="--v:100"><span>{% translate "Reviews collected" %}</span><b><span data-n="568454" data-dec="0">568,454</span></b><i></i></div>
+                        <div class="bl-bar" style="--v:69.2"><span>{% translate "Left after removing duplicates" %}</span><b><span data-n="393579" data-dec="0">393,579</span></b><i></i></div>
+                        <div class="bl-bar" style="--v:13.9"><span>{% translate "Kept aside for the final test" %}</span><b><span data-n="78716" data-dec="0">78,716</span></b><i></i></div>
+                        </div>
+                    </section>
+                    <section class="ui-card bl-part" data-reveal style="--d:0">
+                        <h3>{% translate "What was hard" %}</h3>
+                        <p>{% translate "Neutral reviews are rare, and an early version found very few of them. Adjusting its scores more than doubled the neutral reviews it found, and overall accuracy dropped by less than one point." %}</p>
+                        <div class="bl-bars">
+                        <div class="bl-bar is-soft" style="--v:18"><span>{% translate "Neutral reviews found before" %}</span><b><span data-n="18" data-dec="0">18</span>%</b><i></i></div>
+                        <div class="bl-bar" style="--v:39"><span>{% translate "Neutral reviews found after" %}</span><b><span data-n="39" data-dec="0">39</span>%</b><i></i></div>
+                        </div>
+                    </section>
+                    <section class="ui-card bl-part is-result" data-reveal style="--d:1">
+                        <h3>{% translate "Result" %}</h3>
+                        <div class="bl-big"><span data-n="87.7" data-dec="1">87.7</span>%</div>
+                        <p>{% translate "of 78,716 new reviews were labelled correctly." %}</p>
+                        <div class="bl-bars">
+                        <div class="bl-bar" style="--v:94"><span>{% translate "Positive" %}</span><b><span data-n="94" data-dec="0">94</span>%</b><i></i></div>
+                        <div class="bl-bar" style="--v:81"><span>{% translate "Negative" %}</span><b><span data-n="81" data-dec="0">81</span>%</b><i></i></div>
+                        <div class="bl-bar" style="--v:39"><span>{% translate "Neutral" %}</span><b><span data-n="39" data-dec="0">39</span>%</b><i></i></div>
+                        </div>
+                    </section>
                 </div>
             </article>
 
@@ -270,67 +231,90 @@
                 </label>
                 <div class="ui-pill-group" role="group">
                     <button type="button" class="ui-pill is-active" data-blog-filter="all" aria-pressed="true">{% translate "All" %}</button>
+                    <button type="button" class="ui-pill" data-blog-filter="ai" aria-pressed="false">{% translate "AI" %}</button>
+                    <button type="button" class="ui-pill" data-blog-filter="dashboards" aria-pressed="false">{% translate "Dashboards" %}</button>
                     <button type="button" class="ui-pill" data-blog-filter="web" aria-pressed="false">{% translate "Web" %}</button>
-                    <button type="button" class="ui-pill" data-blog-filter="utility" aria-pressed="false">{% translate "Utility" %}</button>
-                    <button type="button" class="ui-pill" data-blog-filter="agritech" aria-pressed="false">{% translate "AgriTech" %}</button>
-                    <button type="button" class="ui-pill" data-blog-filter="healthcare" aria-pressed="false">{% translate "Healthcare" %}</button>
-                    <button type="button" class="ui-pill" data-blog-filter="education" aria-pressed="false">{% translate "Education" %}</button>
                 </div>
             </div>
 
             <div class="bl-grid">
-                <article class="ui-card is-hover bl-post" data-blog-type="utility" data-reveal style="--d:0">
-                    <span class="kind">{% translate "Project write-up" %}</span>
-                    <h3>{% translate "Currency Converter — Fast, simple conversions" %}</h3>
-                    <p>{% translate "A real-time utility that provides instant conversions using live exchange rates and a clean, minimal UI focused on speed." %}</p>
-                    <div class="ui-chips"><span class="ui-chip">Python</span><span class="ui-chip">{% translate "APIs" %}</span><span class="ui-chip">{% translate "UI" %}</span></div>
-                    <div class="bl-post-foot">
-                        <span class="bl-meta"><span>{% blocktranslate with n=5 %}{{ n }} min read{% endblocktranslate %}</span><span>· {% translate "Utility" %}</span></span>
-                        <a class="bl-link" href="https://narimanosman-currency-convertor.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+                <article class="ui-card is-hover bl-post is-wide" data-blog-type="ai" data-reveal style="--d:0">
+                    <div class="pj-media is-phones"><img src="{% static 'images/work/janiscan-home.webp' %}" width="417" height="900" alt="{% translate "JaniScan home screen on a phone" %}" loading="lazy"><img src="{% static 'images/work/janiscan-scan.webp' %}" width="417" height="900" alt="{% translate "JaniScan leaf scan screen on a phone" %}" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "AI app" %}</span>
+                        <h3>{% translate "Finding crop diseases without internet" %}</h3>
+                        <p>{% translate "JaniScan checks a leaf photo right on the phone, so it gives an answer in the field even with no signal. It covers 12 problems in cassava and maize." %}</p>
+                        <div class="bl-post-foot"><a class="bl-link" href="https://janiscan.pages.dev/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
                     </div>
                 </article>
 
-                <article class="ui-card is-hover bl-post" data-blog-type="web" data-reveal style="--d:1">
-                    <span class="kind">{% translate "Project write-up" %}</span>
-                    <h3>{% translate "YouTube Clone — Playback-focused UI" %}</h3>
-                    <p>{% translate "A video streaming platform clone featuring search, category filters, and a playback-first interface for smooth viewing." %}</p>
-                    <div class="ui-chips"><span class="ui-chip">Django</span><span class="ui-chip">JavaScript</span><span class="ui-chip">{% translate "APIs" %}</span></div>
-                    <div class="bl-post-foot">
-                        <span class="bl-meta"><span>{% blocktranslate with n=6 %}{{ n }} min read{% endblocktranslate %}</span><span>· {% translate "Web" %}</span></span>
-                        <a class="bl-link" href="https://nariman-movie-recommendation.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+                <article class="ui-card is-hover bl-post" data-blog-type="dashboards" data-dash="uber" data-video="{% static 'images/work/uber.mp4' %}" data-reveal style="--d:2">
+                    <div class="pj-media"><img src="{% static 'images/work/uber-1.webp' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "Power BI dashboard" %}</span>
+                        <h3>{% translate "Why do Uber trips get cancelled?" %}</h3>
+                        <p>{% translate "Six linked pages follow 150,000 rides to show where revenue comes from, why trips are cancelled, and when demand is highest." %}</p>
+                        <div class="bl-post-foot"><button type="button" class="bl-link" data-open-dash>{% translate "Watch demo" %}<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button></div>
                     </div>
                 </article>
 
-                <article class="ui-card is-hover bl-post" data-blog-type="agritech" data-reveal style="--d:2">
-                    <span class="kind">{% translate "Project write-up" %}</span>
-                    <h3>{% translate "Climate & Crop Advisor — Data-driven farming suggestions" %}</h3>
-                    <p>{% translate "An agriculture tool that analyzes soil parameters to recommend optimal crops and improve yields for smallholder farmers." %}</p>
-                    <div class="ui-chips"><span class="ui-chip">{% translate "Machine Learning" %}</span><span class="ui-chip">Python</span><span class="ui-chip">{% translate "Data Analysis" %}</span></div>
-                    <div class="bl-post-foot">
-                        <span class="bl-meta"><span>{% blocktranslate with n=7 %}{{ n }} min read{% endblocktranslate %}</span><span>· {% translate "AgriTech" %}</span></span>
-                        <a class="bl-link" href="https://climate-forecast.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+                <article class="ui-card is-hover bl-post" data-blog-type="dashboards" data-dash="gym" data-video="{% static 'images/work/gym.mp4' %}" data-reveal style="--d:0">
+                    <div class="pj-media"><img src="{% static 'images/work/gym.webp' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "Power BI dashboard" %}</span>
+                        <h3>{% translate "A whole gym business on one page" %}</h3>
+                        <p>{% translate "Revenue, expenses, profit, and memberships in a single view, with active and expired members at every level." %}</p>
+                        <div class="bl-post-foot"><button type="button" class="bl-link" data-open-dash>{% translate "Watch demo" %}<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button></div>
                     </div>
                 </article>
 
-                <article class="ui-card is-hover bl-post" data-blog-type="healthcare" data-reveal style="--d:0">
-                    <span class="kind">{% translate "Project write-up" %}</span>
-                    <h3>{% translate "Hospital Management — Records & workflows" %}</h3>
-                    <p>{% translate "A backend-focused healthcare system designed to manage patient records and facility workflows for resource-constrained clinics." %}</p>
-                    <div class="ui-chips"><span class="ui-chip">Django</span><span class="ui-chip">{% translate "Healthcare" %}</span><span class="ui-chip">{% translate "Records" %}</span></div>
-                    <div class="bl-post-foot">
-                        <span class="bl-meta"><span>{% blocktranslate with n=6 %}{{ n }} min read{% endblocktranslate %}</span><span>· {% translate "Healthcare" %}</span></span>
-                        <a class="bl-link" href="https://wau-teaching-hospital.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+                <article class="ui-card is-hover bl-post" data-blog-type="ai" data-reveal style="--d:1">
+                    <div class="pj-media"><img src="{% static 'images/climate.avif' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "AgriTech" %}</span>
+                        <h3>{% translate "From soil readings to the right crop" %}</h3>
+                        <p>{% translate "Climate & Crop Advisor takes soil values such as pH and nitrogen, and recommends the crops that suit them best." %}</p>
+                        <div class="bl-post-foot"><a class="bl-link" href="https://climate-forecast.onrender.com" target="_blank" rel="noopener noreferrer">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
                     </div>
                 </article>
 
-                <article class="ui-card is-hover bl-post" data-blog-type="education" data-reveal style="--d:1">
-                    <span class="kind">{% translate "Project write-up" %}</span>
-                    <h3>{% translate "Academic Performance Dashboard — Insights from study-time data" %}</h3>
-                    <p>{% translate "A dashboard for monitoring student progress and identifying trends that help educators intervene earlier." %}</p>
-                    <div class="ui-chips"><span class="ui-chip">{% translate "Analytics" %}</span><span class="ui-chip">Python</span><span class="ui-chip">{% translate "Dashboard" %}</span></div>
-                    <div class="bl-post-foot">
-                        <span class="bl-meta"><span>{% blocktranslate with n=8 %}{{ n }} min read{% endblocktranslate %}</span><span>· {% translate "Education" %}</span></span>
-                        <a class="bl-link" href="https://nariman-academic-performance-dashboard.onrender.com" target="_blank" rel="noopener">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+                <article class="ui-card is-hover bl-post" data-blog-type="web" data-reveal style="--d:2">
+                    <div class="pj-media"><img src="{% static 'images/youtube.jpg' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "Web" %}</span>
+                        <h3>{% translate "Building a video platform with Django" %}</h3>
+                        <p>{% translate "A YouTube-style site with real-time search, category filters, and a smooth video player." %}</p>
+                        <div class="bl-post-foot"><a class="bl-link" href="https://nariman-movie-recommendation.onrender.com" target="_blank" rel="noopener noreferrer">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover bl-post" data-blog-type="web" data-reveal style="--d:0">
+                    <div class="pj-media"><img src="{% static 'images/currency.jpg' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "Utility" %}</span>
+                        <h3>{% translate "Live exchange rates on one simple screen" %}</h3>
+                        <p>{% translate "Currency Converter gives instant conversions with live rates and a clean interface." %}</p>
+                        <div class="bl-post-foot"><a class="bl-link" href="https://narimanosman-currency-convertor.onrender.com" target="_blank" rel="noopener noreferrer">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover bl-post" data-blog-type="dashboards" data-reveal style="--d:1">
+                    <div class="pj-media"><img src="{% static 'images/study.avif' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "Education" %}</span>
+                        <h3>{% translate "What study time says about performance" %}</h3>
+                        <p>{% translate "Academic Performance Dashboard follows student progress and uses study-time data to spot trends." %}</p>
+                        <div class="bl-post-foot"><a class="bl-link" href="https://nariman-academic-performance-dashboard.onrender.com" target="_blank" rel="noopener noreferrer">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover bl-post" data-blog-type="web" data-reveal style="--d:2">
+                    <div class="pj-media"><img src="{% static 'images/hospital.jpg' %}" alt="" loading="lazy"></div>
+                    <div class="bl-text">
+                        <span class="kind">{% translate "Healthcare" %}</span>
+                        <h3>{% translate "Organizing patient records in one place" %}</h3>
+                        <p>{% translate "Hospital Management is a Django system for patient records and facility work. The backend is still in progress." %}</p>
+                        <div class="bl-post-foot"><a class="bl-link" href="https://wau-teaching-hospital.onrender.com" target="_blank" rel="noopener noreferrer">{% translate "View Project" %}<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
                     </div>
                 </article>
             </div>
@@ -339,8 +323,33 @@
     </section>
 </div>
 
+{% include "dashboard_viewer.html" %}
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    // case study: numbers count up and bars fill each time a part comes into view
+    (function () {
+        const lang = document.documentElement.lang.startsWith('fr') ? 'fr' : 'en';
+        const write = (el, v) => { const d = +el.dataset.dec; el.textContent = v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d }); };
+        const nums = Array.from(document.querySelectorAll('.bl-story [data-n]'));
+        nums.forEach(el => write(el, +el.dataset.n));
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        const watch = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+            const waiting = target.classList.contains('is-waiting');
+            if (!isIntersecting) { target.classList.add('is-waiting'); return; }
+            if (!waiting) return;
+            target.classList.remove('is-waiting');
+            const start = performance.now(), mine = nums.filter(el => target.contains(el));
+            (function tick(now) {
+                const t = Math.min(1, Math.max(0, now - start) / 1300), e = 1 - Math.pow(1 - t, 3);
+                mine.forEach(el => write(el, +el.dataset.n * e));
+                if (t < 1 && !target.classList.contains('is-waiting')) requestAnimationFrame(tick);
+                else mine.forEach(el => write(el, +el.dataset.n));
+            })(start);
+        }), { threshold: .25 });
+        document.querySelectorAll('.bl-part').forEach(part => { if (part.querySelector('[data-n]')) { part.classList.add('is-waiting'); watch.observe(part); } });
+    })();
+
     const filters = Array.from(document.querySelectorAll('[data-blog-filter]'));
     const posts = Array.from(document.querySelectorAll('[data-blog-type]'));
     const input = document.getElementById('blog-query');

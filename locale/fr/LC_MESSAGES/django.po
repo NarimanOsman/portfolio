@@ -300,8 +300,8 @@ msgstr "Ouvrir le menu"
 msgid "Language"
 msgstr "Langue"
 
-msgid "Dedicated to transforming complex data into significant socio-economic impact across healthcare and education in Africa."
-msgstr "Je transforme des données complexes en un impact socio-économique concret dans la santé et l'éducation en Afrique."
+msgid "Dedicated to turning complex data into clear insights, smart tools, and better decisions across industries."
+msgstr "Transformer des données complexes en analyses claires, en outils intelligents et en meilleures décisions, dans tous les secteurs."
 
 msgid "Navigation"
 msgstr "Navigation"
@@ -1460,3 +1460,84 @@ msgstr "Mettre en pause le défilement automatique"
 
 msgid "Start automatic scrolling"
 msgstr "Lancer le défilement automatique"
+
+msgid "Teaching a model to understand customer reviews"
+msgstr "Apprendre à un modèle à comprendre les avis clients"
+
+msgid "The story behind Customer Feedback Analyzer, an app that reads reviews and tells whether people are happy."
+msgstr "L’histoire de Customer Feedback Analyzer, une application qui lit les avis et indique si les clients sont satisfaits."
+
+msgid "The goal was simple: paste one review or upload a whole file, and see at once who is happy, who is not, and who is in between."
+msgstr "L’objectif était simple : coller un avis ou importer un fichier entier, et voir aussitôt qui est satisfait, qui ne l’est pas et qui reste partagé."
+
+msgid "The data"
+msgstr "Les données"
+
+msgid "Amazon food reviews were cleaned first, because repeated reviews would make the model look better than it is."
+msgstr "Les avis Amazon sur des produits alimentaires ont d’abord été nettoyés, car des avis répétés feraient paraître le modèle meilleur qu’il ne l’est."
+
+msgid "Reviews collected"
+msgstr "Avis au départ"
+
+msgid "Left after removing duplicates"
+msgstr "Avis restants sans les doublons"
+
+msgid "Kept aside for the final test"
+msgstr "Avis réservés au test final"
+
+msgid "Neutral reviews are rare, and an early version found very few of them. Adjusting its scores more than doubled the neutral reviews it found, and overall accuracy dropped by less than one point."
+msgstr "Les avis neutres sont rares et une première version en trouvait très peu. L’ajustement des scores a plus que doublé les avis neutres repérés, pour moins d’un point de précision globale perdu."
+
+msgid "Neutral reviews found before"
+msgstr "Avis neutres trouvés avant"
+
+msgid "Neutral reviews found after"
+msgstr "Avis neutres trouvés après"
+
+msgid "Finding crop diseases without internet"
+msgstr "Repérer les maladies des cultures sans Internet"
+
+msgid "JaniScan checks a leaf photo right on the phone, so it gives an answer in the field even with no signal. It covers 12 problems in cassava and maize."
+msgstr "JaniScan analyse la photo d’une feuille directement sur le téléphone et donne une réponse au champ, même sans réseau. L’application couvre 12 problèmes du manioc et du maïs."
+
+msgid "Why do Uber trips get cancelled?"
+msgstr "Pourquoi des courses Uber sont-elles annulées ?"
+
+msgid "Six linked pages follow 150,000 rides to show where revenue comes from, why trips are cancelled, and when demand is highest."
+msgstr "Six pages reliées suivent 150 000 trajets pour montrer d’où viennent les revenus, pourquoi des courses sont annulées et quand la demande est la plus forte."
+
+msgid "A whole gym business on one page"
+msgstr "Toute l’activité d’une salle de sport sur une page"
+
+msgid "Revenue, expenses, profit, and memberships in a single view, with active and expired members at every level."
+msgstr "Revenus, dépenses, bénéfice et abonnements réunis en une seule vue, avec les membres actifs et expirés à chaque niveau."
+
+msgid "From soil readings to the right crop"
+msgstr "Des analyses du sol à la bonne culture"
+
+msgid "Climate & Crop Advisor takes soil values such as pH and nitrogen, and recommends the crops that suit them best."
+msgstr "Climate & Crop Advisor part de valeurs du sol comme le pH et l’azote, et recommande les cultures les mieux adaptées."
+
+msgid "Building a video platform with Django"
+msgstr "Créer une plateforme vidéo avec Django"
+
+msgid "A YouTube-style site with real-time search, category filters, and a smooth video player."
+msgstr "Un site inspiré de YouTube avec recherche en temps réel, filtres par catégorie et lecteur vidéo fluide."
+
+msgid "Live exchange rates on one simple screen"
+msgstr "Les taux de change en direct sur un écran simple"
+
+msgid "Currency Converter gives instant conversions with live rates and a clean interface."
+msgstr "Currency Converter donne des conversions instantanées avec des taux en direct et une interface claire."
+
+msgid "What study time says about performance"
+msgstr "Ce que le temps d’étude dit des résultats"
+
+msgid "Academic Performance Dashboard follows student progress and uses study-time data to spot trends."
+msgstr "Academic Performance Dashboard suit les progrès des élèves et s’appuie sur le temps d’étude pour repérer des tendances."
+
+msgid "Organizing patient records in one place"
+msgstr "Réunir les dossiers des patients au même endroit"
+
+msgid "Hospital Management is a Django system for patient records and facility work. The backend is still in progress."
+msgstr "Hospital Management est un système Django pour les dossiers des patients et le travail des établissements. Le back-end est encore en cours."

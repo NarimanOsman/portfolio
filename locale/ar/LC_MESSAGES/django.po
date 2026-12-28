@@ -300,8 +300,8 @@ msgstr "فتح القائمة"
 msgid "Language"
 msgstr "اللغة"
 
-msgid "Dedicated to transforming complex data into significant socio-economic impact across healthcare and education in Africa."
-msgstr "أحوّل البيانات المعقدة إلى أثر اجتماعي واقتصادي ملموس في قطاعي الصحة والتعليم في أفريقيا."
+msgid "Dedicated to turning complex data into clear insights, smart tools, and better decisions across industries."
+msgstr "تحويل البيانات المعقدة إلى رؤى واضحة وأدوات ذكية وقرارات أفضل في مختلف القطاعات."
 
 msgid "Navigation"
 msgstr "التنقل"
@@ -1460,3 +1460,84 @@ msgstr "إيقاف التمرير التلقائي مؤقتًا"
 
 msgid "Start automatic scrolling"
 msgstr "تشغيل التمرير التلقائي"
+
+msgid "Teaching a model to understand customer reviews"
+msgstr "تعليم نموذج فهم آراء العملاء"
+
+msgid "The story behind Customer Feedback Analyzer, an app that reads reviews and tells whether people are happy."
+msgstr "قصة Customer Feedback Analyzer، تطبيق يقرأ الآراء ويبيّن إن كان الناس راضين."
+
+msgid "The goal was simple: paste one review or upload a whole file, and see at once who is happy, who is not, and who is in between."
+msgstr "كان الهدف بسيطًا: لصق رأي واحد أو رفع ملف كامل، ثم معرفة من هو راضٍ ومن ليس راضيًا ومن هو بين الاثنين فورًا."
+
+msgid "The data"
+msgstr "البيانات"
+
+msgid "Amazon food reviews were cleaned first, because repeated reviews would make the model look better than it is."
+msgstr "نُظّفت أولًا آراء أمازون عن المنتجات الغذائية، لأن الآراء المكررة تجعل النموذج يبدو أفضل مما هو عليه."
+
+msgid "Reviews collected"
+msgstr "الآراء في البداية"
+
+msgid "Left after removing duplicates"
+msgstr "المتبقي بعد حذف المكرر"
+
+msgid "Kept aside for the final test"
+msgstr "المخصص للاختبار النهائي"
+
+msgid "Neutral reviews are rare, and an early version found very few of them. Adjusting its scores more than doubled the neutral reviews it found, and overall accuracy dropped by less than one point."
+msgstr "الآراء المحايدة نادرة، لذلك لم تكتشف نسخة مبكرة إلا القليل منها. بعد ضبط الدرجات تضاعف عدد المكتشف منها وأكثر، وانخفضت الدقة العامة بأقل من نقطة واحدة."
+
+msgid "Neutral reviews found before"
+msgstr "الآراء المحايدة المكتشفة قبل الضبط"
+
+msgid "Neutral reviews found after"
+msgstr "الآراء المحايدة المكتشفة بعد الضبط"
+
+msgid "Finding crop diseases without internet"
+msgstr "اكتشاف أمراض المحاصيل دون إنترنت"
+
+msgid "JaniScan checks a leaf photo right on the phone, so it gives an answer in the field even with no signal. It covers 12 problems in cassava and maize."
+msgstr "يفحص JaniScan صورة الورقة على الهاتف نفسه، فيعطي الإجابة في الحقل حتى دون شبكة. ويغطي 12 مشكلة في الكسافا والذرة."
+
+msgid "Why do Uber trips get cancelled?"
+msgstr "لماذا تُلغى رحلات أوبر؟"
+
+msgid "Six linked pages follow 150,000 rides to show where revenue comes from, why trips are cancelled, and when demand is highest."
+msgstr "ست صفحات مترابطة تتابع 150,000 رحلة لتبيّن مصدر الإيرادات وأسباب إلغاء الرحلات وأوقات ذروة الطلب."
+
+msgid "A whole gym business on one page"
+msgstr "نشاط نادٍ رياضي كامل في صفحة واحدة"
+
+msgid "Revenue, expenses, profit, and memberships in a single view, with active and expired members at every level."
+msgstr "الإيرادات والمصروفات والأرباح والاشتراكات في عرض واحد، مع الأعضاء النشطين والمنتهية اشتراكاتهم في كل مستوى."
+
+msgid "From soil readings to the right crop"
+msgstr "من قراءات التربة إلى المحصول المناسب"
+
+msgid "Climate & Crop Advisor takes soil values such as pH and nitrogen, and recommends the crops that suit them best."
+msgstr "يأخذ Climate & Crop Advisor قيم التربة مثل الحموضة والنيتروجين، ويوصي بالمحاصيل الأنسب لها."
+
+msgid "Building a video platform with Django"
+msgstr "بناء منصة فيديو باستخدام Django"
+
+msgid "A YouTube-style site with real-time search, category filters, and a smooth video player."
+msgstr "موقع على طراز يوتيوب مع بحث فوري وتصفية حسب الفئة ومشغل فيديو سلس."
+
+msgid "Live exchange rates on one simple screen"
+msgstr "أسعار الصرف المباشرة في شاشة واحدة بسيطة"
+
+msgid "Currency Converter gives instant conversions with live rates and a clean interface."
+msgstr "يقدّم Currency Converter تحويلات فورية بأسعار مباشرة وواجهة واضحة."
+
+msgid "What study time says about performance"
+msgstr "ماذا يقول وقت الدراسة عن الأداء؟"
+
+msgid "Academic Performance Dashboard follows student progress and uses study-time data to spot trends."
+msgstr "يتابع Academic Performance Dashboard تقدّم الطلاب ويستخدم بيانات وقت الدراسة لاكتشاف الاتجاهات."
+
+msgid "Organizing patient records in one place"
+msgstr "تنظيم سجلات المرضى في مكان واحد"
+
+msgid "Hospital Management is a Django system for patient records and facility work. The backend is still in progress."
+msgstr "Hospital Management نظام مبني بـ Django لسجلات المرضى وعمل المنشآت الصحية. ما زال العمل على الواجهة الخلفية جاريًا."
