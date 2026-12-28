@@ -969,7 +969,7 @@ window.PORTFOLIO_METRICS = [
     @media (prefers-reduced-motion: reduce) { .cs-bar i::before { transition: none; } }
 
     /* card carousel: the chosen card stands in front, the others wait behind it (script: "Featured projects: carousel") */
-    .fp { overflow-x: clip; }
+    .fp { overflow-x: clip; isolation: isolate; }   /* the cards stay under the navbar */
     .fp-grid.is-flow { --w: min(500px, 78vw); grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0;
         margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem)); touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
     .is-flow .fp-card { grid-area: 1 / 1; width: var(--w); cursor: pointer; will-change: transform, opacity, filter;

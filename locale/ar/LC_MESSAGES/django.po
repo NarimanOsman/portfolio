@@ -222,8 +222,8 @@ msgstr "عرض أقل"
 msgid "Let's Collaborate"
 msgstr "لنتعاون معًا"
 
-msgid "Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you."
-msgstr "هل لديك مشروع في ذهنك؟ أو تريد مناقشة علم البيانات أو تطوير الويب أو تقنيات التعليم؟ يسعدني أن أسمع منك."
+msgid "Have a project in mind? From data science and AI to web and mobile apps, I'd love to hear from you."
+msgstr "هل لديك مشروع في ذهنك؟ من علم البيانات والذكاء الاصطناعي إلى تطبيقات الويب والجوال، يسعدني أن أسمع منك."
 
 msgid "Send Me an Email"
 msgstr "راسلني عبر البريد الإلكتروني"

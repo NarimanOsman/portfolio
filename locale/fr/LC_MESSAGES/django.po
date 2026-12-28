@@ -222,8 +222,8 @@ msgstr "Voir moins"
 msgid "Let's Collaborate"
 msgstr "Travaillons ensemble"
 
-msgid "Have a project in mind? Want to discuss data science, web development, or educational technology? I'd love to hear from you."
-msgstr "Un projet en tête ? Envie de parler de science des données, de développement web ou de technologies éducatives ? Écrivez-moi, avec plaisir."
+msgid "Have a project in mind? From data science and AI to web and mobile apps, I'd love to hear from you."
+msgstr "Un projet en tête ? De la science des données et de l'IA aux applications web et mobiles, écrivez-moi, avec plaisir."
 
 msgid "Send Me an Email"
 msgstr "M'envoyer un e-mail"
