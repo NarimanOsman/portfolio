@@ -35,6 +35,25 @@
             } catch (e) { }
         })();
     </script>
+    <!-- picture for Google results and for links shared on WhatsApp, LinkedIn, etc. -->
+    {% with site=request.scheme|add:"://"|add:request.get_host %}{% static 'images/nariman-osman.jpg' as share_path %}
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nariman Osman" />
+    <meta property="og:title" content="{% translate 'Nariman - Data Science Portfolio' %}" />
+    <meta property="og:description" content="{% translate 'Dedicated to turning complex data into clear insights, smart tools, and better decisions across industries.' %}" />
+    <meta property="og:url" content="{{ site }}{{ request.path }}" />
+    <meta property="og:image" content="{{ site }}{{ share_path }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{% translate 'Nariman Osman working on a laptop' %}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{{ site }}{{ share_path }}" />
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "WebPage", "url": "{{ site }}{{ request.path|escapejs }}", "inLanguage": "{{ LANGUAGE_CODE }}",
+     "primaryImageOfPage": {"@type": "ImageObject", "url": "{{ site }}{{ share_path }}", "width": 1200, "height": 630}}
+    </script>
+    {% endwith %}
     <link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'en' %}" />
     <link rel="alternate" hreflang="fr" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'fr' %}" />
     <link rel="alternate" hreflang="ar" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url 'ar' %}" />

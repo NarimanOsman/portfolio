@@ -16,10 +16,15 @@ Including another URLconf
 """
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
+from django.http import HttpResponse
 from django.urls import path, include
+
+# Google Search Console checks this address to confirm who owns the site. Keep it, or the site becomes unverified.
+GOOGLE_FILE = 'googled49b24d8cb76e926.html'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path(GOOGLE_FILE, lambda request: HttpResponse('google-site-verification: ' + GOOGLE_FILE)),
 ]
 
 # Pages in every language: English keeps the plain URLs (/about/),
