@@ -1361,3 +1361,87 @@ msgstr "حلول مبتكرة لمستقبل أذكى تقوده البيانا�
 
 msgid "Data Scientist & Data Analyst"
 msgstr "علم البيانات وتحليلها"
+
+msgid "Clear explanation of statistical and technical results in plain language that supports decision-making. Experienced in presenting research papers and data-driven insights to academic and professional audiences."
+msgstr "شرح واضح للنتائج الإحصائية والتقنية بلغة بسيطة تدعم اتخاذ القرار، مع خبرة في تقديم الأوراق البحثية والرؤى القائمة على البيانات لجمهور أكاديمي ومهني."
+
+msgid "Clean, reproducible data pipelines built with Python, R, SQL, and Git. Covers public data collection, custom ETL routines, and the cleaning of incomplete datasets, with data integrity checked at every step."
+msgstr "مسارات بيانات نظيفة وقابلة لإعادة الإنتاج باستخدام Python وR وSQL وGit، تشمل جمع البيانات العامة وعمليات ETL المخصصة وتنظيف البيانات الناقصة، مع التحقق من سلامتها في كل خطوة."
+
+msgid "Predictive, clustering, and regression models developed with Scikit-Learn. Solid training in statistical inference guides the choice of method and the clear interpretation of results."
+msgstr "نماذج للتنبؤ والتجميع والانحدار مطوّرة باستخدام Scikit-Learn، مع تدريب متين في الاستدلال الإحصائي يوجّه اختيار الطريقة وتفسير النتائج بوضوح."
+
+msgid "Interactive dashboards and charts designed with Tableau, Matplotlib, and Seaborn. Complex datasets become a clear picture that reveals trends and gaps at a glance."
+msgstr "لوحات معلومات تفاعلية ورسوم بيانية مصمّمة باستخدام Tableau وMatplotlib وSeaborn، تحوّل البيانات المعقدة إلى صورة واضحة تكشف الاتجاهات والفجوات بلمحة."
+
+msgid "Practical use of big data concepts and cloud services such as AWS and Azure. Includes database setup, model hosting, data storage management, and large-scale analysis."
+msgstr "تطبيق عملي لمفاهيم البيانات الضخمة والخدمات السحابية مثل AWS وAzure، يشمل إعداد قواعد البيانات واستضافة النماذج وإدارة التخزين والتحليل واسع النطاق."
+
+msgid "User-friendly web applications built and deployed with Django and Flask. Designed to serve live predictions, run interactive surveys, and present research datasets."
+msgstr "تطبيقات ويب سهلة الاستخدام مبنية ومنشورة باستخدام Django وFlask، تقدّم تنبؤات مباشرة وتدير استبيانات تفاعلية وتعرض بيانات الأبحاث."
+
+msgid "Studies and models shaped by the real context behind the data, in fields such as healthcare and education. The result is practical solutions that fit actual needs."
+msgstr "دراسات ونماذج مبنية على السياق الحقيقي للبيانات في مجالات مثل الصحة والتعليم، والنتيجة حلول عملية تلائم الاحتياجات الفعلية."
+
+msgid "Research discipline applied to every project: structured study design, literature review, hypothesis testing, and peer review, supported by collaborative and academic writing."
+msgstr "منهجية بحثية مطبّقة في كل مشروع: تصميم منظم للدراسات ومراجعة الأدبيات واختبار الفرضيات ومراجعة الأقران، تدعمها الكتابة التعاونية والأكاديمية."
+
+msgid "Core strengths, from analysis to deployment."
+msgstr "مهارات أساسية، من التحليل إلى النشر."
+
+msgid "Predictive, clustering, and regression models with Scikit-Learn, NLP for sentiment analysis and spam detection, and computer vision with OpenCV. Statistical inference guides the choice of method and the reading of results."
+msgstr "نماذج للتنبؤ والتجميع والانحدار باستخدام Scikit-Learn، ومعالجة اللغة الطبيعية (NLP) لتحليل المشاعر وكشف الرسائل المزعجة، ورؤية حاسوبية باستخدام OpenCV، مع استدلال إحصائي يوجّه اختيار الطريقة وقراءة النتائج."
+
+msgid "ML, NLP & Computer Vision"
+msgstr "تعلّم الآلة وNLP والرؤية الحاسوبية"
+
+msgid "Web and mobile applications, from interface to deployment. Built with React, Next.js, and React Native on the front end, and Node.js, Express, Django, and Flask on the back end, with MongoDB and SQL databases."
+msgstr "تطبيقات ويب وجوال، من الواجهة حتى النشر. الواجهات مبنية باستخدام React وNext.js وReact Native، والخوادم باستخدام Node.js وExpress وDjango وFlask، مع قواعد بيانات MongoDB وSQL."
+
+msgid "Web & Mobile Development"
+msgstr "تطوير الويب والجوال"
+
+msgid "Full-Stack"
+msgstr "تطوير متكامل"
+
+msgid "Studies and models shaped by the real context behind the data, across healthcare, education, agriculture, finance, e-commerce, climate, and public services. The result is practical solutions that fit actual needs."
+msgstr "دراسات ونماذج مبنية على السياق الحقيقي للبيانات في الصحة والتعليم والزراعة والمالية والتجارة الإلكترونية والمناخ والخدمات العامة، والنتيجة حلول عملية تلائم الاحتياجات الفعلية."
+
+msgid "Full-Stack Web & Mobile Developer"
+msgstr "تطوير متكامل لتطبيقات الويب والجوال"
+
+msgid "Design and development of modern web and mobile applications, from the first screen to the live product. Interfaces built with React, Next.js, and React Native, APIs with Node.js, Express, Django, and Flask, and data managed in MongoDB and SQL. Projects range from online shops to AI-powered web apps."
+msgstr "تصميم وتطوير تطبيقات ويب وجوال حديثة، من أول شاشة حتى المنتج المنشور. واجهات باستخدام React وNext.js وReact Native، وواجهات برمجية باستخدام Node.js وExpress وDjango وFlask، وبيانات تُدار عبر MongoDB وSQL. تتنوع المشاريع من المتاجر الإلكترونية إلى تطبيقات الويب المدعومة بالذكاء الاصطناعي."
+
+msgid "My tech stack"
+msgstr "تقنياتي"
+
+msgid "Tools, technologies & frameworks I use to turn data into intelligent solutions."
+msgstr "الأدوات والتقنيات وأطر العمل التي أستخدمها لتحويل البيانات إلى حلول ذكية."
+
+msgid "Always exploring new technologies and expanding my technical capabilities."
+msgstr "أستكشف دائمًا تقنيات جديدة وأوسّع قدراتي التقنية."
+
+msgid "Programming Languages"
+msgstr "لغات البرمجة"
+
+msgid "Languages for data processing and application development"
+msgstr "لغات لمعالجة البيانات وتطوير التطبيقات"
+
+msgid "Machine Learning & AI"
+msgstr "تعلّم الآلة والذكاء الاصطناعي"
+
+msgid "Building predictive and intelligent systems"
+msgstr "بناء أنظمة تنبؤية وذكية"
+
+msgid "Data Analysis & Visualization"
+msgstr "تحليل البيانات وتصويرها"
+
+msgid "Extracting insights and communicating patterns"
+msgstr "استخراج الرؤى وإيصال الأنماط بوضوح"
+
+msgid "Creating responsive apps, from interface to server"
+msgstr "تطبيقات متجاوبة، من الواجهة إلى الخادم"
+
+msgid "Storing, managing, and scaling data reliably"
+msgstr "تخزين البيانات وإدارتها وتوسيعها بموثوقية"

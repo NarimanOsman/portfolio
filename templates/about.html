@@ -206,7 +206,7 @@
 
     @media (max-width: 1023px) {
         .ab-hero { --art: min(94vw, 600px); }
-        .ab-stage { display: block; min-height: 0; padding-block: calc(var(--site-header-height) + 1.5rem) 0;
+        .ab-stage { display: block; min-height: 0; padding-block: calc(var(--site-header-height) + 3.5rem) 0;
             background: radial-gradient(90% 40% at var(--gx) 78%, var(--glow), transparent 75%); }
         .ab-copy > div { width: auto; max-width: 36rem; }
         .ab-art { position: relative; bottom: 8px; inset-inline-end: 0; margin-inline: auto 1.25rem; margin-top: 1rem; }
@@ -232,83 +232,61 @@
         .ab-actions a { transition: none; }
     }
 
-    /* ---------- skills ---------- */
+    /* ---------- skills: clear glass cards ---------- */
+    .ab-glass {
+        --glass: rgb(255 255 255 / .62);
+        --glass2: rgb(255 255 255 / .2);
+        --edge: rgb(255 255 255 / .95);
+        --shine: rgb(255 255 255 / .55);
+        overflow: clip;
+    }
+    html.dark .ab-glass {
+        --glass: rgb(255 255 255 / .13);
+        --glass2: rgb(255 255 255 / .04);
+        --edge: rgb(255 255 255 / .3);
+        --shine: rgb(255 255 255 / .07);
+    }
+    .ab-glass .ui-container { max-width: 1460px; }
+
     .ab-skills {
+        position: relative;
+        isolation: isolate;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
+        gap: 1.5rem;
     }
 
     .ab-skill {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        padding: 1.6rem;
-        width: 100%;
-        text-align: start;
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
+        position: relative;
+        padding: 1.85rem;
+        border: 1.5px solid var(--edge);
+        border-radius: 32px;
+        background: linear-gradient(150deg, var(--glass), var(--glass2) 55%, var(--glass));
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+        box-shadow: inset 0 0 30px var(--shine), 0 24px 46px -26px rgb(var(--t-navy) / .45);
+        transition: transform .35s var(--ui-ease), box-shadow .35s;
     }
 
-    .ab-skill h3 {
-        margin-top: 1.2rem;
-        font-size: 1.08rem;
-        font-weight: 700;
-        color: var(--ui-text);
+    .ab-skill:hover { transform: translateY(-6px); box-shadow: inset 0 0 44px var(--shine), 0 32px 54px -26px rgb(var(--t-navy) / .6); }
+
+    .ab-skills .ab-skill .ui-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 19px;
+        background: var(--glass);
+        box-shadow: inset 0 0 0 1px var(--edge), 0 8px 18px -10px rgb(var(--t-navy) / .45);
+        transform: none;
     }
 
-    .ab-skill .tag {
-        margin-top: .3rem;
-        font-size: .72rem;
-        font-weight: 700;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-        color: var(--ui-subtle);
-    }
+    .ab-skill .ui-icon .material-symbols-outlined { font-size: 28px; }
+    .ab-skill h3 { margin-top: 1.4rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; color: var(--p-text); }
+    .ab-skill .tag { display: block; margin-top: .35rem; font-size: .9rem; color: var(--p-muted); }
+    .ab-skill p { margin-top: 1rem; font-size: .95rem; line-height: 1.7; color: var(--p-text); opacity: .88; }
 
-    [dir="rtl"] .ab-skill .tag {
-        letter-spacing: 0;
-        font-size: .82rem;
-    }
-
-    .ab-skill p {
-        margin-top: .8rem;
-        font-size: .9rem;
-        line-height: 1.65;
-        color: var(--ui-muted);
-    }
-
-    .ab-skill .more {
-        display: inline-flex;
-        align-items: center;
-        gap: .3rem;
-        margin-top: auto;
-        padding-top: 1.1rem;
-        font-size: .85rem;
-        font-weight: 700;
-        color: var(--ui-green);
-        opacity: .85;
-        transition: gap .25s, opacity .25s;
-    }
-
-    html.dark .ab-skill .more {
-        color: var(--ui-green-soft);
-    }
-
-    .ab-skill:hover .more {
-        gap: .55rem;
-        opacity: 1;
-    }
-
-    .ab-skill .more .material-symbols-outlined {
-        font-size: 18px;
-    }
-
-    [dir="rtl"] .ab-skill .more .material-symbols-outlined {
-        transform: scaleX(-1);
-    }
+    /* one pile, a fan, then every card flies to its place (script at the end of the page) */
+    .ab-skill > * { transition: opacity .5s; }
+    .ab-skills.is-piled .ab-skill:not(.is-front) > * { opacity: 0; }
 
     /* ---------- experience timeline ---------- */
     .ab-timeline {
@@ -398,37 +376,59 @@
         color: var(--ui-muted);
     }
 
-    /* ---------- toolbox ---------- */
-    .ab-tools {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
-    }
+    .ab-dots { display: none; }
 
-    .ab-tools .ui-card {
-        padding: 1.6rem;
-    }
+    /* ---------- tech stack ---------- */
+    .ab-stack-head { max-width: 46rem; margin-bottom: clamp(2.75rem, 5vw, 4.5rem); }
+    .ab-stack-head h2 { margin-top: 1.1rem; text-wrap: balance; font-size: clamp(1.65rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; color: var(--ui-text); }
+    [dir="rtl"] .ab-stack-head h2 { letter-spacing: 0; line-height: 1.45; }
 
-    .ab-tools h3 {
-        margin: 1.1rem 0 1rem;
-        font-size: 1rem;
-        font-weight: 700;
-    }
+    /* same cards and movement as "Featured projects" on the home page */
+    .ab-tech { overflow-x: clip; }
+    .ab-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
+    .ab-tcard { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: var(--p-card); border: 1px solid var(--p-line); }
 
-    .ab-note {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: .55rem;
-        margin-top: 2.25rem;
-        color: var(--ui-muted);
-        font-weight: 600;
-        text-align: center;
-    }
+    .ab-draw { aspect-ratio: 16 / 9; overflow: hidden; background: rgb(var(--t-navy)); }
+    .ab-draw svg { display: block; width: 100%; height: 100%; transition: transform .9s var(--ui-ease); }
+    @media (hover: hover) { .ab-tcard:hover .ab-draw svg { transform: scale(1.04); } }
+    .ab-draw .a { fill: rgb(var(--t-bright)); }
+    .ab-draw .b { fill: #fff; }
+    .ab-draw .l { fill: rgb(255 255 255 / .22); }
+    .ab-draw .ln { fill: none; stroke: rgb(255 255 255 / .16); stroke-width: 1.5; }
+    .ab-draw .box, .ab-draw .node { fill: rgb(var(--t-navy)); stroke: rgb(255 255 255 / .42); stroke-width: 2; }
+    .ab-draw .hot { fill: none; stroke: rgb(var(--t-bright)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-    .ab-note .material-symbols-outlined {
-        color: var(--ui-green);
-    }
+    .ab-tbody { display: flex; flex-direction: column; flex: 1; padding: clamp(1.5rem, 2.6vw, 2.1rem); }
+    .ab-tbody .num { font-size: .85rem; font-weight: 700; color: rgb(var(--t-acc)); }
+    .ab-tbody h3 { margin-top: .45rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; color: var(--p-text); }
+    .ab-tbody p { margin-top: .8rem; line-height: 1.7; color: var(--p-muted); }
+    .ab-tbody ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
+    .ab-tbody li { padding: .35rem .8rem; border-radius: 8px; font-size: .9rem; font-weight: 600; color: var(--p-text); background: rgb(var(--b-ink) / .06); }
+    .ab-tbody .note { display: flex; gap: .5rem; margin-top: 1.2rem; font-size: .88rem; line-height: 1.5; }
+    .ab-tbody .note .material-symbols-outlined { font-size: 20px; color: rgb(var(--t-acc)); }
+
+    .ab-flow.is-flow { --w: min(500px, 78vw); grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0;
+        touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .is-flow .ab-tcard { grid-area: 1 / 1; width: var(--w); cursor: pointer; will-change: transform, opacity, filter;
+        transition: box-shadow .6s ease, border-color .6s ease; }
+    .is-flow .ab-tcard.is-front { cursor: grab; border-color: rgb(var(--t-acc) / .45);
+        box-shadow: 0 0 90px -12px rgb(var(--t-acc) / .5), 0 34px 60px -34px rgb(var(--t-acc) / .7); }
+    .is-flow.is-dragging .ab-tcard { cursor: grabbing; }
+
+    .ab-flow-dots { display: flex; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
+    .ab-flow-dots[hidden] { display: none; }
+    .ab-flow-dots button { padding: 14px 5px; }
+    .ab-flow-dots button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 999px; background: rgb(var(--b-ink) / .25); transition: width .4s var(--ui-ease), background .3s; }
+    .ab-flow-dots button[aria-current="true"]::before { width: 28px; background: rgb(var(--t-acc)); }
+    .ab-flow-dots button:focus-visible { outline: 3px solid rgb(var(--t-acc)); border-radius: 10px; }
+    @media (max-width: 767px) { .ab-flow { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .ab-draw svg { transition: none; } }
+
+    .ab-stack-end { margin-top: 1.5rem; text-align: center; color: var(--ui-muted); }
+
+    .ab-note { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: 2.25rem; color: var(--ui-muted); font-weight: 600; text-align: center; }
+    .ab-note .material-symbols-outlined { color: var(--ui-green); }
+    html.dark .ab-note .material-symbols-outlined { color: var(--ui-green-soft); }
 
     /* ---------- certificates ---------- */
     .ab-certs {
@@ -488,51 +488,42 @@
         transform: rotate(180deg);
     }
 
-    /* skill modal */
-    .ab-modal-head {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding-inline-end: 2.5rem;
-    }
-
-    .ab-modal-head h4 {
-        font-size: 1.35rem;
-        font-weight: 800;
-    }
-
-    .ab-modal-head span.tag {
-        font-size: .72rem;
-        font-weight: 700;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-        color: var(--ui-subtle);
-    }
-
-    #modal-description {
-        margin-top: 1.35rem;
-        line-height: 1.75;
-        color: var(--ui-muted);
-    }
-
-    .ab-modal-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .75rem;
-        margin-top: 1.75rem;
-    }
-
     /* ---------- responsive ---------- */
     @media (max-width: 1023px) {
-        .ab-skills, .ab-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ab-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ab-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
-        .ab-skills, .ab-tools, .ab-certs { grid-template-columns: 1fr; }
-        .ab-timeline { padding-inline-start: 2rem; }
-        .ab-step { padding: 1.4rem; }
-        .ab-step::before { inset-inline-start: calc(-2rem + 4px); }
+        .ab-skills, .ab-certs { grid-template-columns: 1fr; }
+        .ab-skills { gap: 1.1rem; margin-top: 4.5rem; }
+        .ab-skill { padding: 1.6rem; border-radius: 28px; }
+        /* experience: one card at a time, swiped sideways */
+        .ab-timeline {
+            display: flex;
+            gap: .9rem;
+            margin-inline: -1.25rem;
+            padding: .5rem 1.25rem 2.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .ab-timeline::-webkit-scrollbar, .ab-timeline::before, .ab-step::before { display: none; }
+        .ab-timeline .ab-step {
+            flex: 0 0 88%;
+            margin: 0;
+            padding: 1.6rem;
+            scroll-snap-align: center;
+            opacity: .55;
+            transform: scale(.94);
+            transition: transform .5s var(--ui-ease), opacity .5s;
+        }
+        .ab-timeline .ab-step.is-on { opacity: 1; transform: none; }
+        .ab-dots { display: flex; justify-content: center; }
+        .ab-dots button { padding: 14px 5px; }
+        .ab-dots button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 999px; background: rgb(var(--b-ink) / .25); transition: width .4s var(--ui-ease), background .4s; }
+        .ab-dots button[aria-current="true"]::before { width: 28px; background: rgb(var(--t-acc)); }
+        .ab-dots button:focus-visible { outline: 3px solid rgb(var(--t-acc)); border-radius: 10px; }
     }
 </style>
 {% endblock %}
@@ -584,70 +575,62 @@
     </section>
 
     <!-- Skills -->
-    <section class="ui-section alt">
+    <section class="ui-section alt ab-glass">
         <div class="ui-container">
             <div class="ui-head center" data-reveal>
                 <div class="ui-eyebrow">{% translate "SKILLS" %}</div>
                 <h2 class="ui-h2">{% translate "Technical & Professional Skills" %}</h2>
-                <p class="ui-lead">{% translate "Select any card to see how I apply the skill." %}</p>
+                <p class="ui-lead">{% translate "Core strengths, from analysis to deployment." %}</p>
             </div>
             <div class="ab-skills">
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Communication" data-reveal style="--d:0">
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span>
                     <h3>{% translate "Communication" %}</h3>
                     <span class="tag">{% translate "Soft Skill" %}</span>
-                    <p>{% translate "Clear communication of research findings and technical ideas to academic and professional audiences." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Programming & Tools" data-reveal style="--d:1">
+                    <p>{% translate "Clear explanation of statistical and technical results in plain language that supports decision-making. Experienced in presenting research papers and data-driven insights to academic and professional audiences." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">code</span></span>
                     <h3>{% translate "Programming & Tools" %}</h3>
                     <span class="tag">{% translate "Technical" %}</span>
-                    <p>{% translate "Hands-on work with Python, R, SQL, and Git for clean, reproducible development and data pipelines." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="ML & Statistics" data-reveal style="--d:2">
+                    <p>{% translate "Clean, reproducible data pipelines built with Python, R, SQL, and Git. Covers public data collection, custom ETL routines, and the cleaning of incomplete datasets, with data integrity checked at every step." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">psychology</span></span>
-                    <h3>{% translate "ML & Statistics" %}</h3>
+                    <h3>{% translate "ML, NLP & Computer Vision" %}</h3>
                     <span class="tag">{% translate "Core Science" %}</span>
-                    <p>{% translate "Building and interpreting models with statistical thinking to support prediction, clustering, and regression work." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Data Visualization" data-reveal style="--d:3">
+                    <p>{% translate "Predictive, clustering, and regression models with Scikit-Learn, NLP for sentiment analysis and spam detection, and computer vision with OpenCV. Statistical inference guides the choice of method and the reading of results." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">bar_chart</span></span>
                     <h3>{% translate "Data Visualization" %}</h3>
                     <span class="tag">{% translate "Analytics" %}</span>
-                    <p>{% translate "Turning datasets into clear charts and dashboards that communicate insights at a glance." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Big Data & Cloud" data-reveal style="--d:0">
+                    <p>{% translate "Interactive dashboards and charts designed with Tableau, Matplotlib, and Seaborn. Complex datasets become a clear picture that reveals trends and gaps at a glance." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">cloud</span></span>
                     <h3>{% translate "Big Data & Cloud" %}</h3>
                     <span class="tag">{% translate "Infrastructure" %}</span>
-                    <p>{% translate "Working with scalable data systems and cloud tools for storage, hosting, and analysis workflows." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Web & Deployment" data-reveal style="--d:1">
+                    <p>{% translate "Practical use of big data concepts and cloud services such as AWS and Azure. Includes database setup, model hosting, data storage management, and large-scale analysis." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span></span>
-                    <h3>{% translate "Web & Deployment" %}</h3>
-                    <span class="tag">{% translate "DevOps" %}</span>
-                    <p>{% translate "Creating and deploying web apps with Django and Flask for interactive, user-friendly experiences." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Domain Knowledge" data-reveal style="--d:2">
+                    <h3>{% translate "Web & Mobile Development" %}</h3>
+                    <span class="tag">{% translate "Full-Stack" %}</span>
+                    <p>{% translate "Web and mobile applications, from interface to deployment. Built with React, Next.js, and React Native on the front end, and Node.js, Express, Django, and Flask on the back end, with MongoDB and SQL databases." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
                     <h3>{% translate "Domain Knowledge" %}</h3>
                     <span class="tag">{% translate "Context" %}</span>
-                    <p>{% translate "Applying healthcare and education context to produce practical solutions that fit real-world needs." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
-                <button type="button" class="ui-card is-hover ab-skill" data-skill="Soft & Academic Skills" data-reveal style="--d:3">
+                    <p>{% translate "Studies and models shaped by the real context behind the data, across healthcare, education, agriculture, finance, e-commerce, climate, and public services. The result is practical solutions that fit actual needs." %}</p>
+                </article>
+                <article class="ab-skill">
                     <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">history_edu</span></span>
                     <h3>{% translate "Soft & Academic Skills" %}</h3>
                     <span class="tag">{% translate "Academic" %}</span>
-                    <p>{% translate "Research discipline, collaboration, and structured academic writing with a strong study workflow." %}</p>
-                    <span class="more">{% translate "Read more" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                </button>
+                    <p>{% translate "Research discipline applied to every project: structured study design, literature review, hypothesis testing, and peer review, supported by collaborative and academic writing." %}</p>
+                </article>
             </div>
         </div>
     </section>
@@ -671,11 +654,11 @@
                 </article>
                 <article class="ui-card is-hover ab-step" data-reveal style="--d:2">
                     <div class="ab-step-top">
-                        <h3>{% translate "Web Developer & Full-Stack Developer" %}</h3>
+                        <h3>{% translate "Full-Stack Web & Mobile Developer" %}</h3>
                         <span class="when">2023 - 2026</span>
                     </div>
                     <div class="org">{% translate "Freelance & Academic Projects" %}</div>
-                    <p class="text">{% translate "Proficient in building responsive websites with HTML, CSS, and JavaScript, and experienced in backend development with Python and PHP. Skilled in creating optimized, user-friendly web applications for data visualization and academic use cases." %}</p>
+                    <p class="text">{% translate "Design and development of modern web and mobile applications, from the first screen to the live product. Interfaces built with React, Next.js, and React Native, APIs with Node.js, Express, Django, and Flask, and data managed in MongoDB and SQL. Projects range from online shops to AI-powered web apps." %}</p>
                 </article>
                 <article class="ui-card is-hover ab-step" data-reveal style="--d:3">
                     <div class="ab-step-top">
@@ -686,39 +669,68 @@
                     <p class="text">{% translate "Motivated fourth-year Computer Science and Data Science student with strong interest in technology, programming, and data analysis. Eager to apply hands-on project experience and collaborative work to grow in the tech field." %}</p>
                 </article>
             </div>
+            <div class="ab-dots" data-label="{% translate "Experience" %}"></div>
         </div>
     </section>
 
-    <!-- Toolbox -->
-    <section class="ui-section alt">
+    <!-- Tech stack -->
+    <section class="ui-section alt ab-tech">
         <div class="ui-container">
-            <div class="ui-head center" data-reveal>
-                <div class="ui-eyebrow">{% translate "Toolbox" %}</div>
-                <h2 class="ui-h2">{% translate "Tools I work with" %}</h2>
+            <div class="ab-stack-head" data-reveal>
+                <div class="ui-eyebrow">{% translate "My tech stack" %}</div>
+                <h2>{% translate "Tools, technologies & frameworks I use to turn data into intelligent solutions." %}</h2>
             </div>
-            <div class="ab-tools">
-                <div class="ui-card is-hover" data-reveal style="--d:0">
-                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">terminal</span></span>
-                    <h3>{% translate "Languages" %}</h3>
-                    <div class="ui-chips"><span class="ui-chip">Python</span><span class="ui-chip">R</span><span class="ui-chip">SQL</span></div>
-                </div>
-                <div class="ui-card is-hover" data-reveal style="--d:1">
-                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">psychology</span></span>
-                    <h3>{% translate "Data & Machine Learning" %}</h3>
-                    <div class="ui-chips"><span class="ui-chip">Pandas</span><span class="ui-chip">Scikit-Learn</span><span class="ui-chip">{% translate "Statistics" %}</span></div>
-                </div>
-                <div class="ui-card is-hover" data-reveal style="--d:2">
-                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">web</span></span>
-                    <h3>{% translate "Web Development" %}</h3>
-                    <div class="ui-chips"><span class="ui-chip">Django</span><span class="ui-chip">Flask</span><span class="ui-chip">JavaScript</span></div>
-                </div>
-                <div class="ui-card is-hover" data-reveal style="--d:3">
-                    <span class="ui-icon"><span class="material-symbols-outlined" aria-hidden="true">database</span></span>
-                    <h3>{% translate "Databases & Cloud" %}</h3>
-                    <div class="ui-chips"><span class="ui-chip">MongoDB</span><span class="ui-chip">AWS</span><span class="ui-chip">Azure</span></div>
-                </div>
+            <!-- same cards as "Featured projects" on the home page. To add one: copy an <article> block. The dots follow by themselves. -->
+            <div class="ab-flow" id="ab-flow">
+                <article class="ab-tcard">
+                    <div class="ab-draw"><svg viewBox="0 0 480 270" aria-hidden="true"><rect class="box" x="90" y="42" width="300" height="190" rx="14"/><path class="ln" d="M90 74h300"/><circle class="a" cx="110" cy="58" r="4.5"/><circle class="l" cx="126" cy="58" r="4.5"/><circle class="l" cx="142" cy="58" r="4.5"/><rect class="a" x="114" y="94" width="46" height="9" rx="4.5"/><rect class="l" x="168" y="94" width="92" height="9" rx="4.5"/><rect class="l" x="138" y="116" width="70" height="9" rx="4.5"/><rect class="b" x="216" y="116" width="40" height="9" rx="4.5"/><rect class="a" x="138" y="138" width="34" height="9" rx="4.5"/><rect class="l" x="180" y="138" width="120" height="9" rx="4.5"/><rect class="b" x="162" y="160" width="88" height="9" rx="4.5"/><rect class="l" x="258" y="160" width="52" height="9" rx="4.5"/><rect class="l" x="138" y="182" width="58" height="9" rx="4.5"/><rect class="a" x="114" y="204" width="30" height="9" rx="4.5"/><rect class="b" x="152" y="204" width="64" height="9" rx="4.5"/></svg></div>
+                    <div class="ab-tbody">
+                        <div class="num" aria-hidden="true">01</div>
+                        <h3>{% translate "Programming Languages" %}</h3>
+                        <p>{% translate "Languages for data processing and application development" %}</p>
+                        <ul><li>Python</li><li>SQL</li><li>R</li><li>JavaScript</li><li>TypeScript</li></ul>
+                    </div>
+                </article>
+                <article class="ab-tcard">
+                    <div class="ab-draw"><svg viewBox="0 0 480 270" aria-hidden="true"><path class="ln" d="M100 75L193 48M100 75L193 106M100 75L193 164M100 75L193 222M100 135L193 48M100 135L193 106M100 135L193 164M100 135L193 222M100 195L193 48M100 195L193 106M100 195L193 164M100 195L193 222M193 48L287 48M193 48L287 106M193 48L287 164M193 48L287 222M193 106L287 48M193 106L287 106M193 106L287 164M193 106L287 222M193 164L287 48M193 164L287 106M193 164L287 164M193 164L287 222M193 222L287 48M193 222L287 106M193 222L287 164M193 222L287 222M287 48L380 105M287 48L380 165M287 106L380 105M287 106L380 165M287 164L380 105M287 164L380 165M287 222L380 105M287 222L380 165"/><path class="hot" d="M100 135L193 106L287 164L380 105"/><circle class="node" cx="100" cy="75" r="9"/><circle class="a" cx="100" cy="135" r="11"/><circle class="node" cx="100" cy="195" r="9"/><circle class="node" cx="193" cy="48" r="9"/><circle class="a" cx="193" cy="106" r="11"/><circle class="node" cx="193" cy="164" r="9"/><circle class="node" cx="193" cy="222" r="9"/><circle class="node" cx="287" cy="48" r="9"/><circle class="node" cx="287" cy="106" r="9"/><circle class="a" cx="287" cy="164" r="11"/><circle class="node" cx="287" cy="222" r="9"/><circle class="a" cx="380" cy="105" r="11"/><circle class="node" cx="380" cy="165" r="9"/></svg></div>
+                    <div class="ab-tbody">
+                        <div class="num" aria-hidden="true">02</div>
+                        <h3>{% translate "Machine Learning & AI" %}</h3>
+                        <p>{% translate "Building predictive and intelligent systems" %}</p>
+                        <ul><li>Scikit-learn</li><li>TensorFlow</li><li>PyTorch</li><li>OpenCV</li></ul>
+                    </div>
+                </article>
+                <article class="ab-tcard">
+                    <div class="ab-draw"><svg viewBox="0 0 480 270" aria-hidden="true"><path class="ln" d="M84 84h312M84 128h312M84 172h312M84 218h312"/><rect class="l" x="100" y="166" width="28" height="52" rx="5"/><rect class="l" x="150" y="134" width="28" height="84" rx="5"/><rect class="l" x="200" y="150" width="28" height="68" rx="5"/><rect class="l" x="250" y="106" width="28" height="112" rx="5"/><rect class="l" x="300" y="122" width="28" height="96" rx="5"/><rect class="a" x="350" y="78" width="28" height="140" rx="5"/><path class="hot" d="M114 148L164 118L214 132L264 88L314 98L364 52"/><circle class="b" cx="114" cy="148" r="5"/><circle class="b" cx="164" cy="118" r="5"/><circle class="b" cx="214" cy="132" r="5"/><circle class="b" cx="264" cy="88" r="5"/><circle class="b" cx="314" cy="98" r="5"/><circle class="b" cx="364" cy="52" r="5"/></svg></div>
+                    <div class="ab-tbody">
+                        <div class="num" aria-hidden="true">03</div>
+                        <h3>{% translate "Data Analysis & Visualization" %}</h3>
+                        <p>{% translate "Extracting insights and communicating patterns" %}</p>
+                        <ul><li>Pandas</li><li>NumPy</li><li>Power BI</li><li>Tableau</li><li>Matplotlib</li></ul>
+                    </div>
+                </article>
+                <article class="ab-tcard">
+                    <div class="ab-draw"><svg viewBox="0 0 480 270" aria-hidden="true"><rect class="box" x="74" y="46" width="262" height="178" rx="14"/><path class="ln" d="M74 78h262"/><circle class="a" cx="94" cy="62" r="4.5"/><circle class="l" cx="110" cy="62" r="4.5"/><circle class="l" cx="126" cy="62" r="4.5"/><rect class="b" x="98" y="100" width="120" height="11" rx="5.5"/><rect class="l" x="98" y="122" width="86" height="9" rx="4.5"/><rect class="a" x="98" y="146" width="56" height="18" rx="9"/><rect class="l" x="98" y="180" width="62" height="28" rx="6"/><rect class="l" x="170" y="180" width="62" height="28" rx="6"/><rect class="box" x="300" y="74" width="106" height="172" rx="18"/><rect class="l" x="338" y="86" width="30" height="5" rx="2.5"/><rect class="a" x="314" y="104" width="78" height="50" rx="9"/><rect class="b" x="314" y="166" width="58" height="9" rx="4.5"/><rect class="l" x="314" y="184" width="78" height="9" rx="4.5"/><rect class="l" x="314" y="202" width="44" height="9" rx="4.5"/><circle class="l" cx="353" cy="228" r="6"/></svg></div>
+                    <div class="ab-tbody">
+                        <div class="num" aria-hidden="true">04</div>
+                        <h3>{% translate "Web & Mobile Development" %}</h3>
+                        <p>{% translate "Creating responsive apps, from interface to server" %}</p>
+                        <ul><li>React</li><li>Next.js</li><li>React Native</li><li>Django</li><li>Flask</li><li>Node.js</li></ul>
+                    </div>
+                </article>
+                <article class="ab-tcard">
+                    <div class="ab-draw"><svg viewBox="0 0 480 270" aria-hidden="true"><path class="box" d="M96 168v36c0 11 31 20 70 20s70-9 70-20v-36"/><ellipse class="box" cx="166" cy="168" rx="70" ry="20"/><circle class="l" cx="118" cy="202" r="5"/><path class="box" d="M96 120v36c0 11 31 20 70 20s70-9 70-20v-36"/><ellipse class="box" cx="166" cy="120" rx="70" ry="20"/><circle class="b" cx="118" cy="154" r="5"/><path class="box" d="M96 72v36c0 11 31 20 70 20s70-9 70-20v-36"/><ellipse class="box" cx="166" cy="72" rx="70" ry="20"/><circle class="a" cx="118" cy="106" r="5"/><path class="hot" d="M250 142h52" stroke-dasharray="3 9"/><path class="box" d="M330 176a27 27 0 0 1-3-54 36 36 0 0 1 69-8 31 31 0 0 1-2 62z"/><path class="hot" d="M361 162v-34m-13 12l13-13 13 13"/></svg></div>
+                    <div class="ab-tbody">
+                        <div class="num" aria-hidden="true">05</div>
+                        <h3>{% translate "Databases & Cloud" %}</h3>
+                        <p>{% translate "Storing, managing, and scaling data reliably" %}</p>
+                        <ul><li>MongoDB</li><li>PostgreSQL</li><li>MySQL</li><li>AWS</li><li>Azure</li></ul>
+                        <p class="note"><span class="material-symbols-outlined" aria-hidden="true">verified</span>{% translate "MongoDB expertise demonstrated through 12 professional certifications" %}</p>
+                    </div>
+                </article>
             </div>
-            <p class="ab-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{% translate "MongoDB expertise demonstrated through 12 professional certifications" %}</p>
+            <div class="ab-flow-dots" id="ab-flow-dots" hidden></div>
+            <p class="ab-stack-end" data-reveal>{% translate "Always exploring new technologies and expanding my technical capabilities." %}</p>
         </div>
     </section>
 
@@ -778,93 +790,233 @@
     </section>
 </div>
 
-<!-- Skill details -->
-<div class="ui-modal" id="skill-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="ui-modal-box">
-        <button type="button" class="ui-modal-close" data-modal-close aria-label="{% translate 'Close' %}">
-            <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-        <div class="ab-modal-head">
-            <span class="ui-icon"><span class="material-symbols-outlined" id="modal-icon" aria-hidden="true"></span></span>
-            <div>
-                <h4 id="modal-title"></h4>
-                <span class="tag" id="modal-tag"></span>
-            </div>
-        </div>
-        <p id="modal-description"></p>
-        <div class="ab-modal-actions">
-            <a href="{% url 'projects' %}" class="ui-btn ui-btn-primary">{% translate "Explore Projects" %}
-                <span class="material-symbols-outlined ms-move" aria-hidden="true">arrow_forward</span></a>
-            <button type="button" class="ui-btn ui-btn-outline" data-modal-close>{% translate "Close" %}</button>
-        </div>
-    </div>
-</div>
-
 <script>
-    const skillDetails = {
-        'Communication': {
-            title: "{% translate "Communication" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Soft Skill" as tr %}{{ tr|escapejs }}",
-            icon: 'forum',
-            desc: "{% translate "Nariman is an expert communicator who bridges the gap between statistical technicalities and operational decision-making. He has successfully presented research papers and data-driven insights to healthcare directors, educational leads, and international NGOs, turning insights into positive community impact." as tr %}{{ tr|escapejs }}"
-        },
-        'Programming & Tools': {
-            title: "{% translate "Programming & Tools" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Technical" as tr %}{{ tr|escapejs }}",
-            icon: 'code',
-            desc: "{% translate "Fluent in Python, R, SQL, and Git, Nariman builds reproducible, clean data pipelines. From scraping public data to writing custom ETL routines and cleaning sparse datasets, he ensures high data integrity and optimization at every step." as tr %}{{ tr|escapejs }}"
-        },
-        'ML & Statistics': {
-            title: "{% translate "ML & Statistics" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Core Science" as tr %}{{ tr|escapejs }}",
-            icon: 'psychology',
-            desc: "{% translate "With solid training in statistical inference and machine learning algorithms, Nariman designs Scikit-Learn models to predict outcomes, perform clustering, and conduct regression analyses, applying these to health trends and public services in African nations." as tr %}{{ tr|escapejs }}"
-        },
-        'Data Visualization': {
-            title: "{% translate "Data Visualization" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Analytics" as tr %}{{ tr|escapejs }}",
-            icon: 'bar_chart',
-            desc: "{% translate "Believing that data is only as good as it is understood, Nariman crafts dashboards in Tableau, Matplotlib, and Seaborn. His visual charts clearly depict socio-economic progress, helping leaders locate critical gaps instantly." as tr %}{{ tr|escapejs }}"
-        },
-        'Big Data & Cloud': {
-            title: "{% translate "Big Data & Cloud" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Infrastructure" as tr %}{{ tr|escapejs }}",
-            icon: 'cloud',
-            desc: "{% translate "Nariman works with big data concepts and modern cloud integrations. He configures robust databases and leverages secure cloud solutions (AWS/Azure) to host models, manage data storage, and compute large-scale analyses." as tr %}{{ tr|escapejs }}"
-        },
-        'Web & Deployment': {
-            title: "{% translate "Web & Deployment" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "DevOps" as tr %}{{ tr|escapejs }}",
-            icon: 'rocket_launch',
-            desc: "{% translate "To put models in the hands of users, Nariman leverages Python web frameworks like Django and Flask. He builds user-friendly web apps that serve live predictions, handle interactive surveys, and present research datasets." as tr %}{{ tr|escapejs }}"
-        },
-        'Domain Knowledge': {
-            title: "{% translate "Domain Knowledge" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Context" as tr %}{{ tr|escapejs }}",
-            icon: 'menu_book',
-            desc: "{% translate "Bringing a deep contextual knowledge of African healthcare and education systems, Nariman designs studies and models that are highly tailored to regional realities rather than using one-size-fits-all assumptions." as tr %}{{ tr|escapejs }}"
-        },
-        'Soft & Academic Skills': {
-            title: "{% translate "Soft & Academic Skills" as tr %}{{ tr|escapejs }}",
-            tag: "{% translate "Academic" as tr %}{{ tr|escapejs }}",
-            icon: 'history_edu',
-            desc: "{% translate "An active academic researcher with rigorous study designs, Nariman applies academic standards to project workflows. His skills include collaborative writing, peer reviews, literature synthesis, and structured hypothesis testing." as tr %}{{ tr|escapejs }}"
-        }
-    };
-
     document.addEventListener('DOMContentLoaded', () => {
-        const modal = document.getElementById('skill-modal');
-        document.querySelectorAll('[data-skill]').forEach(card => {
-            card.addEventListener('click', () => {
-                const data = skillDetails[card.dataset.skill];
-                if (!data) return;
-                document.getElementById('modal-title').textContent = data.title;
-                document.getElementById('modal-tag').textContent = data.tag;
-                document.getElementById('modal-icon').textContent = data.icon;
-                document.getElementById('modal-description').textContent = data.desc;
-                window.UI.openModal(modal);
-            });
+        // skill cards: a pile, a fan, then each card flies to its place
+        const skills = document.querySelector('.ab-skills');
+        if (skills && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const cards = [...skills.querySelectorAll('.ab-skill')];
+            const tilt = [-42, 0, 14, 42, -28, -14, 28, 56];
+            const side = document.documentElement.dir === 'rtl' ? -1 : 1;
+            let moves = [], timer = 0, playing = false;
+
+            const pile = () => {
+                clearTimeout(timer);
+                moves.forEach(m => m.cancel());
+                playing = false;
+                const oneColumn = cards[0].offsetLeft === cards[1].offsetLeft;
+                const front = cards[oneColumn ? 0 : 1];
+                const x = oneColumn ? front.offsetLeft + front.offsetWidth / 2 : skills.offsetWidth / 2;
+                const y = oneColumn ? front.offsetTop + front.offsetHeight / 2 : Math.min(skills.offsetHeight, innerHeight * .8) / 2;
+                skills.classList.add('is-piled');
+                moves = cards.map((card, i) => {
+                    const turn = card === front ? 0 : (tilt[i] || -56) * side;
+                    const at = `translate(${x - card.offsetLeft - card.offsetWidth / 2}px, ${y - card.offsetTop - card.offsetHeight / 2}px)`;
+                    card.classList.toggle('is-front', card === front);
+                    card.style.zIndex = card === front ? 9 : 8 - Math.round(Math.abs(turn) / 14);
+                    const m = card.animate([
+                        { transform: `${at} rotate(0deg)`, offset: 0 },
+                        { transform: `${at} rotate(0deg)`, offset: .12, easing: 'cubic-bezier(.3,1.25,.5,1)' },
+                        { transform: `${at} rotate(${turn}deg)`, offset: .4 },
+                        { transform: `${at} rotate(${turn}deg)`, offset: .52, easing: 'cubic-bezier(.3,.9,.25,1)' },
+                        { transform: 'translate(0px, 0px) rotate(0deg)', offset: 1 }
+                    ], { duration: 2300, fill: 'backwards' });
+                    m.pause();
+                    return m;
+                });
+            };
+            const play = () => {
+                if (playing) return;
+                playing = true;
+                moves.forEach(m => m.play());
+                timer = setTimeout(() => skills.classList.remove('is-piled'), 1500);
+                moves[0].finished.then(() => cards.forEach(c => { c.style.zIndex = ''; })).catch(() => {});
+            };
+
+            pile();
+            new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); }, { rootMargin: '0px 0px -45% 0px' }).observe(skills);
+            // ready to play again once the cards have left the screen
+            new IntersectionObserver(([e]) => { if (!e.isIntersecting) pile(); }).observe(skills);
+            window.addEventListener('resize', () => { if (!playing) pile(); });
+        }
+
+        // experience on phones: dots follow the card in the middle
+        const line = document.querySelector('.ab-timeline');
+        const steps = [...line.children];
+        const middle = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+        const dotsBox = document.querySelector('.ab-dots');
+        const dots = steps.map((step, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `${dotsBox.dataset.label} ${i + 1}`);
+            dot.addEventListener('click', () => line.scrollBy({ left: middle(step) - middle(line), behavior: 'smooth' }));
+            dotsBox.append(dot);
+            return dot;
         });
+        const mark = () => {
+            const away = steps.map(step => Math.abs(middle(step) - middle(line)));
+            const on = away.indexOf(Math.min(...away));
+            steps.forEach((step, i) => {
+                step.classList.toggle('is-on', i === on);
+                dots[i].setAttribute('aria-current', String(i === on));
+            });
+        };
+        line.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+        window.addEventListener('resize', mark);
+        mark();
+
+        // tech stack: the same card movement as "Featured projects" on the home page
+        (function initTechFlow() {
+            const flow = document.getElementById('ab-flow');
+            const dotsBox = document.getElementById('ab-flow-dots');
+            if (!flow || !dotsBox) return;
+            const cards = Array.from(flow.querySelectorAll('.ab-tcard'));
+            const count = cards.length;
+            if (count < 3) return;                       // too few cards to stand behind each other
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+            let pos = 0;                                 // which card is in front (between two cards while moving)
+            let spread = 1;                              // 0 = all behind the front card, 1 = fanned out
+            let frame = null, front = -1;
+
+            flow.classList.add('is-flow');
+            const dots = cards.map((card, i) => {
+                const d = document.createElement('button');
+                d.type = 'button';
+                d.setAttribute('aria-label', card.querySelector('h3').textContent);
+                d.addEventListener('click', () => goTo(i));
+                dotsBox.appendChild(d);
+                return d;
+            });
+            dotsBox.hidden = false;
+
+            const mix = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+            const wrap = n => ((n % count) + count) % count;
+            // shortest way from the front to card i, so the row never ends
+            function away(i) {
+                const d = wrap(i - pos);
+                return d > count / 2 ? d - count : d;
+            }
+
+            function place() {
+                const active = wrap(Math.round(pos));
+                cards.forEach((card, i) => {
+                    const d = away(i), far = Math.abs(d), side = Math.sign(d) * dir;
+                    const x = side * spread * (far <= 1 ? far * 75 : 75 + (far - 1) * 45);     // % of the card's width
+                    const scale = far <= 1 ? mix(1, .74, far) : mix(.74, .56, far - 1);
+                    const last = Math.min(2, count / 2);                                       // fully faded before it changes side
+                    card.style.transform = 'translateX(' + x.toFixed(2) + '%) scale(' + scale.toFixed(4) + ')';
+                    card.style.opacity = (far <= 1 ? mix(1, .6, far) : mix(.6, 0, (far - 1) / (last - 1))).toFixed(3);
+                    card.style.filter = far < .01 ? 'none' : 'blur(' + Math.min(far * 2, 4).toFixed(2) + 'px)';
+                    card.style.zIndex = Math.round(100 - far * 10);
+                    card.style.visibility = far > last - .02 ? 'hidden' : '';
+                });
+                if (active === front) return;
+                front = active;
+                cards.forEach((card, i) => {
+                    card.classList.toggle('is-front', i === active);
+                    Array.from(card.children).forEach(c => { c.inert = i !== active; });
+                    dots[i].setAttribute('aria-current', i === active);
+                });
+            }
+
+            function run(duration, step) {
+                cancelAnimationFrame(frame);
+                if (reduced) { step(1); place(); return; }
+                const start = performance.now();
+                (function tick(now) {
+                    const t = Math.min(Math.max((now - start) / duration, 0), 1);
+                    step(1 - Math.pow(1 - t, 4));
+                    place();
+                    if (t < 1) frame = requestAnimationFrame(tick);
+                })(start);
+            }
+
+            function moveTo(target) {
+                const from = pos, open = spread;
+                run(750, t => { pos = mix(from, target, t); spread = mix(open, 1, t); if (t === 1) pos = wrap(target); });
+            }
+            function goTo(i) { moveTo(pos + away(i)); }
+
+            // swipe or drag
+            let grab = null, dragged = false;
+            flow.addEventListener('pointerdown', e => {
+                if (e.button) return;
+                dragged = false;
+                grab = { x: e.clientX, y: e.clientY, pos, id: e.pointerId, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
+            });
+            flow.addEventListener('pointermove', e => {
+                if (!grab || e.pointerId !== grab.id) return;
+                const dx = e.clientX - grab.x;
+                if (!dragged) {
+                    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - grab.y)) return;
+                    dragged = true;
+                    cancelAnimationFrame(frame);
+                    spread = 1;
+                    grab.pos = pos;
+                    grab.x = e.clientX;
+                    flow.setPointerCapture(e.pointerId);
+                    flow.classList.add('is-dragging');
+                    return;
+                }
+                const passed = e.timeStamp - grab.lastT;
+                if (passed > 0) grab.speed = (e.clientX - grab.lastX) / passed;
+                grab.lastX = e.clientX;
+                grab.lastT = e.timeStamp;
+                pos = grab.pos - Math.max(-1, Math.min(1, dx / (cards[0].offsetWidth * .75))) * dir;
+                place();
+            });
+            function release(e) {
+                if (!grab || e.pointerId !== grab.id) return;
+                if (dragged) {
+                    flow.classList.remove('is-dragging');
+                    const moved = pos - grab.pos;
+                    const flick = e.timeStamp - grab.lastT < 80 && Math.abs(grab.speed) > .35 ? -Math.sign(grab.speed) * dir : 0;
+                    let step = Math.abs(moved) > .22 ? Math.sign(moved) : 0;
+                    if (flick) step = flick === Math.sign(moved) ? flick : 0;
+                    moveTo(Math.round(grab.pos) + step);
+                    setTimeout(() => { dragged = false; }, 60);      // only the click that ends this drag is ignored
+                }
+                grab = null;
+            }
+            flow.addEventListener('pointerup', release);
+            flow.addEventListener('pointercancel', release);
+            flow.addEventListener('dragstart', e => e.preventDefault());
+
+            // a drag never opens a link; a click on a card behind brings it to the front
+            flow.addEventListener('click', e => {
+                if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; return; }
+                const i = cards.indexOf(e.target.closest('.ab-tcard'));
+                if (i > -1 && i !== front) goTo(i);
+            }, true);
+
+            [flow, dotsBox].forEach(box => box.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                const next = wrap(front + (e.key === 'ArrowRight' ? 1 : -1) * dir);
+                goTo(next);
+                if (box === dotsBox) dots[next].focus();
+            }));
+
+            // the cards fan out from behind the front card each time the section comes into view
+            if (!reduced && 'IntersectionObserver' in window) {
+                spread = 0;
+                let waiting = true;
+                new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) {
+                        cancelAnimationFrame(frame);
+                        pos = wrap(Math.round(pos));
+                        spread = 0;
+                        waiting = true;
+                        place();
+                    } else if (waiting && entry.intersectionRatio >= .25) {
+                        waiting = false;
+                        run(1100, t => { spread = t; });
+                    }
+                }, { threshold: [0, .25] }).observe(flow);
+            }
+            place();
+        })();
 
         const toggle = document.getElementById('toggle-certs');
         const grid = document.getElementById('ab-certs');

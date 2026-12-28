@@ -1361,3 +1361,87 @@ msgstr "Des solutions innovantes pour un avenir plus intelligent, guidé par les
 
 msgid "Data Scientist & Data Analyst"
 msgstr "Science et analyse de données"
+
+msgid "Clear explanation of statistical and technical results in plain language that supports decision-making. Experienced in presenting research papers and data-driven insights to academic and professional audiences."
+msgstr "Explication claire des résultats statistiques et techniques, dans un langage simple qui facilite la prise de décision. Présentation d'articles de recherche et d'analyses de données à des publics académiques et professionnels."
+
+msgid "Clean, reproducible data pipelines built with Python, R, SQL, and Git. Covers public data collection, custom ETL routines, and the cleaning of incomplete datasets, with data integrity checked at every step."
+msgstr "Pipelines de données propres et reproductibles avec Python, R, SQL et Git : collecte de données publiques, traitements ETL sur mesure et nettoyage de données incomplètes, avec un contrôle de l'intégrité à chaque étape."
+
+msgid "Predictive, clustering, and regression models developed with Scikit-Learn. Solid training in statistical inference guides the choice of method and the clear interpretation of results."
+msgstr "Modèles de prédiction, de clustering et de régression développés avec Scikit-Learn. Une solide formation en inférence statistique guide le choix des méthodes et l'interprétation claire des résultats."
+
+msgid "Interactive dashboards and charts designed with Tableau, Matplotlib, and Seaborn. Complex datasets become a clear picture that reveals trends and gaps at a glance."
+msgstr "Tableaux de bord interactifs et graphiques conçus avec Tableau, Matplotlib et Seaborn. Les données complexes deviennent une image claire qui révèle les tendances et les écarts en un coup d'œil."
+
+msgid "Practical use of big data concepts and cloud services such as AWS and Azure. Includes database setup, model hosting, data storage management, and large-scale analysis."
+msgstr "Mise en pratique des concepts du big data et de services cloud comme AWS et Azure : configuration de bases de données, hébergement de modèles, gestion du stockage et analyses à grande échelle."
+
+msgid "User-friendly web applications built and deployed with Django and Flask. Designed to serve live predictions, run interactive surveys, and present research datasets."
+msgstr "Applications web conviviales, créées et déployées avec Django et Flask. Elles fournissent des prédictions en direct, gèrent des enquêtes interactives et présentent des données de recherche."
+
+msgid "Studies and models shaped by the real context behind the data, in fields such as healthcare and education. The result is practical solutions that fit actual needs."
+msgstr "Études et modèles fondés sur le contexte réel des données, dans des domaines comme la santé et l'éducation. Le résultat : des solutions pratiques, adaptées aux besoins concrets."
+
+msgid "Research discipline applied to every project: structured study design, literature review, hypothesis testing, and peer review, supported by collaborative and academic writing."
+msgstr "La rigueur de la recherche appliquée à chaque projet : conception structurée des études, revue de la littérature, tests d'hypothèses et relecture par les pairs, avec une pratique de la rédaction collaborative et académique."
+
+msgid "Core strengths, from analysis to deployment."
+msgstr "Compétences clés, de l'analyse au déploiement."
+
+msgid "Predictive, clustering, and regression models with Scikit-Learn, NLP for sentiment analysis and spam detection, and computer vision with OpenCV. Statistical inference guides the choice of method and the reading of results."
+msgstr "Modèles de prédiction, de clustering et de régression avec Scikit-Learn, NLP pour l'analyse de sentiments et la détection de spam, et vision par ordinateur avec OpenCV. L'inférence statistique guide le choix des méthodes et la lecture des résultats."
+
+msgid "ML, NLP & Computer Vision"
+msgstr "ML, NLP & vision par ordinateur"
+
+msgid "Web and mobile applications, from interface to deployment. Built with React, Next.js, and React Native on the front end, and Node.js, Express, Django, and Flask on the back end, with MongoDB and SQL databases."
+msgstr "Applications web et mobiles, de l'interface au déploiement. React, Next.js et React Native côté interface, Node.js, Express, Django et Flask côté serveur, avec des bases de données MongoDB et SQL."
+
+msgid "Web & Mobile Development"
+msgstr "Développement web et mobile"
+
+msgid "Full-Stack"
+msgstr "Full-stack"
+
+msgid "Studies and models shaped by the real context behind the data, across healthcare, education, agriculture, finance, e-commerce, climate, and public services. The result is practical solutions that fit actual needs."
+msgstr "Études et modèles fondés sur le contexte réel des données : santé, éducation, agriculture, finance, e-commerce, climat et services publics. Le résultat : des solutions pratiques, adaptées aux besoins concrets."
+
+msgid "Full-Stack Web & Mobile Developer"
+msgstr "Développement full-stack web et mobile"
+
+msgid "Design and development of modern web and mobile applications, from the first screen to the live product. Interfaces built with React, Next.js, and React Native, APIs with Node.js, Express, Django, and Flask, and data managed in MongoDB and SQL. Projects range from online shops to AI-powered web apps."
+msgstr "Conception et développement d'applications web et mobiles modernes, du premier écran au produit en ligne. Interfaces avec React, Next.js et React Native, API avec Node.js, Express, Django et Flask, et données gérées avec MongoDB et SQL. Les projets vont des boutiques en ligne aux applications web dotées d'IA."
+
+msgid "My tech stack"
+msgstr "Mes technologies"
+
+msgid "Tools, technologies & frameworks I use to turn data into intelligent solutions."
+msgstr "Les outils, technologies et frameworks que j'utilise pour transformer les données en solutions intelligentes."
+
+msgid "Always exploring new technologies and expanding my technical capabilities."
+msgstr "Toujours à la découverte de nouvelles technologies pour élargir mes compétences techniques."
+
+msgid "Programming Languages"
+msgstr "Langages de programmation"
+
+msgid "Languages for data processing and application development"
+msgstr "Des langages pour le traitement des données et le développement d'applications"
+
+msgid "Machine Learning & AI"
+msgstr "Machine learning & IA"
+
+msgid "Building predictive and intelligent systems"
+msgstr "Création de systèmes prédictifs et intelligents"
+
+msgid "Data Analysis & Visualization"
+msgstr "Analyse et visualisation de données"
+
+msgid "Extracting insights and communicating patterns"
+msgstr "Extraire des informations utiles et révéler les tendances"
+
+msgid "Creating responsive apps, from interface to server"
+msgstr "Des applications adaptées à tous les écrans, de l'interface au serveur"
+
+msgid "Storing, managing, and scaling data reliably"
+msgstr "Stocker, gérer et faire évoluer les données de façon fiable"
