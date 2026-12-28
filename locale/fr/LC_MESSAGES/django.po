@@ -729,8 +729,8 @@ msgstr "Portfolio"
 msgid "Featured Projects"
 msgstr "Projets à la une"
 
-msgid "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts."
-msgstr "Mon parcours académique et mes compétences techniques à travers des projets concrets fondés sur les données, avec un accent sur la santé et l'éducation en Afrique."
+msgid "A selection of AI apps, dashboards, and web projects that turn data and ideas into practical solutions for real-world problems."
+msgstr "Une sélection d'applications d'IA, de tableaux de bord et de projets web qui transforment les données et les idées en solutions concrètes à des problèmes réels."
 
 msgid "Search projects by name, description, or stack"
 msgstr "Rechercher des projets par nom, description ou technologie"

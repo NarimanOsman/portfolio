@@ -345,7 +345,9 @@
 
     @media (min-width: 1024px) {
         .pj-main { margin-inline-end: calc(-1 * clamp(0px, (100vw - 1440px) / 2, 180px)); }   /* wide screens: swing into the empty side */
-        .pj-toolbar :is(.ui-search, .pj-bar) { max-width: 480px; }
+        .pj-toolbar :is(.ui-search, .pj-bar) { max-width: 500px; }
+        .pj-bar .ui-pill-group { gap: .4rem; }
+        .pj-bar .ui-pill { padding-inline: .85rem; }
         .pj-grid { gap: 2rem; }
         .pj-card { width: 340px; }
         .pj-card .pj-body { padding: 1.25rem; }
@@ -390,7 +392,7 @@
                 <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "Portfolio" %}</div>
                 <h1 class="ui-rise" style="--i:1">{% translate "Featured Projects" %}</h1>
                 <div class="pj-photo"><img src="{% static 'images/projects-team.webp' %}" width="1030" height="714" alt="{% translate 'A team with laptops around a table, following a project presentation on a screen' %}"></div>
-                <p class="ui-lead ui-rise" style="--i:5">{% translate "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts." %}</p>
+                <p class="ui-lead ui-rise" style="--i:5">{% translate "A selection of AI apps, dashboards, and web projects that turn data and ideas into practical solutions for real-world problems." %}</p>
             </div>
 
             <div class="pj-main">

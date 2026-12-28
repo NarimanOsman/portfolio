@@ -729,8 +729,8 @@ msgstr "ملف الأعمال"
 msgid "Featured Projects"
 msgstr "مشاريع مختارة"
 
-msgid "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts."
-msgstr "عرض لمسيرتي الأكاديمية وقدراتي التقنية من خلال تفكير عملي بالبيانات، مع التركيز على الصحة والتعليم في السياقات الأفريقية."
+msgid "A selection of AI apps, dashboards, and web projects that turn data and ideas into practical solutions for real-world problems."
+msgstr "مجموعة مختارة من تطبيقات الذكاء الاصطناعي ولوحات المعلومات ومشاريع الويب التي تحوّل البيانات والأفكار إلى حلول عملية لمشكلات واقعية."
 
 msgid "Search projects by name, description, or stack"
 msgstr "ابحث في المشاريع بالاسم أو الوصف أو التقنيات"

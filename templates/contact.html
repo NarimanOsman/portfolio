@@ -6,33 +6,61 @@
 {% block main_offset %}0{% endblock %}
 
 {% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
 <style>
-    .ct-hero .ui-lead span {
-        color: rgb(var(--t-acc));
-        font-weight: 700;
-    }
+    /* ---- opening scene: words come into focus one by one while a neural network builds up behind them ---- */
+    .ct-hero { --lit: var(--t-acc); position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: min(100svh, 940px); padding: calc(var(--site-header-height) + clamp(3rem, 9vh, 6.5rem)) 0 clamp(3rem, 8vh, 5rem); text-align: center; color: var(--p-text); background: linear-gradient(180deg, transparent, rgb(var(--lit) / .09) 45%, transparent 88%) var(--p-page); }
+    html.dark .ct-hero { --lit: var(--t-glow); }
+    .ct-hero h1 { margin: 0; font-size: clamp(2.9rem, 7.2vw, 5.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+    .ct-hero .ui-lead { max-width: 620px; margin: 1.5rem auto 0; color: var(--p-muted); }
+    .ct-hero .ui-lead span { color: rgb(var(--t-acc)); font-weight: 700; }
+    html.dark .ct-hero .ui-lead span { color: rgb(var(--t-soft)); }
+    .ct-hero .ui-lead br { display: none; }
+    .ct-hero .ui-hero-actions { justify-content: center; margin-top: 2rem; }
+    [dir="rtl"] .ct-hero h1 { letter-spacing: 0; line-height: 1.35; }
 
-    .ct-hero .ui-lead br {
-        display: none;
-    }
+    .ct-w { display: inline-block; }
+    .ct-w.is-last { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; line-height: .95; letter-spacing: -.02em; }
+    [dir="rtl"] .ct-w.is-last { font: inherit; letter-spacing: 0; }
 
-    .ct-note {
-        display: inline-flex;
-        align-items: center;
-        gap: .6rem;
-        margin-top: 1.4rem;
-        font-size: .9rem;
-        font-weight: 600;
-        color: var(--p-muted);
-    }
+    .ct-in, .ct-hero .ct-w { animation: ct-focus .6s var(--ui-ease) both; animation-delay: var(--at, 0s); }
+    .ct-hero .ct-w { animation-delay: calc(.15s + var(--n) * .16s); }
+    .ct-soft { animation: ct-fade .9s ease-out both; animation-delay: var(--at); }
+    @keyframes ct-focus { from { opacity: 0; filter: blur(10px); transform: translateY(.45em); } to { opacity: 1; filter: blur(0); transform: none; } }
+    @keyframes ct-fade { from { opacity: 0; } }
 
-    .ct-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: rgb(var(--t-dot));
-        animation: ct-pulse 2s infinite;
-    }
+    /* neural network behind the text; it fades out behind the words and links so they stay easy to read */
+    .ct-net { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    /* tiles that float into focus */
+    .ct-tile { position: absolute; z-index: -1; pointer-events: none; animation: ct-tile 1.1s ease-out both; animation-delay: var(--at); }
+    .ct-tile span { display: grid; place-items: center; width: var(--s); height: var(--s); border-radius: 26%; font-size: calc(var(--s) * .44); color: rgb(var(--t-on)); background: linear-gradient(145deg, rgb(var(--t-acc) / .82), rgb(var(--t-acc))); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 18px 34px -14px rgb(var(--t-acc) / .55); rotate: var(--r); animation: ct-bob 7s ease-in-out infinite alternate; }
+    @keyframes ct-tile { from { opacity: 0; filter: blur(16px); transform: scale(.8); } to { opacity: 1; filter: blur(0); transform: none; } }
+    @keyframes ct-bob { from { transform: translateY(-7px); } to { transform: translateY(9px) rotate(5deg); } }
+    .ct-tile.a { --s: 78px; --r: -9deg; --at: .5s; inset-inline-start: 13%; top: 56%; }
+    .ct-tile.b { --s: 64px; --r: 13deg; --at: .65s; inset-inline-end: 14%; top: 46%; }
+    .ct-tile.c { --s: 50px; --r: 7deg; --at: .8s; inset-inline-end: clamp(3%, 40vw - 380px, 24%); top: 15%; }
+    .ct-tile.b span { animation-duration: 8.5s; animation-delay: -3s; }
+    .ct-tile.c span { animation-duration: 6s; animation-delay: -2s; }
+
+    /* ways to reach me, at the foot of the opening scene */
+    .ct-reach { margin-top: auto; padding-top: clamp(4rem, 13vh, 8rem); }
+    .ct-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem clamp(1.2rem, 3.4vw, 2.8rem); margin-top: .9rem; }
+    .ct-links a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: 1.02rem; font-weight: 700; color: var(--p-text); transition: color .25s; }
+    .ct-links a:hover { color: rgb(var(--t-acc)); }
+    html.dark .ct-links a:hover { color: rgb(var(--t-soft)); }
+    .ct-links .material-symbols-outlined { font-size: 21px; }
+
+    /* the same focus effect further down, when a part scrolls into view */
+    .ct-page [data-reveal] { filter: blur(10px); transform: translateY(22px); transition: opacity .7s var(--ui-ease), filter .7s var(--ui-ease), transform .7s var(--ui-ease), box-shadow .35s, border-color .35s; transition-delay: calc(var(--d, 0) * .14s); }
+    .ct-page [data-reveal].is-revealed { filter: none; transform: none; }
+    .ct-page .ui-card.is-hover[data-reveal].is-revealed:hover { transform: translateY(-6px); transition-delay: 0s; }
+    .ct-page .ui-head[data-reveal] { opacity: 1; filter: none; transform: none; }
+    .ct-page [data-reveal] .ct-w { opacity: 0; }
+    .ct-page [data-reveal].is-revealed .ct-w { animation: ct-focus .6s var(--ui-ease) both; animation-delay: calc(var(--n) * .09s); }
+
+    .ct-note { display: inline-flex; align-items: center; gap: .6rem; font-size: .92rem; font-weight: 600; color: var(--p-muted); }
+    .ct-dot { width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--t-dot)); animation: ct-pulse 2s infinite; }
 
     @keyframes ct-pulse {
         0% { box-shadow: 0 0 0 0 rgb(var(--t-dot) / .55); }
@@ -130,30 +158,67 @@
     @media (max-width: 640px) {
         .ct-grid { grid-template-columns: 1fr; }
         .ct-card { min-height: 0; }
+        .ct-hero { min-height: calc(100svh - 1rem); }
         .ct-hero .ui-hero-actions .ui-btn { flex: 1 1 auto; }
+        .ct-tile.a { --s: 46px; inset-inline-start: 5%; top: 66%; }
+        .ct-tile.b { --s: 42px; inset-inline-end: 6%; top: 63%; }
+        .ct-tile.c { --s: 36px; inset-inline-end: 9%; top: 11.5%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ct-hero, .ct-hero *, .ct-page .ct-w { animation: none !important; }
+        .ct-page [data-reveal], .ct-page [data-reveal] .ct-w { opacity: 1; filter: none; transform: none; transition: none; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="ui-page">
+<div class="ui-page ct-page">
 
     <!-- Hero -->
-    <section class="ui-hero ct-hero">
+    <section class="ct-hero">
+        <canvas class="ct-net" aria-hidden="true"></canvas>
+        <div aria-hidden="true">
+            <div class="ct-tile a"><span class="material-symbols-outlined">mail</span></div>
+            <div class="ct-tile b"><span class="material-symbols-outlined">chat_bubble</span></div>
+            <div class="ct-tile c"><span class="material-symbols-outlined">call</span></div>
+        </div>
         <div class="ui-container">
-            <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "Contact" %}</div>
-            <h1 class="ui-rise" style="--i:1">{% translate "Get in Touch" %}</h1>
-            <p class="ui-lead ui-rise" style="--i:2">
+            <h1 data-words>{% translate "Get in Touch" %}</h1>
+            <script>
+                // wraps each word so it can come into focus on its own; the last one gets the italic style
+                function ctWords(el) {
+                    const words = el.textContent.trim().split(/\s+/);
+                    el.replaceChildren(...words.flatMap((word, n) => {
+                        const span = document.createElement('span');
+                        span.className = 'ct-w' + (n === words.length - 1 ? ' is-last' : '');
+                        span.style.setProperty('--n', n);
+                        span.textContent = word;
+                        return n ? [' ', span] : [span];
+                    }));
+                }
+                ctWords(document.querySelector('.ct-hero h1'));
+            </script>
+            <p class="ui-lead ct-soft" style="--at:.8s">
                 {% blocktranslate trimmed %}Open to collaborations in <span class="font-bold text-[#1C6EA4]">data science</span>, <span class="font-bold text-[#1C6EA4]">healthcare</span>, and <span class="font-bold text-[#1C6EA4]">education</span>.
                 <br class="hidden md:block"/>Let's discuss how data can drive impact in African contexts.{% endblocktranslate %}
             </p>
-            <div class="ui-hero-actions ui-rise" style="--i:3">
-                <a href="https://wa.me/250793903619" target="_blank" rel="noopener" class="ui-btn ui-btn-primary">
+            <div class="ui-hero-actions">
+                <a href="https://wa.me/250793903619" target="_blank" rel="noopener" class="ui-btn ui-btn-primary ct-soft" style="--at:1.05s">
                     <span class="material-symbols-outlined" aria-hidden="true">chat</span>{% translate "Chat on WhatsApp" %}</a>
-                <a href="mailto:narimanrobo8@gmail.com" class="ui-btn ui-btn-ghost">
+                <a href="mailto:narimanrobo8@gmail.com" class="ui-btn ui-btn-ghost ct-soft" style="--at:1.2s">
                     <span class="material-symbols-outlined" aria-hidden="true">mail</span>{% translate "Send Me an Email" %}</a>
             </div>
-            <div class="ct-note ui-rise" style="--i:4"><span class="ct-dot" aria-hidden="true"></span>{% translate "Typical response time: Within a few hours" %}</div>
+        </div>
+        <div class="ui-container ct-reach">
+            <div class="ct-note ct-soft" style="--at:.3s"><span class="ct-dot" aria-hidden="true"></span>{% translate "Typical response time: Within a few hours" %}</div>
+            <div class="ct-links">
+                    <a href="mailto:narimanrobo8@gmail.com" class="ct-in" style="--at:0.45s"><span class="material-symbols-outlined" aria-hidden="true">mail</span>{% translate "Email" %}</a>
+                    <a href="tel:+250793903619" class="ct-in" style="--at:0.59s"><span class="material-symbols-outlined" aria-hidden="true">call</span>{% translate "Phone" %}</a>
+                    <a href="https://wa.me/250793903619" target="_blank" rel="noopener" class="ct-in" style="--at:0.73s"><span class="material-symbols-outlined" aria-hidden="true">chat_bubble</span>{% translate "WhatsApp" %}</a>
+                    <a href="https://linkedin.com/in/nariman-osman-b9a8783a3" target="_blank" rel="noopener" class="ct-in" style="--at:0.87s"><span class="material-symbols-outlined" aria-hidden="true">contact_page</span>{% translate "LinkedIn" %}</a>
+                    <a href="https://github.com/NarimanOsman/" target="_blank" rel="noopener" class="ct-in" style="--at:1.01s"><span class="material-symbols-outlined" aria-hidden="true">terminal</span>{% translate "GitHub" %}</a>
+            </div>
         </div>
     </section>
 
@@ -162,7 +227,7 @@
         <div class="ui-container">
             <div class="ui-head center" data-reveal>
                 <div class="ui-eyebrow">{% translate "Contact" %}</div>
-                <h2 class="ui-h2">{% translate "Choose how you'd like to reach me" %}</h2>
+                <h2 class="ui-h2" data-words>{% translate "Choose how you'd like to reach me" %}</h2>
             </div>
             <div class="ct-grid">
                 <a href="mailto:narimanrobo8@gmail.com" class="ui-card is-hover ct-card" data-reveal style="--d:0">
@@ -232,7 +297,7 @@
     <section class="ui-section" style="padding-top:0">
         <div class="ui-container">
             <div class="ui-cta" data-reveal="zoom">
-                <h2>{% translate "Looking for a Data Analyst Intern?" %}</h2>
+                <h2 data-words>{% translate "Looking for a Data Analyst Intern?" %}</h2>
                 <p>{% translate "I am open to internships and collaborative projects where data can drive meaningful decisions." %}</p>
                 <div class="ui-hero-actions">
                     <a href="{% static 'Nariman_CV.pdf' %}" download class="ui-btn ui-btn-primary">
@@ -244,4 +309,112 @@
         </div>
     </section>
 </div>
+<script>
+document.querySelectorAll('.ct-page h2[data-words]').forEach(ctWords);
+
+// neural network: layers of points appear from one side to the other, then signals travel through them
+(function () {
+    const canvas = document.querySelector('.ct-net'), ctx = canvas.getContext('2d');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LAYER = .17, begin = performance.now();       // seconds between two layers appearing
+    let W, H, layers = [], signals = [], holes = [], lit, ink, alpha, frame = 0, last = 0;
+
+    function colours() {
+        lit = getComputedStyle(canvas).getPropertyValue('--lit').trim();
+        alpha = document.documentElement.classList.contains('dark') ? 1 : .8;
+        ink = a => `rgb(${lit} / ${Math.min(1, a * alpha)})`;
+    }
+    function build() {
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = W * ratio; canvas.height = H * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        // soft clearings behind the title block and the contact links
+        const top = canvas.getBoundingClientRect(), hero = canvas.parentElement;
+        holes = [[hero.querySelector('h1').parentElement, .92], [hero.querySelector('.ct-reach'), .85]].map(([box, fade]) => {
+            const parts = [...box.children].map(el => el.getBoundingClientRect()).filter(r => r.width);
+            const y1 = Math.min(...parts.map(r => r.top)) - top.top, y2 = Math.max(...parts.map(r => r.bottom)) - top.top;
+            const rx = Math.min(W * .62, 470), ry = (y2 - y1) / 2 * 1.45, g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+            g.addColorStop(0, `rgb(0 0 0 / ${fade})`); g.addColorStop(.62, `rgb(0 0 0 / ${fade})`); g.addColorStop(1, 'rgb(0 0 0 / 0)');
+            return { x: W / 2, y: (y1 + y2) / 2, rx, ry, g };
+        });
+        const counts = W < 700 ? [4, 6, 6, 4] : W < 1100 ? [4, 6, 5, 6, 4] : [4, 6, 5, 7, 5, 6, 4];
+        layers = counts.map((count, l) => Array.from({ length: count }, (_, n) => {
+            const wobble = Math.sin(l * 12.9 + n * 78.2);
+            return { x: W * (.03 + .94 * l / (counts.length - 1)) + wobble * W * .022, y: H * (.13 + .8 * (n + .5) / count) + Math.cos(l * 7 + n * 31) * H * .025, r: 3.2 + (wobble + 1) * 1.7, p: l * 2 + n * 1.7, glow: 0 };
+        }));
+        signals = Array.from({ length: W < 700 ? 5 : 11 }, (_, k) => ({ l: 0, a: k % counts[0], b: k % counts[1], t: -k * .45, v: .55 + (k % 4) * .12 }));
+    }
+    const at = (node, time) => [node.x + Math.sin(time * .5 + node.p) * 7, node.y + Math.cos(time * .42 + node.p) * 9];
+    const ease = v => 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3);
+
+    function draw(time, step) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 1;
+        for (let l = 0; l < layers.length - 1; l++) {
+            const grow = ease((time - .3 - l * LAYER) / .7);
+            if (!grow) continue;
+            ctx.strokeStyle = ink(.17);
+            ctx.beginPath();
+            for (const a of layers[l]) for (const b of layers[l + 1]) {
+                const [x, y] = at(a, time), [u, v] = at(b, time);
+                ctx.moveTo(x, y); ctx.lineTo(x + (u - x) * grow, y + (v - y) * grow);
+            }
+            ctx.stroke();
+        }
+        if (step) for (const s of signals) {
+            if (time < 1.6) break;
+            s.t += step * s.v;
+            if (s.t < 0) continue;
+            if (s.t >= 1) {
+                layers[s.l + 1][s.b].glow = 1;
+                s.t = 0; s.a = s.b; s.l++;
+                if (s.l >= layers.length - 1) { s.l = 0; s.a = Math.floor(Math.random() * layers[0].length); s.t = -Math.random(); }
+                s.b = Math.floor(Math.random() * layers[s.l + 1].length);
+                if (s.t < 0) continue;
+            }
+            const [x, y] = at(layers[s.l][s.a], time), [u, v] = at(layers[s.l + 1][s.b], time), tail = Math.max(0, s.t - .22);
+            const x1 = x + (u - x) * tail, y1 = y + (v - y) * tail, x2 = x + (u - x) * s.t, y2 = y + (v - y) * s.t;
+            const trail = ctx.createLinearGradient(x1, y1, x2, y2);
+            trail.addColorStop(0, ink(0)); trail.addColorStop(1, ink(.95));
+            ctx.strokeStyle = trail; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            ctx.fillStyle = ink(1);
+            ctx.beginPath(); ctx.arc(x2, y2, 2.4, 0, 7); ctx.fill();
+        }
+        layers.forEach((layer, l) => {
+            const show = ease((time - .15 - l * LAYER) / .5);
+            if (show) for (const node of layer) {
+                const [x, y] = at(node, time);
+                node.glow = Math.max(0, node.glow - step * 1.3);
+                ctx.fillStyle = ink((.1 + node.glow * .2) * show);
+                ctx.beginPath(); ctx.arc(x, y, node.r * (2.6 + node.glow * 1.6) * show, 0, 7); ctx.fill();
+                ctx.fillStyle = ink((.6 + node.glow * .4) * show);
+                ctx.beginPath(); ctx.arc(x, y, node.r * show, 0, 7); ctx.fill();
+            }
+        });
+        ctx.globalCompositeOperation = 'destination-out';
+        for (const h of holes) {
+            ctx.save(); ctx.translate(h.x, h.y); ctx.scale(h.rx, h.ry);
+            ctx.fillStyle = h.g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+    }
+    function loop(now) {
+        const step = Math.min((now - last) / 1000, .05);
+        last = now;
+        draw((now - begin) / 1000, step);
+        frame = requestAnimationFrame(loop);
+    }
+    colours(); build();
+    new MutationObserver(() => { colours(); if (still) draw(9, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-palette'] });
+    new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) { build(); if (still) draw(9, 0); } }).observe(canvas);
+    if (still) { draw(9, 0); return; }
+    // runs only while the opening scene is on screen
+    new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(frame);
+        if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(loop); }
+    }).observe(canvas);
+})();
+</script>
 {% endblock %}
