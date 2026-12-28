@@ -15,9 +15,6 @@ msgstr "À propos"
 msgid "Data Scientist & Researcher"
 msgstr "Science des données & recherche"
 
-msgid "Passionate about leveraging data science to solve critical challenges in <span class=\"text-teal-700 font-bold\">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking."
-msgstr "Je mets la science des données au service des défis majeurs des <span class=\"text-teal-700 font-bold\">systèmes de santé et d'éducation en Afrique</span>. Mon travail fait le lien entre les données brutes et des informations exploitables, en alliant rigueur académique, compétences techniques et réflexion concrète sur les données."
-
 msgid "Kigali, Rwanda"
 msgstr "Kigali, Rwanda"
 
@@ -27,8 +24,8 @@ msgstr "Anglais, arabe"
 msgid "Download My CV"
 msgstr "Télécharger mon CV"
 
-msgid "Professional headshot of a data scientist in a modern office setting"
-msgstr "Photo professionnelle dans un bureau moderne"
+msgid "Nariman Osman working on a laptop"
+msgstr "Nariman Osman au travail sur un ordinateur portable"
 
 msgid "Education"
 msgstr "Formation"
@@ -1337,3 +1334,30 @@ msgstr "Page À propos"
 
 msgid "Read the case study"
 msgstr "Lire l’étude de cas"
+
+msgid "Turning Data into Impact"
+msgstr "Des données à l'impact"
+
+msgid "Hello, I'm"
+msgstr "Bonjour, je suis"
+
+msgid "Osman"
+msgstr "Osman"
+
+msgid "I transform raw data into meaningful insights and develop <b>intelligent, data-driven solutions</b>. <span>My work spans data analytics, machine learning, deep learning, natural language processing (NLP), and computer vision, with a focus on solving complex problems, uncovering patterns, and turning innovative ideas into practical applications.</span>"
+msgstr "Je transforme les données brutes en informations utiles et je développe des <b>solutions intelligentes, fondées sur les données</b>. <span>Mon travail couvre l'analyse de données, l'apprentissage automatique, l'apprentissage profond, le traitement automatique du langage naturel (NLP) et la vision par ordinateur, avec un objectif : résoudre des problèmes complexes, révéler des tendances et transformer des idées innovantes en applications concrètes.</span>"
+
+msgid "Let's Connect"
+msgstr "Échangeons"
+
+msgid "Data Analysis<br>& Visualization"
+msgstr "Analyse et<br>visualisation"
+
+msgid "Machine<br>Learning"
+msgstr "Machine<br>learning"
+
+msgid "Building innovative solutions for a smarter, data-driven future."
+msgstr "Des solutions innovantes pour un avenir plus intelligent, guidé par les données."
+
+msgid "Data Scientist & Data Analyst"
+msgstr "Science et analyse de données"

@@ -15,9 +15,6 @@ msgstr "نبذة عني"
 msgid "Data Scientist & Researcher"
 msgstr "علم البيانات والبحث"
 
-msgid "Passionate about leveraging data science to solve critical challenges in <span class=\"text-teal-700 font-bold\">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking."
-msgstr "أوظّف علم البيانات بشغف لمواجهة التحديات الكبرى في <span class=\"text-teal-700 font-bold\">أنظمة الصحة والتعليم في أفريقيا</span>. يربط عملي بين البيانات الخام والرؤى القابلة للتطبيق، ويجمع بين الدقة الأكاديمية والقدرات التقنية والتفكير الواقعي في البيانات."
-
 msgid "Kigali, Rwanda"
 msgstr "كيغالي، رواندا"
 
@@ -27,8 +24,8 @@ msgstr "الإنجليزية، العربية"
 msgid "Download My CV"
 msgstr "تحميل سيرتي الذاتية"
 
-msgid "Professional headshot of a data scientist in a modern office setting"
-msgstr "صورة شخصية احترافية في مكتب حديث"
+msgid "Nariman Osman working on a laptop"
+msgstr "ناريمان عثمان أثناء العمل على حاسوب محمول"
 
 msgid "Education"
 msgstr "التعليم"
@@ -1337,3 +1334,30 @@ msgstr "صفحة نبذة عني"
 
 msgid "Read the case study"
 msgstr "اقرأ دراسة الحالة"
+
+msgid "Turning Data into Impact"
+msgstr "من البيانات إلى الأثر"
+
+msgid "Hello, I'm"
+msgstr "مرحبًا، أنا"
+
+msgid "Osman"
+msgstr "عثمان"
+
+msgid "I transform raw data into meaningful insights and develop <b>intelligent, data-driven solutions</b>. <span>My work spans data analytics, machine learning, deep learning, natural language processing (NLP), and computer vision, with a focus on solving complex problems, uncovering patterns, and turning innovative ideas into practical applications.</span>"
+msgstr "أحوّل البيانات الخام إلى رؤى مفيدة وأطوّر <b>حلولًا ذكية قائمة على البيانات</b>. <span>يشمل عملي تحليل البيانات وتعلّم الآلة والتعلّم العميق ومعالجة اللغة الطبيعية (NLP) والرؤية الحاسوبية، مع التركيز على حل المشكلات المعقدة واكتشاف الأنماط وتحويل الأفكار المبتكرة إلى تطبيقات عملية.</span>"
+
+msgid "Let's Connect"
+msgstr "لنتواصل"
+
+msgid "Data Analysis<br>& Visualization"
+msgstr "تحليل البيانات<br>وتصويرها"
+
+msgid "Machine<br>Learning"
+msgstr "تعلّم<br>الآلة"
+
+msgid "Building innovative solutions for a smarter, data-driven future."
+msgstr "حلول مبتكرة لمستقبل أذكى تقوده البيانات."
+
+msgid "Data Scientist & Data Analyst"
+msgstr "علم البيانات وتحليلها"

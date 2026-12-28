@@ -7,181 +7,229 @@
 
 {% block extra_css %}
 <style>
-    /* ---------- hero ---------- */
-    .ab-hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-        gap: clamp(2.5rem, 6vw, 5rem);
-        align-items: center;
-    }
-
-    .ab-hero .ui-lead span {
-        color: rgb(var(--t-acc));
-        font-weight: 700;
-    }
-
-    .ab-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .75rem 1.75rem;
-        margin-top: 1.75rem;
-        color: var(--p-muted);
-        font-weight: 600;
-        font-size: .95rem;
-    }
-
-    .ab-meta span {
-        display: inline-flex;
-        align-items: center;
-        gap: .45rem;
-    }
-
-    .ab-meta .material-symbols-outlined {
-        font-size: 20px;
-        color: var(--ui-green);
-    }
-
-    .ab-portrait {
+    /* ---------- hero: light or dark with the page, in the chosen colour ---------- */
+    .ab-hero {
+        --base: var(--p-page);
+        --fg: var(--p-text);
+        --fg2: var(--p-muted);
+        --hi: rgb(var(--t-acc));
+        --rule: rgb(var(--b-ink) / .22);
+        --glow: rgb(var(--t-bright) / .42);
+        --art: min(50vw, 860px, 92vh);
+        --gx: 66%;
+        --gx2: 0%;
         position: relative;
-        justify-self: center;
-        width: min(100%, 380px);
-        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        color: var(--fg);
+        background: var(--base);
     }
 
-    .ab-portrait::before {
-        content: "";
+    html.dark .ab-hero {
+        --base: color-mix(in srgb, rgb(var(--t-navy)) 60%, #000);
+        --fg: #fff;
+        --fg2: rgb(255 255 255 / .87);
+        --hi: rgb(var(--t-soft));
+        --rule: rgb(255 255 255 / .45);
+        --glow: rgb(var(--t-acc) / .95);
+    }
+
+    html.dark .ab-copy h1 em { color: rgb(var(--t-bright)); }
+
+    [dir="rtl"] .ab-hero { --gx: 34%; --gx2: 100%; }
+    [dir="rtl"] .ab-chart { transform: scaleX(-1); }
+
+    /* everything slides in from the bottom, as one piece */
+    .ab-slide { animation: ab-slide 1.25s var(--ui-ease) .1s both; }
+
+    @keyframes ab-slide {
+        from { opacity: 0; transform: translateY(min(70vh, 620px)); }
+        45% { opacity: 1; }
+    }
+
+    .ab-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: calc(var(--art) * .917 + 78px);
+        padding-block: calc(var(--site-header-height) + 1.75rem) 6rem;
+        background:
+            radial-gradient(46% 62% at var(--gx) 40%, var(--glow), transparent 72%),
+            radial-gradient(38% 46% at var(--gx2) 100%, var(--glow), transparent 75%);
+    }
+
+    .ab-shape {
         position: absolute;
         inset: 0;
-        border: 2px solid var(--ui-green);
-        border-radius: 28px;
-        transform: translate(20px, 20px);
-        transition: transform .6s var(--ui-ease);
-    }
-
-    [dir="rtl"] .ab-portrait::before {
-        transform: translate(-20px, 20px);
-    }
-
-    .ab-portrait:hover::before {
-        transform: translate(10px, 10px);
-    }
-
-    [dir="rtl"] .ab-portrait:hover::before {
-        transform: translate(-10px, 10px);
-    }
-
-    .ab-portrait img {
-        position: relative;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: 50% 30%;
-        border-radius: 28px;
-        background: #fff;
-        box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .7);
     }
 
-    .ab-stats {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2.5rem;
-        margin-top: 2.75rem;
-        padding-top: 2rem;
-        border-top: 1px solid rgb(var(--b-ink) / .1);
-    }
+    .ab-shape path { fill: var(--base); stroke: rgb(var(--t-bright) / .4); vector-effect: non-scaling-stroke; }
+    [dir="rtl"] :is(.ab-shape, .ab-wave, .ab-art) { transform: scaleX(-1); }
 
-    .ab-stats b {
-        display: block;
-        font-size: 2.2rem;
-        font-weight: 800;
-        line-height: 1;
-        direction: ltr;
-        unicode-bidi: isolate;
-    }
-
-    .ab-stats small {
-        display: block;
-        margin-top: .4rem;
-        font-size: .85rem;
-        color: var(--p-muted);
-        font-weight: 600;
-    }
-
-    /* ---------- education ---------- */
-    .ab-edu {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        overflow: hidden;
-    }
-
-    .ab-edu-img {
-        position: relative;
-        min-height: 360px;
-        background: var(--ui-navy) center / cover no-repeat;
-    }
-
-    .ab-edu-img span {
+    .ab-wave {
         position: absolute;
-        inset-inline-start: 1.25rem;
-        bottom: 1.25rem;
-        padding: .4rem .8rem;
-        border-radius: 999px;
-        font-size: .8rem;
-        font-weight: 700;
-        background: rgba(255, 255, 255, .92);
-        color: #0f172a;
+        z-index: 2;
+        inset: auto 0 -1px;
+        width: 100%;
+        height: 92px;
+        fill: var(--base);
+        pointer-events: none;
     }
 
-    .ab-edu-body {
-        padding: clamp(2rem, 5vw, 3.5rem);
+    .ab-wave path + path { fill: none; stroke: rgb(var(--t-bright) / .45); vector-effect: non-scaling-stroke; }
+
+    /* photo, ring, disc and chart */
+    .ab-art {
+        position: absolute;
+        z-index: 1;
+        inset-inline-end: clamp(2.5rem, 5vw, 6.5rem);
+        bottom: 8px;
+        width: var(--art);
+        aspect-ratio: 960 / 880;
+        pointer-events: none;
+    }
+
+    .ab-art > * { position: absolute; }
+
+    /* the ring closes the right side of the photo; head and laptop come out of it */
+    .ab-photo {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        --cut: linear-gradient(#000 0 0) 0 0 / 100% 40% no-repeat,
+            linear-gradient(#000 0 0) 0 0 / 58% 100% no-repeat,
+            radial-gradient(circle calc(var(--art) * .405) at 58% 49.8%, #000 calc(100% - 1px), transparent) 0 0 / 100% 100% no-repeat;
+        -webkit-mask: var(--cut);
+        mask: var(--cut);
+    }
+
+    .ab-ring {
+        left: 16%;
+        top: 4%;
+        width: 84%;
+        overflow: visible;
+        fill: none;
+        stroke: rgb(var(--t-bright));
+        stroke-width: 1.7;
+    }
+
+    .ab-ring circle { stroke-dasharray: 100; animation: ab-draw 1.8s ease-out .7s both; }
+    @keyframes ab-draw { from { stroke-dashoffset: 100; } }
+
+    .ab-disc {
+        left: 43%;
+        top: 15%;
+        width: 55%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(200deg, rgb(var(--t-soft)), rgb(var(--t-acc)) 62%);
+    }
+
+    .ab-chart { left: 14%; top: 8%; width: 22%; color: var(--hi); opacity: .5; }
+
+    .ab-copy { position: relative; z-index: 3; }
+    .ab-copy > div { width: min(43%, 31rem); }
+
+    /* same edges as the navbar, so the text starts under the logo */
+    .ab-hero .ui-container { max-width: 1500px; padding-inline: 1.25rem; }
+    @media (min-width: 768px) { .ab-hero .ui-container { padding-inline: 3rem; } }
+    @media (min-width: 1024px) { .ab-hero .ui-container { padding-inline: 4rem; } }
+
+    .ab-eyebrow {
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .ab-edu-body h3 {
-        font-size: clamp(1.5rem, 2.6vw, 2rem);
-        font-weight: 800;
-        letter-spacing: -.01em;
-        margin-top: .9rem;
-    }
-
-    .ab-edu-uni {
-        margin-top: .35rem;
-        font-weight: 700;
-        color: var(--ui-green);
-    }
-
-    html.dark .ab-edu-uni {
-        color: var(--ui-green-soft);
-    }
-
-    .ab-edu-body p.text {
-        margin-top: 1rem;
-        color: var(--ui-muted);
-        line-height: 1.7;
-    }
-
-    .ab-edu-meta {
-        display: grid;
-        gap: .7rem;
-        margin-top: 1.75rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--ui-border);
-        color: var(--ui-muted);
-        font-weight: 600;
+        align-items: center;
+        gap: .85rem;
         font-size: .95rem;
     }
 
-    .ab-edu-meta span {
-        display: flex;
-        align-items: center;
-        gap: .55rem;
+    .ab-eyebrow::before { content: ""; width: 36px; height: 2px; border-radius: 3px; background: rgb(var(--t-bright)); }
+
+    .ab-copy h1 {
+        margin-top: 1.5rem;
+        font-size: clamp(2.2rem, 3.3vw, 3.3rem);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: -.025em;
     }
 
-    .ab-edu-meta .material-symbols-outlined {
-        font-size: 20px;
-        color: var(--ui-green);
+    [dir="rtl"] .ab-copy h1 { letter-spacing: 0; line-height: 1.35; }
+    .ab-copy h1 span { display: block; white-space: nowrap; }
+    .ab-copy h1 em { font-style: normal; color: rgb(var(--t-acc)); }
+    .ab-role { margin-top: .9rem; font-size: clamp(1.08rem, 1.4vw, 1.3rem); line-height: 1.35; color: var(--fg2); }
+    .ab-text { margin-top: 1.6rem; font-size: 1rem; line-height: 1.8; color: var(--fg2); }
+    .ab-text span { display: block; margin-top: .9rem; }
+    .ab-text b { color: var(--hi); font-weight: 700; }
+
+    .ab-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 2.1rem; }
+
+    .ab-actions a {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        min-height: 48px;
+        padding: 0 1.4rem;
+        font-size: .95rem;
+        border: 1.5px solid rgb(var(--t-bright));
+        border-radius: 99px;
+        font-weight: 700;
+        color: var(--fg);
+        transition: transform .3s var(--ui-ease), background .25s;
+    }
+
+    .ab-actions a:hover { transform: translateY(-2px); background: rgb(var(--t-bright) / .14); }
+    .ab-actions a:first-child { background: rgb(var(--t-bright)); color: rgb(var(--t-bright-on)); }
+    .ab-actions a:first-child:hover { background: rgb(var(--t-bright-2)); }
+    .ab-actions a:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+    .ab-actions a:last-child .material-symbols-outlined { color: var(--hi); }
+
+    .ab-does { display: flex; margin-top: 2.4rem; font-size: .86rem; line-height: 1.45; }
+    .ab-does li { padding-inline: 1.6rem; border-inline-start: 1px solid var(--rule); }
+    .ab-does li:first-child { padding-inline-start: 0; border: 0; }
+    .ab-does .material-symbols-outlined { display: block; margin-bottom: .45rem; font-size: 26px; color: var(--hi); }
+
+    .ab-strip { position: relative; z-index: 2; padding-block: .25rem 2.4rem; }
+    .ab-strip > div { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+
+    .ab-stats { display: flex; font-size: .92rem; padding-inline-start: 1.9rem; border-inline-start: 4px solid rgb(var(--t-bright)); }
+    .ab-stats li { padding-inline: 0 2.2rem; }
+    .ab-stats li + li { padding-inline-start: 2.2rem; border-inline-start: 1px solid var(--rule); }
+    .ab-stats b { display: block; font-size: 1.6rem; line-height: 1.2; direction: ltr; unicode-bidi: isolate; text-align: start; }
+    [dir="rtl"] .ab-stats b { text-align: end; }
+    .ab-stats .material-symbols-outlined { display: none; color: rgb(var(--t-bright)); font-size: 28px; }
+
+    .ab-motto { width: min(46%, 32rem); margin-inline-end: 5vw; font-style: italic; font-size: .98rem; }
+    [dir="rtl"] .ab-motto { font-style: normal; }
+    .ab-motto::after { content: ""; display: block; width: 138px; height: 2px; margin-top: .7rem; background: rgb(var(--t-bright)); }
+
+    @media (max-width: 1279px) { .ab-shape { display: none; } }
+
+    @media (max-width: 1023px) {
+        .ab-hero { --art: min(94vw, 600px); }
+        .ab-stage { display: block; min-height: 0; padding-block: calc(var(--site-header-height) + 1.5rem) 0;
+            background: radial-gradient(90% 40% at var(--gx) 78%, var(--glow), transparent 75%); }
+        .ab-copy > div { width: auto; max-width: 36rem; }
+        .ab-art { position: relative; bottom: 8px; inset-inline-end: 0; margin-inline: auto 1.25rem; margin-top: 1rem; }
+        .ab-wave { height: 46px; }
+        .ab-chart { left: 4%; top: 15%; }
+        .ab-strip { padding-block: .75rem 2.5rem; }
+        .ab-motto { display: none; }
+        .ab-stats { width: 100%; padding: 0; border: 0; text-align: center; }
+        .ab-stats li, .ab-stats li + li { flex: 1; padding-inline: .25rem; }
+        .ab-stats b, [dir="rtl"] .ab-stats b { font-size: 1.5rem; text-align: center; }
+        .ab-stats .material-symbols-outlined { display: block; margin-bottom: .3rem; }
+    }
+
+    @media (max-width: 640px) {
+        .ab-copy h1 { font-size: clamp(2rem, 9.4vw, 2.7rem); }
+        .ab-does { display: none; }
+        .ab-actions { flex-direction: column; align-items: flex-start; }
+        .ab-art { margin-top: -.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ab-slide, .ab-ring circle { animation: none; }
+        .ab-actions a { transition: none; }
     }
 
     /* ---------- skills ---------- */
@@ -476,17 +524,12 @@
 
     /* ---------- responsive ---------- */
     @media (max-width: 1023px) {
-        .ab-hero-grid { grid-template-columns: 1fr; }
-        .ab-portrait { order: -1; width: min(78%, 320px); }
         .ab-skills, .ab-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ab-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .ab-edu { grid-template-columns: 1fr; }
-        .ab-edu-img { min-height: 240px; }
     }
 
     @media (max-width: 640px) {
         .ab-skills, .ab-tools, .ab-certs { grid-template-columns: 1fr; }
-        .ab-stats { gap: 1.75rem; }
         .ab-timeline { padding-inline-start: 2rem; }
         .ab-step { padding: 1.4rem; }
         .ab-step::before { inset-inline-start: calc(-2rem + 4px); }
@@ -498,51 +541,43 @@
 <div class="ui-page">
 
     <!-- Hero -->
-    <section class="ui-hero ab-hero">
-        <div class="ui-container ab-hero-grid">
-            <div>
-                <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "About Me" %}</div>
-                <h1 class="ui-rise" style="--i:1">{% translate "Data Scientist & Researcher" %}</h1>
-                <p class="ui-lead ui-rise" style="--i:2">
-                    {% blocktranslate trimmed %}Passionate about leveraging data science to solve critical challenges in <span class="text-teal-700 font-bold">African healthcare and education systems</span>. My work bridges the gap between raw data and actionable insights, showcasing academic rigor, technical abilities, and real-world data thinking.{% endblocktranslate %}
-                </p>
-                <div class="ab-meta ui-rise" style="--i:3">
-                    <span><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Kigali, Rwanda" %}</span>
-                    <span><span class="material-symbols-outlined" aria-hidden="true">language</span>{% translate "English, Arabic" %}</span>
-                </div>
-                <div class="ui-hero-actions ui-rise" style="--i:4">
-                    <a href="{% static 'Nariman_CV.pdf' %}" download class="ui-btn ui-btn-primary">
-                        <span class="material-symbols-outlined" aria-hidden="true">download</span>{% translate "Download My CV" %}</a>
-                    <a href="{% url 'contact' %}" class="ui-btn ui-btn-ghost">{% translate "Contact Me" %}</a>
-                </div>
-                <div class="ab-stats ui-rise" style="--i:5">
-                    <div><b data-count="{{ certificates|length }}">{{ certificates|length }}</b><small>{% translate "Certificates" %}</small></div>
-                    <div><b data-count="5" data-suffix="+">5+</b><small>{% translate "Projects" %}</small></div>
-                    <div><b data-count="2">2</b><small>{% translate "Languages spoken" %}</small></div>
-                </div>
-            </div>
-            <div class="ab-portrait" data-reveal="zoom">
-                <img src="{% static 'images/update2.png' %}" alt="{% translate 'Professional headshot of a data scientist in a modern office setting' %}">
-            </div>
-        </div>
-    </section>
-
-    <!-- Education -->
-    <section class="ui-section">
-        <div class="ui-container">
-            <div class="ui-card ab-edu" data-reveal>
-                <div class="ab-edu-img" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.Dk6sEgpvFmVr3YKpyGSDCgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3');">
-                    <span>{% translate "ULK Campus" %}</span>
-                </div>
-                <div class="ab-edu-body">
-                    <div class="ui-eyebrow">{% translate "Education" %}</div>
-                    <h3>{% translate "School of Science and Technology" %}</h3>
-                    <div class="ab-edu-uni">{% translate "Kigali Independent University (ULK)" %}</div>
-                    <p class="text">{% translate "I am a Data Scientist and Web Developer, building practical digital solutions from data insights." %}</p>
-                    <div class="ab-edu-meta">
-                        <span><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{% translate "Gisozi Campus, Kigali, Rwanda" %}</span>
-                        <span><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>{% translate "2023 - 2027 (Bachelor's Degree)" %}</span>
+    <section class="ab-hero">
+        <div class="ab-slide">
+            <div class="ab-stage">
+                <svg class="ab-shape" viewBox="0 0 1672 800" preserveAspectRatio="none" aria-hidden="true"><path d="M1500-10C1480 70 1450 120 1420 170L1700 420V-10Z"/></svg>
+                <div class="ui-container ab-copy">
+                    <div>
+                        <p class="ab-eyebrow">{% translate "Turning Data into Impact" %}</p>
+                        <h1><span>{% translate "Hello, I'm" %}</span> <span><em>{% translate "Nariman" %}</em> {% translate "Osman" %}</span></h1>
+                        <p class="ab-role">{% translate "Data Scientist & Data Analyst" %}</p>
+                        <p class="ab-text">{% blocktranslate trimmed %}I transform raw data into meaningful insights and develop <b>intelligent, data-driven solutions</b>. <span>My work spans data analytics, machine learning, deep learning, natural language processing (NLP), and computer vision, with a focus on solving complex problems, uncovering patterns, and turning innovative ideas into practical applications.</span>{% endblocktranslate %}</p>
+                        <div class="ab-actions">
+                            <a href="{% static 'Nariman_CV.pdf' %}" download><span class="material-symbols-outlined" aria-hidden="true">download</span>{% translate "Download My CV" %}</a>
+                            <a href="{% url 'contact' %}"><span class="material-symbols-outlined" aria-hidden="true">mail</span>{% translate "Let's Connect" %}</a>
+                        </div>
+                        <ul class="ab-does">
+                            <li><span class="material-symbols-outlined" aria-hidden="true">monitoring</span>{% blocktranslate trimmed %}Data Analysis<br>& Visualization{% endblocktranslate %}</li>
+                            <li><span class="material-symbols-outlined" aria-hidden="true">neurology</span>{% blocktranslate trimmed %}Machine<br>Learning{% endblocktranslate %}</li>
+                            <li><span class="material-symbols-outlined" aria-hidden="true">code</span>{% translate "Web Development" %}</li>
+                        </ul>
                     </div>
+                </div>
+                <div class="ab-art">
+                    <svg class="ab-chart" viewBox="0 0 150 122" fill="currentColor" aria-hidden="true"><path d="M2 0v120h148" fill="none" stroke="currentColor" opacity=".5"/><path d="M18 90h15v22H18zM45 76h15v36H45zM72 62h15v50H72zM99 50h15v62H99zM126 32h15v80h-15z" opacity=".75"/><path d="M25 74l28-22 26 8 28-26 27-24" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="74" r="4"/><circle cx="53" cy="52" r="4"/><circle cx="79" cy="60" r="4"/><circle cx="107" cy="34" r="4"/><circle cx="134" cy="10" r="4"/></svg>
+                    <svg class="ab-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="100" transform="rotate(150 50 50)"/></svg>
+                    <span class="ab-disc"></span>
+                    <img class="ab-photo" src="{% static 'images/about-cutout.webp' %}" width="960" height="880" alt="{% translate 'Nariman Osman working on a laptop' %}">
+                </div>
+                <svg class="ab-wave" viewBox="0 0 1672 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64C220 22 420 36 640 24C820 12 930 62 1130 54C1330 46 1500 16 1672 10V92H0Z"/><path d="M0 64C220 22 420 36 640 24C820 12 930 62 1130 54C1330 46 1500 16 1672 10"/></svg>
+            </div>
+            <div class="ab-strip">
+                <div class="ui-container">
+                    <ul class="ab-stats">
+                        <li><span class="material-symbols-outlined" aria-hidden="true">trophy</span><b data-count="{{ certificates|length }}" data-suffix="+">{{ certificates|length }}+</b>{% translate "Certificates" %}</li>
+                        <li><span class="material-symbols-outlined" aria-hidden="true">folder</span><b data-count="5" data-suffix="+">5+</b>{% translate "Projects" %}</li>
+                        <li><span class="material-symbols-outlined" aria-hidden="true">forum</span><b data-count="2" data-suffix="+">2+</b>{% if LANGUAGE_CODE == "en" %}Languages{% else %}{% translate "Languages spoken" %}{% endif %}</li>
+                    </ul>
+                    <p class="ab-motto">{% translate "Building innovative solutions for a smarter, data-driven future." %}</p>
                 </div>
             </div>
         </div>
