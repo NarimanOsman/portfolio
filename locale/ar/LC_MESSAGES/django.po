@@ -1445,3 +1445,18 @@ msgstr "تطبيقات متجاوبة، من الواجهة إلى الخادم"
 
 msgid "Storing, managing, and scaling data reliably"
 msgstr "تخزين البيانات وإدارتها وتوسيعها بموثوقية"
+
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
+
+msgid "Dashboards"
+msgstr "لوحات المعلومات"
+
+msgid "A team with laptops around a table, following a project presentation on a screen"
+msgstr "فريق حول طاولة مع حواسيب محمولة يتابع عرض مشروع على شاشة"
+
+msgid "Pause automatic scrolling"
+msgstr "إيقاف التمرير التلقائي مؤقتًا"
+
+msgid "Start automatic scrolling"
+msgstr "تشغيل التمرير التلقائي"

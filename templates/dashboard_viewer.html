@@ -1,0 +1,127 @@
+{% load i18n static %}
+{# Demo viewer for the dashboards on the Projects page. The home page has the same viewer inside index.html. #}
+<style>
+    /* dashboard viewer */
+    .fp-view { width: min(1240px, 94vw); max-width: none; max-height: 94vh; margin: auto; padding: clamp(.9rem, 2vw, 1.5rem); border: 0; border-radius: 22px;
+        color: var(--p-text); background: var(--p-card); }
+    html:has(.fp-view[open]) { overflow: hidden; }
+    .fp-view[open] { animation: fp-in .4s cubic-bezier(.22, 1, .36, 1); }
+    .fp-view::backdrop { background: rgba(5, 8, 12, .78); }
+    @keyframes fp-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+    .fp-view-top, .fp-view-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .fp-view-top h3 { font-size: 1.2rem; font-weight: 800; }
+    .fp-round { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--p-text); background: rgb(var(--b-ink) / .08); }
+    .fp-round:hover { background: rgb(var(--b-ink) / .16); }
+    [dir="rtl"] .fp-view-nav .fp-round .material-symbols-outlined { transform: scaleX(-1); }
+    .fp-stage { width: min(100%, calc((94vh - 175px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 1rem auto; overflow: hidden; border-radius: 12px; background: #14171c; }
+    .fp-stage img, .fp-stage video { width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .fp-stage [hidden], .fp-view-nav[hidden] { display: none; }
+    .fp-stage img.is-new { animation: fp-page .35s ease-out; }
+    @keyframes fp-page { from { opacity: 0; } }
+    .fp-tabs { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+    .fp-tabs::-webkit-scrollbar { display: none; }
+    .fp-tabs button { flex: none; min-height: 40px; padding: .4rem .95rem; border-radius: 999px; font-size: .88rem; font-weight: 600; color: var(--p-muted); }
+    .fp-tabs button[aria-current="true"] { color: rgb(var(--t-on)); background: rgb(var(--t-acc)); }
+    .fp-round:focus-visible, .fp-tabs button:focus-visible { outline: 3px solid rgb(var(--t-acc)); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .fp-view[open], .fp-stage img.is-new { animation: none; } }
+</style>
+
+    <dialog class="fp-view" id="fp-view" aria-labelledby="fp-view-title">
+        <div class="fp-view-top">
+            <h3 id="fp-view-title"></h3>
+            <button type="button" class="fp-round" data-view-close aria-label="{% translate 'Close' %}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </div>
+        <div class="fp-stage">
+            <img alt="" hidden>
+            <video controls muted playsinline preload="none"></video>
+        </div>
+        <div class="fp-view-nav">
+            <button type="button" class="fp-round" data-view-step="-1" aria-label="{% translate 'Previous page' %}"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <div class="fp-tabs"></div>
+            <button type="button" class="fp-round" data-view-step="1" aria-label="{% translate 'Next page' %}"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        </div>
+    </dialog>
+
+    <template id="fp-pages-uber" data-video-label="{% translate 'Video' %}">
+        <a href="{% static 'images/work/uber-1.webp' %}">{% translate "Home" %}</a>
+        <a href="{% static 'images/work/uber-2.webp' %}">{% translate "Revenue and performance" %}</a>
+        <a href="{% static 'images/work/uber-3.webp' %}">{% translate "Cancellations and services" %}</a>
+        <a href="{% static 'images/work/uber-4.webp' %}">{% translate "Customers and drivers" %}</a>
+        <a href="{% static 'images/work/uber-5.webp' %}">{% translate "Demand and operations" %}</a>
+        <a href="{% static 'images/work/uber-6.webp' %}">{% translate "Map" %}</a>
+    </template>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        (function initDashboards() {
+            const view = document.getElementById('fp-view');
+            if (!view) return;
+            const img = view.querySelector('.fp-stage img');
+            const video = view.querySelector('.fp-stage video');
+            const nav = view.querySelector('.fp-view-nav');
+            const tabs = view.querySelector('.fp-tabs');
+            const title = document.getElementById('fp-view-title');
+            let pages = [], at = 0;
+
+            // the first page is the demo video, the others are pictures of the dashboard
+            function show(i) {
+                at = (i + pages.length) % pages.length;
+                const page = pages[at];
+                video.hidden = !page.video;
+                img.hidden = !!page.video;
+                if (page.video) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                    img.src = page.src;
+                    img.alt = title.textContent + ': ' + page.name;
+                    img.classList.remove('is-new');
+                    void img.offsetWidth;
+                    img.classList.add('is-new');
+                }
+                const tab = tabs.children[at];
+                if (!tab) return;
+                Array.from(tabs.children).forEach((b, j) => b.setAttribute('aria-current', j === at));
+                tabs.scrollTo({ left: tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('[data-dash]').forEach(card => {
+                const list = document.getElementById('fp-pages-' + card.dataset.dash);
+                card.querySelector('[data-open-dash]').addEventListener('click', () => {
+                    title.textContent = card.querySelector('h3').textContent;
+                    video.poster = card.querySelector('.pj-media img').src;
+                    video.src = card.dataset.video;
+                    video.setAttribute('aria-label', title.textContent);
+                    pages = [{ video: true, name: list ? list.dataset.videoLabel : '' }];
+                    if (list) list.content.querySelectorAll('a').forEach(a => pages.push({ src: a.getAttribute('href'), name: a.textContent }));
+                    nav.hidden = !list;
+                    tabs.replaceChildren(...(list ? pages : []).map((p, i) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.textContent = p.name;
+                        b.addEventListener('click', () => show(i));
+                        return b;
+                    }));
+                    view.showModal();
+                    show(0);
+                });
+            });
+
+            view.querySelectorAll('[data-view-step]').forEach(b => b.addEventListener('click', () => show(at + Number(b.dataset.viewStep))));
+            function stopVideo() {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
+            function closeView() { stopVideo(); view.close(); }
+            view.querySelector('[data-view-close]').addEventListener('click', closeView);
+            view.addEventListener('click', e => { if (e.target === view) closeView(); });
+            view.addEventListener('close', () => { if (!view.open) stopVideo(); });   // closed with the Escape key
+            view.addEventListener('keydown', e => {
+                if (nav.hidden || e.target === video || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+                const forward = (e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl');
+                show(at + (forward ? 1 : -1));
+            });
+        })();
+    });
+</script>

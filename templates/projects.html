@@ -7,52 +7,40 @@
 
 {% block extra_css %}
 <style>
-    .pj-hero-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 2rem;
-    }
+    .pj-top { --top: calc(var(--site-header-height) + 2.5rem); isolation: isolate; overflow-x: clip; padding-block: var(--top) clamp(4.5rem, 9vw, 7.5rem); }
+    /* --bow: how far the cards swing out on their curved path */
+    .pj-split { --bow: clamp(150px, 17vw, 235px); display: grid; max-width: 1440px; grid-template-columns: minmax(0, 1fr) minmax(0, calc(340px + var(--bow))); justify-content: space-between; gap: clamp(3rem, 6vw, 6.5rem); }
 
-    .pj-count {
-        display: flex;
-        align-items: baseline;
-        gap: .6rem;
-        padding: 1rem 1.4rem;
-        border-radius: 18px;
-        background: rgb(var(--b-ink) / .05);
-        border: 1px solid rgb(var(--b-ink) / .1);
-    }
+    /* stays in place while the cards scroll; the photo takes the height that is left */
+    .pj-side { position: sticky; top: var(--top); align-self: start; display: flex; flex-direction: column; align-items: flex-start;
+        height: calc(100vh - var(--top) - 2.5rem); max-height: 780px; }
+    .pj-side h1 { margin-top: 1rem; font-size: clamp(2.5rem, 4.4vw, 3.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+    [dir="rtl"] .pj-side h1 { letter-spacing: 0; line-height: 1.3; }
+    .pj-side .ui-lead { flex: none; margin-top: 1rem; font-size: 1.05rem; line-height: 1.7; }
+    /* no frame: the edges of the photo fade into the page */
+    .pj-photo { flex: 0 1 auto; min-height: 0; width: calc(100% + 3rem); margin: 1.25rem -1.5rem 0; aspect-ratio: 1030 / 714; animation: pj-open 1.2s var(--ui-ease) .3s both;
+        --fade: transparent, #000 13%, #000 87%, transparent;
+        -webkit-mask: linear-gradient(90deg, var(--fade)), linear-gradient(var(--fade)); -webkit-mask-composite: source-in;
+        mask: linear-gradient(90deg, var(--fade)) intersect, linear-gradient(var(--fade)); }
+    .pj-photo img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes pj-open { from { opacity: 0; transform: translateY(40px); } }
+    @media (prefers-reduced-motion: reduce) { .pj-photo { animation: none; } }
 
-    .pj-count b {
-        font-size: 2.4rem;
-        font-weight: 800;
-        line-height: 1;
-        direction: ltr;
-        unicode-bidi: isolate;
-    }
-
-    .pj-count small {
-        font-weight: 600;
-        color: var(--p-muted);
-    }
-
-    /* toolbar */
-    .pj-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem 1.5rem;
-        margin-bottom: 2.75rem;
-    }
+    /* search and filters: stay in place while the cards pass under them */
+    .pj-toolbar { position: sticky; top: var(--top); z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; margin-bottom: 1.75rem; }
+    .pj-toolbar::before { content: ""; position: absolute; z-index: -1; inset: -2.6rem -1.5rem -.9rem; background: var(--ui-bg); }
+    .pj-toolbar .ui-search { max-width: none; }
+    .pj-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .pj-bar .ui-pill-group { flex: 1 1 0; min-width: 0; }
+    .pj-auto { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ui-text); background: var(--ui-surface); border: 1px solid var(--ui-border); cursor: pointer; transition: border-color .25s; }
+    .pj-auto:hover { border-color: var(--ui-green); }
+    .pj-auto:focus-visible { outline: 3px solid rgb(var(--t-acc)); outline-offset: 3px; }
+    .pj-auto .material-symbols-outlined { font-size: 21px; }
 
     /* grid & cards */
     .pj-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.75rem;
+        gap: 2.5rem;
     }
 
     .pj-card {
@@ -67,7 +55,7 @@
 
     .pj-media {
         position: relative;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 9;
         overflow: hidden;
         background: var(--ui-navy);
     }
@@ -90,6 +78,15 @@
         background: linear-gradient(180deg, transparent 45%, rgb(var(--t-navy) / .55));
     }
 
+    .pj-media.is-phones { display: flex; justify-content: center; gap: 7%; padding: 6% 8% 0; }
+    .pj-media.is-phones img { width: 32%; height: auto; align-self: flex-start; border-radius: 16px 16px 0 0; border: 4px solid #0b0f14; border-bottom: 0; }
+    .pj-media.is-phones img + img { margin-top: 9%; }
+    .pj-media.is-phones::after { content: none; }
+    @media (hover: hover) {
+        .pj-card:hover .is-phones img { transform: translateY(-10px); }
+        .pj-card:hover .is-phones img + img { transform: translateY(-22px); }
+    }
+
     .pj-cat {
         position: absolute;
         z-index: 1;
@@ -101,16 +98,6 @@
         font-weight: 700;
         color: #0f172a;
         background: rgba(255, 255, 255, .92);
-    }
-
-    .pj-num {
-        position: absolute;
-        z-index: 1;
-        bottom: .9rem;
-        inset-inline-end: 1.1rem;
-        font-size: .85rem;
-        font-weight: 800;
-        color: rgba(255, 255, 255, .85);
     }
 
     .pj-body {
@@ -356,14 +343,36 @@
         margin-top: 1.9rem;
     }
 
+    @media (min-width: 1024px) {
+        .pj-main { margin-inline-end: calc(-1 * clamp(0px, (100vw - 1440px) / 2, 180px)); }   /* wide screens: swing into the empty side */
+        .pj-toolbar :is(.ui-search, .pj-bar) { max-width: 480px; }
+        .pj-grid { gap: 2rem; }
+        .pj-card { width: 340px; }
+        .pj-card .pj-body { padding: 1.25rem; }
+        .pj-card h3 { font-size: 1.08rem; }
+        .pj-card .pj-body p { margin-top: .5rem; font-size: .87rem; line-height: 1.6; }
+        .pj-card .ui-chips { margin-top: .9rem; }
+        .pj-card .ui-chips + .pj-foot { margin-top: 1rem; padding-top: 1rem; }
+        .pj-card .ui-btn { padding: .65rem 1.1rem; font-size: .9rem; }
+        .pj-card[data-reveal] { opacity: 1; transform: none; }   /* no extra movement: the cards keep an even distance */
+    }
+    @media (min-width: 1024px) and (max-height: 800px) { .pj-card .pj-media { aspect-ratio: 5 / 2; } }
+
+
     @media (max-width: 1023px) {
-        .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pj-split { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+        .pj-toolbar { top: var(--tuck, 0px); }   /* only the filter row stays under the navbar (set by the script) */
+        .pj-side { position: static; height: auto; max-height: none; }
+        .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
         .pj-faq { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-        .pj-grid { grid-template-columns: 1fr; }
-        .pj-toolbar .ui-search { max-width: none; }
+        .pj-top { padding-top: calc(var(--site-header-height) + var(--nav-gap) + 2.25rem); }
+        .pj-toolbar { margin-bottom: 1.25rem; }
+        /* the cards stack like a deck: each one stops under the navbar and the next slides over it (--stop is set by the script) */
+        .pj-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 1.5rem; }
+        .pj-card { position: sticky; top: var(--stop, 90px); box-shadow: 0 -12px 16px -16px rgb(var(--t-navy) / .3); }
         .pj-toolbar .ui-pill-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .25rem; width: 100%; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
         [dir="rtl"] .pj-toolbar .ui-pill-group { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
         .pj-toolbar .ui-pill { flex-shrink: 0; }
@@ -374,44 +383,101 @@
 {% block content %}
 <div class="ui-page">
 
-    <!-- Hero -->
-    <section class="ui-hero">
-        <div class="ui-container pj-hero-row">
-            <div>
+    <!-- Projects: the text and photo stay in place on computers while the cards scroll beside them -->
+    <section class="pj-top">
+        <div class="ui-container pj-split">
+            <div class="pj-side">
                 <div class="ui-eyebrow ui-rise" style="--i:0">{% translate "Portfolio" %}</div>
                 <h1 class="ui-rise" style="--i:1">{% translate "Featured Projects" %}</h1>
-                <p class="ui-lead ui-rise" style="--i:2">{% translate "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts." %}</p>
+                <div class="pj-photo"><img src="{% static 'images/projects-team.webp' %}" width="1030" height="714" alt="{% translate 'A team with laptops around a table, following a project presentation on a screen' %}"></div>
+                <p class="ui-lead ui-rise" style="--i:5">{% translate "Showcasing my academic journey and technical abilities through real-world data thinking, with a focus on healthcare and education in African contexts." %}</p>
             </div>
-            <div class="pj-count ui-rise" style="--i:3">
-                <b data-count="5">5</b><small>{% translate "Projects" %}</small>
-            </div>
-        </div>
-    </section>
 
-    <!-- Projects -->
-    <section class="ui-section">
-        <div class="ui-container">
-            <div class="pj-toolbar" data-reveal>
-                <label class="ui-search" for="project-search">
-                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
-                    <input id="project-search" type="search" placeholder="{% translate 'Search projects by name, description, or stack' %}" autocomplete="off">
-                </label>
-                <div class="ui-pill-group" role="group">
-                    <button type="button" class="ui-pill is-active" data-project-filter="all" aria-pressed="true">{% translate "All" %}</button>
-                    <button type="button" class="ui-pill" data-project-filter="web" aria-pressed="false">{% translate "Web" %}</button>
-                    <button type="button" class="ui-pill" data-project-filter="utility" aria-pressed="false">{% translate "Utility" %}</button>
-                    <button type="button" class="ui-pill" data-project-filter="agritech" aria-pressed="false">{% translate "AgriTech" %}</button>
-                    <button type="button" class="ui-pill" data-project-filter="healthcare" aria-pressed="false">{% translate "Healthcare" %}</button>
-                    <button type="button" class="ui-pill" data-project-filter="education" aria-pressed="false">{% translate "Education" %}</button>
+            <div class="pj-main">
+                <div class="pj-toolbar">
+                    <label class="ui-search" for="project-search">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        <input id="project-search" type="search" placeholder="{% translate 'Search projects by name, description, or stack' %}" autocomplete="off">
+                    </label>
+                    <div class="pj-bar">
+                        <div class="ui-pill-group" role="group">
+                            <button type="button" class="ui-pill is-active" data-project-filter="all" aria-pressed="true">{% translate "All" %}</button>
+                            <button type="button" class="ui-pill" data-project-filter="ai" aria-pressed="false">{% translate "AI" %}</button>
+                            <button type="button" class="ui-pill" data-project-filter="dashboards" aria-pressed="false">{% translate "Dashboards" %}</button>
+                            <button type="button" class="ui-pill" data-project-filter="web" aria-pressed="false">{% translate "Web" %}</button>
+                        </div>
+                        <button type="button" class="pj-auto" id="pj-auto" data-pause="{% translate 'Pause automatic scrolling' %}" data-play="{% translate 'Start automatic scrolling' %}" aria-label="{% translate 'Pause automatic scrolling' %}"><span class="material-symbols-outlined" aria-hidden="true">pause</span></button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="pj-grid" id="pj-grid">
-                <article class="ui-card is-hover pj-card" data-project="youtube" data-category="web" data-reveal style="--d:0">
+                <!-- newest projects first -->
+                <div class="pj-grid" id="pj-grid">
+                <article class="ui-card is-hover pj-card" data-category="ai" data-reveal>
+                    <div class="pj-media is-phones">
+                        <img src="{% static 'images/work/janiscan-home.webp' %}" width="417" height="900" alt="{% translate 'JaniScan home screen on a phone' %}" loading="lazy"><img src="{% static 'images/work/janiscan-scan.webp' %}" width="417" height="900" alt="{% translate 'JaniScan leaf scan screen on a phone' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "AI app" %}</span>
+                    </div>
+                    <div class="pj-body">
+                        <h3>JaniScan</h3>
+                        <p>{% translate "Checks a leaf photo for crop diseases and pests. It runs on the phone itself, so it works in the field without internet. Covers 12 problems in cassava and maize." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">{% translate "Computer Vision" %}</span><span class="ui-chip">{% translate "On-device AI" %}</span><span class="ui-chip">{% translate "Works offline" %}</span></div>
+                        <div class="pj-foot">
+                            <a class="ui-btn ui-btn-primary" href="https://janiscan.pages.dev/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover pj-card" data-category="ai" data-reveal>
+                    <div class="pj-media">
+                        <img src="{% static 'images/work/feedback.webp' %}" width="1200" height="675" alt="{% translate 'Customer Feedback Analyzer home screen' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "AI app" %}</span>
+                    </div>
+                    <div class="pj-body">
+                        <h3>Customer Feedback Analyzer</h3>
+                        <p>{% translate "Sorts customer reviews into positive, neutral or negative, one by one or from a whole file. It was right on 87.7% of 78,716 reviews it had never seen." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">Python</span><span class="ui-chip">NLP</span><span class="ui-chip">scikit-learn</span><span class="ui-chip">Streamlit</span></div>
+                        <div class="pj-foot">
+                            <a class="ui-btn ui-btn-primary" href="https://reveiwpulse.streamlit.app/" target="_blank" rel="noopener noreferrer">{% translate "Open live app" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover pj-card" data-dash="uber" data-video="{% static 'images/work/uber.mp4' %}" data-category="dashboards" data-reveal>
+                    <div class="pj-media">
+                        <img src="{% static 'images/work/uber-1.webp' %}" width="1438" height="804" alt="{% translate 'First page of the Uber trip analysis dashboard' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "Power BI dashboard" %}</span>
+                    </div>
+                    <div class="pj-body">
+                        <h3>{% translate "Uber Trip Analysis" %}</h3>
+                        <p>{% translate "Looks at 150,000 rides to show where revenue comes from, why trips get cancelled and when demand is highest. Six linked pages." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">Power BI</span><span class="ui-chip">DAX</span><span class="ui-chip">{% translate "Maps" %}</span></div>
+                        <div class="pj-foot">
+                            <button type="button" class="ui-btn ui-btn-primary" data-open-dash>{% translate "Watch demo" %}<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button>
+                            <a class="pj-link" href="https://github.com/NarimanOsman/Power-BI-Dashboards-Portfolio/tree/main/Ubber%20Dasboard" target="_blank" rel="noopener noreferrer">{% translate "Files" %}<span class="material-symbols-outlined" aria-hidden="true">code</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover pj-card" data-dash="gym" data-video="{% static 'images/work/gym.mp4' %}" data-category="dashboards" data-reveal>
+                    <div class="pj-media">
+                        <img src="{% static 'images/work/gym.webp' %}" width="1272" height="714" alt="{% translate 'Gym dashboard with finance, membership and monthly clients' %}" loading="lazy">
+                        <span class="pj-cat">{% translate "Power BI dashboard" %}</span>
+                    </div>
+                    <div class="pj-body">
+                        <h3>{% translate "Gym Performance" %}</h3>
+                        <p>{% translate "Puts a gym’s revenue, expenses, profit and memberships on one page, and shows who is active and who has expired in each membership level." %}</p>
+                        <div class="ui-chips"><span class="ui-chip">Power BI</span><span class="ui-chip">DAX</span><span class="ui-chip">Excel</span></div>
+                        <div class="pj-foot">
+                            <button type="button" class="ui-btn ui-btn-primary" data-open-dash>{% translate "Watch demo" %}<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button>
+                            <a class="pj-link" href="https://github.com/NarimanOsman/Power-BI-Dashboards-Portfolio/tree/main/Gym%20Dashbord" target="_blank" rel="noopener noreferrer">{% translate "View files" %}<span class="material-symbols-outlined" aria-hidden="true">code</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ui-card is-hover pj-card" data-project="youtube" data-category="web" data-reveal>
                     <div class="pj-media">
                         <img src="{% static 'images/youtube.jpg' %}" alt="{% translate 'YouTube Clone project screenshot' %}" loading="lazy">
                         <span class="pj-cat">{% translate "Web" %}</span>
-                        <span class="pj-num">01</span>
                     </div>
                     <div class="pj-body">
                         <h3>{% translate "YouTube Clone Project" %}</h3>
@@ -424,11 +490,10 @@
                     </div>
                 </article>
 
-                <article class="ui-card is-hover pj-card" data-project="currency" data-category="utility" data-reveal style="--d:1">
+                <article class="ui-card is-hover pj-card" data-project="currency" data-category="web" data-reveal>
                     <div class="pj-media">
                         <img src="{% static 'images/currency.jpg' %}" alt="{% translate 'Currency Converter project screenshot' %}" loading="lazy">
                         <span class="pj-cat">{% translate "Utility" %}</span>
-                        <span class="pj-num">02</span>
                     </div>
                     <div class="pj-body">
                         <h3>{% translate "Currency Converter" %}</h3>
@@ -441,11 +506,10 @@
                     </div>
                 </article>
 
-                <article class="ui-card is-hover pj-card" data-project="climate" data-category="agritech" data-reveal style="--d:2">
+                <article class="ui-card is-hover pj-card" data-project="climate" data-category="ai" data-reveal>
                     <div class="pj-media">
                         <img src="{% static 'images/climate.avif' %}" alt="{% translate 'Climate and crop advisor project screenshot' %}" loading="lazy">
                         <span class="pj-cat">{% translate "AgriTech" %}</span>
-                        <span class="pj-num">03</span>
                     </div>
                     <div class="pj-body">
                         <h3>{% translate "Climate & Crop Advisor" %}</h3>
@@ -458,11 +522,10 @@
                     </div>
                 </article>
 
-                <article class="ui-card is-hover pj-card" data-project="hospital" data-category="healthcare" data-reveal style="--d:0">
+                <article class="ui-card is-hover pj-card" data-project="hospital" data-category="web" data-reveal>
                     <div class="pj-media">
                         <img src="{% static 'images/hospital.jpg' %}" alt="{% translate 'Hospital management project screenshot' %}" loading="lazy">
                         <span class="pj-cat">{% translate "Healthcare" %}</span>
-                        <span class="pj-num">04</span>
                     </div>
                     <div class="pj-body">
                         <h3>{% translate "Hospital Management" %}</h3>
@@ -475,11 +538,10 @@
                     </div>
                 </article>
 
-                <article class="ui-card is-hover pj-card" data-project="dashboard" data-category="education" data-reveal style="--d:1">
+                <article class="ui-card is-hover pj-card" data-project="dashboard" data-category="dashboards" data-reveal>
                     <div class="pj-media">
                         <img src="{% static 'images/study.avif' %}" alt="{% translate 'Academic dashboard project screenshot' %}" loading="lazy">
                         <span class="pj-cat">{% translate "Education" %}</span>
-                        <span class="pj-num">05</span>
                     </div>
                     <div class="pj-body">
                         <h3>{% translate "Academic Performance Dashboard" %}</h3>
@@ -491,12 +553,13 @@
                         </div>
                     </div>
                 </article>
-            </div>
+                </div>
 
-            <div class="pj-empty" id="pj-empty" role="status">
+                <div class="pj-empty" id="pj-empty" role="status">
                 <span class="material-symbols-outlined" aria-hidden="true">search_off</span>
                 <p>{% translate "No projects match your search." %}</p>
                 <button type="button" class="ui-btn ui-btn-outline" id="pj-reset">{% translate "Clear filters" %}</button>
+                </div>
             </div>
         </div>
     </section>
@@ -531,6 +594,8 @@
         </div>
     </section>
 </div>
+
+{% include "dashboard_viewer.html" %}
 
 <!-- Project details -->
 <div class="ui-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true">
@@ -605,6 +670,57 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const grid = document.getElementById('pj-grid');
+    const toolbar = document.querySelector('.pj-toolbar');
+    const pills = toolbar.querySelector('.pj-bar');
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const outward = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const barBottom = () => parseFloat(getComputedStyle(toolbar).top) + toolbar.offsetHeight;    // once it stays in place
+
+    // smaller screens: only the filter row stays under the navbar; on phones each card stops below it,
+    // or higher when it is taller than the screen, so that its buttons are always seen
+    function setStops() {
+        const nav = document.getElementById('site-header').offsetHeight;
+        toolbar.style.setProperty('--tuck', nav + 12 - pills.offsetTop + 'px');
+        const card = cards.find(c => !c.hidden);
+        if (card) grid.style.setProperty('--stop', Math.min(nav + 12 + pills.offsetHeight + 18, window.innerHeight - card.offsetHeight - 14) + 'px');
+    }
+
+    // computers: the cards follow each other along a curve shaped like a C: nearest the photo in the middle of the screen; they never tilt
+    function curve() {
+        const on = wide.matches && !still.matches;
+        const top = barBottom(), middle = (top + window.innerHeight) / 2;
+        const start = grid.getBoundingClientRect().top - grid.offsetTop;
+        const at = cards.map(c => [start + c.offsetTop + c.offsetHeight / 2 - middle, (window.innerHeight - top + c.offsetHeight) / 2, grid.clientWidth - c.offsetWidth]);
+        cards.forEach((card, i) => {
+            const [away, gone, bow] = at[i];                        // distance from the middle, distance where it is out of sight
+            const d = Math.min(1, Math.abs(away) / gone);
+            card.style.translate = on ? (outward * bow * d * d).toFixed(1) + 'px' : '';
+        });
+    }
+    let frame = 0;
+    const askCurve = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(curve); };
+    const layout = () => { setStops(); askCurve(); };
+    window.addEventListener('scroll', askCurve, { passive: true });
+    window.addEventListener('resize', layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(grid);
+    setStops();
+    curve();
+
+    // after a new search or filter, start again from the first card
+    function toFirstCard() {
+        const y = grid.getBoundingClientRect().top + window.scrollY - barBottom() - 24;
+        if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
+    }
+    document.querySelector('a[href="#project-search"]').addEventListener('click', e => {
+        e.preventDefault();
+        const y = toolbar.parentElement.getBoundingClientRect().top + window.scrollY;
+        if (wide.matches) toFirstCard();
+        else window.scrollTo({ top: y - document.getElementById('site-header').offsetHeight - 20, behavior: 'instant' });   // the search box is not fixed here
+        searchInput.focus({ preventScroll: true });
+    });
+
     function applyFilters() {
         let shown = 0;
         cards.forEach(card => {
@@ -621,6 +737,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         empty.classList.toggle('is-shown', shown === 0);
+        toFirstCard();
+        curve();
     }
 
     function setFilter(filter) {
@@ -636,6 +754,67 @@ document.addEventListener('DOMContentLoaded', () => {
     filterButtons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.projectFilter)));
     searchInput.addEventListener('input', e => { searchQuery = e.target.value.trim().toLowerCase(); applyFilters(); });
     document.getElementById('pj-reset').addEventListener('click', () => { searchInput.value = ''; searchQuery = ''; setFilter('all'); });
+
+    // automatic scrolling: the page moves slowly from the first project to the last and back.
+    // It waits while someone scrolls, touches, types, points at a card or has something open.
+    (function autoScroll() {
+        const SPEED = 60, WAIT = 2500;                 // pixels per second; pause in ms after the visitor does something
+        const button = document.getElementById('pj-auto');
+        const main = toolbar.parentElement;
+        let playing = !still.matches, dir = 1, pos = null, seen = window.scrollY, last = 0, waitUntil = performance.now() + WAIT;
+        const wait = (ms = WAIT) => { waitUntil = performance.now() + ms; pos = null; };
+
+        function range() {
+            const box = grid.getBoundingClientRect(), y = window.scrollY, shown = cards.filter(c => !c.hidden);
+            if (!shown.length) return [0, 0];
+            const bar = barBottom(), height = shown[shown.length - 1].offsetHeight;
+            const end = wide.matches ? box.bottom - height / 2 - (bar + window.innerHeight) / 2 : box.bottom - window.innerHeight + 24;
+            return [Math.max(0, box.top + y - bar - 24), end + y];
+        }
+        function busy() {
+            const focus = document.activeElement;
+            return document.hidden
+                || document.querySelector('dialog[open], .ui-modal.is-open, #site-header [aria-expanded="true"]')
+                || (main.contains(focus) && focus !== button && focus.matches(':focus-visible'))
+                || (window.matchMedia('(hover: hover)').matches && grid.querySelector('.pj-card:hover'));
+        }
+        function step(now) {
+            requestAnimationFrame(step);
+            const passed = Math.min(now - last, 50);
+            last = now;
+            if (!playing) return;
+            const y = window.scrollY;
+            if (Math.abs(y - (pos ?? seen)) > 2) {      // scrolled by the visitor: go on in the same direction later
+                dir = y > (pos ?? seen) ? 1 : -1;
+                wait();
+            }
+            seen = y;
+            if (now < waitUntil) return;
+            if (busy()) { wait(700); return; }
+            const [from, to] = range();
+            if (to - from < 40 || window.scrollY < from - 30 || window.scrollY > to + 30) { pos = null; return; }   // outside the projects
+            if (pos === null) pos = window.scrollY;
+            pos += dir * SPEED * passed / 1000;
+            if (pos >= to || pos <= from) {
+                pos = Math.max(from, Math.min(to, pos));
+                dir = pos >= to ? -1 : 1;
+                waitUntil = now + 1500;
+            }
+            window.scrollTo({ top: pos, behavior: 'instant' });
+            seen = window.scrollY;
+            curve();
+        }
+        function label() {
+            button.setAttribute('aria-label', playing ? button.dataset.pause : button.dataset.play);
+            button.title = button.getAttribute('aria-label');
+            button.firstElementChild.textContent = playing ? 'pause' : 'play_arrow';
+        }
+        button.addEventListener('click', () => { playing = !playing; wait(150); label(); });
+        ['wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'keydown'].forEach(type =>
+            window.addEventListener(type, e => { if (!e.composedPath().includes(button)) wait(); }, { passive: true }));
+        label();
+        requestAnimationFrame(step);
+    })();
 
     document.querySelectorAll('[data-project-open]').forEach(btn => {
         btn.addEventListener('click', () => {

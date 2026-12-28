@@ -1445,3 +1445,18 @@ msgstr "Des applications adaptées à tous les écrans, de l'interface au serveu
 
 msgid "Storing, managing, and scaling data reliably"
 msgstr "Stocker, gérer et faire évoluer les données de façon fiable"
+
+msgid "AI"
+msgstr "IA"
+
+msgid "Dashboards"
+msgstr "Tableaux de bord"
+
+msgid "A team with laptops around a table, following a project presentation on a screen"
+msgstr "Une équipe avec des ordinateurs portables autour d'une table, devant la présentation d'un projet à l'écran"
+
+msgid "Pause automatic scrolling"
+msgstr "Mettre en pause le défilement automatique"
+
+msgid "Start automatic scrolling"
+msgstr "Lancer le défilement automatique"
